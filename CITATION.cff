@@ -5,6 +5,6 @@ message: "Credit Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and D
 authors:
   - given-names: Aarnav
     family-names: Devulapalli
-  - name: gpt-6.2-astra
-  - name: DeepSeek-V4.1-Flash
+  - name: GPT-6.2 Astra
+  - name: DeepSeek V4.1 Flash
 repository-code: "https://github.com/aarnav9/CollatzCheckpoints"
