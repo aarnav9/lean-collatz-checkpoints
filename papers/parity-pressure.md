@@ -1,6 +1,6 @@
 # Parity pressure and descent modulo 27
 
-*Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and DeepSeek-V4.1-Flash.*
+*Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra.*
 
 Use the shortcut Collatz map. Count the input of each step. A stretch of $n$ steps has $n$ inputs and one final endpoint. The parity count uses the inputs. The deadlines below include the endpoint.
 

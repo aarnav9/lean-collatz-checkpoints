@@ -67,4 +67,4 @@ the formal statements and the audit. The rows share imports.
 
 ## Credits
 
-Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and DeepSeek-V4.1-Flash. [Citation](CITATION.cff)
+Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra. [Citation](CITATION.cff)
