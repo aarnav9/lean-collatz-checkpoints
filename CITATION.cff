@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: Collatz checkpoints
 type: software
-message: "Credit Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and DeepSeek-V4.1-Flash."
+message: "Credit Aarnav Devulapalli, with AI assistance from GPT-6.2 Astra and DeepSeek V4.1 Flash."
 authors:
   - given-names: Aarnav
     family-names: Devulapalli
