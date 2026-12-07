@@ -7,7 +7,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/3d5251e2605b2f8b880ee3c27ecf3a48b458cbc7/lean/#1\#L#2}{\code{#3}}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/#1\#L#2}{\code{#3}}}
 \title{Sharp deadlines and visit frequencies\\for Collatz valuation targets}
 \author{Aarnav Devulapalli\\[0.35em]
   \small With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
@@ -106,8 +106,11 @@ integer gap with \(0<2g(x)\le x+1\). Each step either lowers the rank
 or preserves it with \(2g(Tx)\in\{g(x),3g(x)\}\). Every positive \(x\)
 then visits \(S\) within
 \((\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)\) steps.
-In
-Theorem~\ref{thm:deadline} a strict descent also stops the clock. For
+Every positive \(x\) reaches a number ending in \(1\), \(3\), or \(9\)
+within \(4\log_2 x/\log_2(16/3)+6\) steps, and nested inverse paths
+rule out every finite ranked-gap certificate for this target~\cite[Section~8]{ranked}.
+
+In Theorem~\ref{thm:deadline} a strict descent also stops the clock. For
 example, \(4\) drops to \(2\) in one step and its subsequent orbit stays
 in \(\{1,2\}\), outside both checkpoints.
 
@@ -311,17 +314,19 @@ Weighted lower frequency & \proofat{ResiduePressure/Targets.lean}{199}{depth_tar
 Corollary~\ref{cor:least}, height & \proofat{ResiduePressure/SmallerRoot.lean}{98}{least_height_at_depth}\\
 Checkpoint visit & \proofat{ResiduePressure/Targets.lean}{151}{least_counterexample_depth_target}\\
 Two-step exit & \proofat{ResiduePressure/Deadline.lean}{88}{exit_modulus}\\
-Companion's ranked-gap theorem & \proofat{RankedGap.lean}{137}{first_entry_geometric}
+Companion's ranked-gap theorem & \proofat{RankedGap.lean}{153}{first_entry_geometric}\\
+Decimal first-entry deadline & \proofat{RankedGap/ModTen.lean}{147}{q10_sharper_first_entry}\\
+Decimal rank obstruction & \proofat{RankedGap/ModTen.lean}{356}{q10_no_finite_rank}
 \end{tabular}
 \end{center}
 The command \code{lake build} checks the proofs and the axiom audit at revision
-\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/3d5251e2605b2f8b880ee3c27ecf3a48b458cbc7}{\code{3d5251e}}.
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/4a96db9dd493f0fab1392c7bf437c975145a858c}{\code{4a96db9}}.
 
 \begin{thebibliography}{9}\small
 \bibitem{ranked}
 A. Devulapalli, \emph{How many stages does a Collatz first visit take?},
 companion manuscript, 2026.
-\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/740b748ac3a345346a614a9531c41133b1cec100/papers/ranked-first-entry/ranked_first_entry.pdf}{Manuscript}.
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/03c6d9a7c8be9c0540ac32b85dd0f74da7bea479/papers/ranked-first-entry/ranked_first_entry.pdf}{Manuscript}.
 
 \bibitem{monks}
 K. Monks, K. G. Monks, K. M. Monks and M. Monks,

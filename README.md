@@ -91,7 +91,7 @@ cat > "$q10_dir/nanoda.json" <<EOF
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "unpermitted_axiom_hard_error": true,
   "nat_extension": true, "string_extension": true, "num_threads": 2,
-  "print_success_message": true
+  "pp_to_stdout": true, "print_success_message": true
 }
 EOF
 lake env nanoda_bin "$q10_dir/nanoda.json"
