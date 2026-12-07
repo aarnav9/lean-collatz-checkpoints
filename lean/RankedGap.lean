@@ -12,12 +12,15 @@ namespace Collatz.RankedGap
 
 noncomputable def growthExponent : ℝ := Real.log 3 / Real.log 2
 
-private theorem growthExponent_one_le : 1 ≤ growthExponent := by
+theorem growthExponent_one_le : 1 ≤ growthExponent := by
   unfold growthExponent
   apply (le_div_iff₀ (Real.log_pos (by norm_num : (1:ℝ) < 2))).2
   simpa using Real.log_le_log (by norm_num : (0:ℝ) < 2) (by norm_num : (2:ℝ) ≤ 3)
 
 noncomputable def sizeLog (x : ℕ) : ℝ := Real.log ((x:ℝ)+1) / Real.log 2
+
+/-- The integer step allowance of a single positive rank. -/
+def budget (x : ℕ) : ℕ := Nat.log 2 (x + 1)
 
 private theorem log_nonneg (x : ℕ) : 0 ≤ sizeLog x := by
   unfold sizeLog
@@ -94,12 +97,9 @@ private theorem exit_phase (C : Certificate S R) (x : ℕ) (hx : 0 < x) (live : 
 termination_by padicValNat 2 (C.gap x)
 decreasing_by omega
 
-private theorem drop_rank_by_sizeLog (C : Certificate S R) (k x : ℕ)
-    (hx : 0 < x) (rank : C.rank x ≤ k+1) :
-    ∃ n : ℕ, (n : ℝ) ≤ sizeLog x ∧ C.rank (T^[n] x) ≤ k := by
-  by_cases done : C.rank x ≤ k
-  · exact ⟨0, by simpa using log_nonneg x, done⟩
-  have live : 0 < C.rank x := by omega
+private theorem drop_with_power_bound (C : Certificate S R) {x : ℕ}
+    (hx : 0 < x) (live : 0 < C.rank x) :
+    ∃ n : ℕ, 2^n ≤ x+1 ∧ C.rank (T^[n] x) < C.rank x := by
   obtain ⟨n, hn, lower⟩ := C.exit_phase x hx live
   obtain ⟨pos,small⟩ := C.gap_bound x hx live
   have dvdBound := Nat.le_of_dvd pos (Valuation.pow_dvd (p := 2) (n := C.gap x))
@@ -107,6 +107,22 @@ private theorem drop_rank_by_sizeLog (C : Certificate S R) (k x : ℕ)
     apply (Nat.pow_le_pow_right (by decide : 0 < 2) hn).trans
     rw [pow_succ]
     omega
+  exact ⟨n, power, lower⟩
+
+/-- Every positive rank drops within the integer allowance at the starting point. -/
+theorem drop_within_budget (C : Certificate S R) {x : ℕ}
+    (hx : 0 < x) (live : 0 < C.rank x) :
+    ∃ n ≤ budget x, C.rank (T^[n] x) < C.rank x := by
+  obtain ⟨n, power, lower⟩ := C.drop_with_power_bound hx live
+  exact ⟨n, Nat.le_log_of_pow_le (by decide) power, lower⟩
+
+private theorem drop_rank_by_sizeLog (C : Certificate S R) (k x : ℕ)
+    (hx : 0 < x) (rank : C.rank x ≤ k+1) :
+    ∃ n : ℕ, (n : ℝ) ≤ sizeLog x ∧ C.rank (T^[n] x) ≤ k := by
+  by_cases done : C.rank x ≤ k
+  · exact ⟨0, by simpa using log_nonneg x, done⟩
+  have live : 0 < C.rank x := by omega
+  obtain ⟨n, power, lower⟩ := C.drop_with_power_bound hx live
   have realPower : (2:ℝ)^n ≤ (x:ℝ)+1 := by exact_mod_cast power
   have logs := Real.log_le_log (by positivity : (0:ℝ) < 2^n) realPower
   rw [Real.log_pow] at logs

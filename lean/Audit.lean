@@ -2,6 +2,8 @@ module
 
 import all MainResults
 import all RankedGap
+import all RankedGap.Obstruction
+import all RankedGap.ModTen
 import all MergerProofs
 import all ResiduePressure
 import all MergerProofs.Runs
@@ -36,7 +38,7 @@ run_cmd do
   for (name, info) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
     let owner := env.header.moduleNames[idx.toNat]!
-    unless owner == `MainResults || owner == `RankedGap || (`MergerProofs |>.isPrefixOf owner) ||
+    unless owner == `MainResults || (`RankedGap |>.isPrefixOf owner) || (`MergerProofs |>.isPrefixOf owner) ||
         (`ResiduePressure |>.isPrefixOf owner) do continue
     match info with
     | .thmInfo _ | .axiomInfo _ =>
@@ -77,3 +79,8 @@ run_cmd do
 #print axioms Collatz.ResiduePressure.least_counterexample_depth_target
 #print axioms Collatz.ResiduePressure.least_height_at_depth
 #print axioms Collatz.RankedGap.Certificate.first_entry_geometric
+#print axioms Collatz.RankedGap.no_finite_rank_of_nested_paths
+#print axioms Collatz.ContractingBlocks.q10_sharper_first_entry
+#print axioms Collatz.ContractingBlocks.q10LowerFamily_strictMono
+#print axioms Collatz.ContractingBlocks.q10_lower_first_entry
+#print axioms Collatz.ContractingBlocks.q10_no_finite_rank

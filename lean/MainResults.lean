@@ -1,7 +1,7 @@
 module
 
 public import MergerProofs
-public import RankedGap
+public import RankedGap.ModTen
 public import ResiduePressure.Targets
 public import ResiduePressure.ParityThreshold
 
@@ -53,6 +53,42 @@ example {S : Set ℕ} {R : ℕ} (certificate : RankedGap.Certificate S R) (x : �
       (t : ℝ) ≤ (∑ i ∈ Finset.range R, (Real.log 3 / Real.log 2)^i) *
         (Real.log ((x:ℝ)+1) / Real.log 2) :=
   certificate.first_entry_geometric x hx
+
+section ModTen
+
+local notation "A₁₀" => ({1, 3, 9} : Finset ℕ)
+
+/-- Every positive start has a first visit to the three decimal endings by this deadline. -/
+example (x : ℕ) (hx : 0 < x) :
+    ∃ t : ℕ, (T^[t] x) % 10 ∈ A₁₀ ∧ (∀ j < t, (T^[j] x) % 10 ∉ A₁₀) ∧
+      (t : ℝ) ≤ 4 * Real.log (x : ℝ) / Real.log ((16 : ℝ) / 3) + 6 :=
+  ContractingBlocks.q10_sharper_first_entry x hx
+
+example : StrictMono (fun n => (ContractingBlocks.q10LowerFamily n).1) :=
+  ContractingBlocks.q10LowerFamily_strictMono
+
+/-- Each member of the inverse family first visits at 11 and satisfies the lower bound. -/
+example (n : ℕ) :
+    let (x, t) := ContractingBlocks.q10LowerFamily n
+    n + 7 ≤ x ∧ x % 30 = 7 ∧ T^[t+1] x = 11 ∧
+      (∀ j < t+1, (T^[j] x) % 10 ∉ A₁₀) ∧
+      1 + (12 / (12 - RankedGap.growthExponent)) * (RankedGap.sizeLog x - 3) ≤ (t : ℝ) + 1 :=
+  ContractingBlocks.q10_lower_first_entry n
+
+/-- No choice of rank and gap works for this target at any finite rank. -/
+example (R : ℕ) : ¬ Nonempty (RankedGap.Certificate {x : ℕ | x % 10 ∈ A₁₀} R) :=
+  ContractingBlocks.q10_no_finite_rank R
+
+end ModTen
+
+/-- For any target, nested avoiding paths with unbounded excess over the
+one-stage allowance on each tail obstruct every finite ranked-gap certificate. -/
+example (S : Set ℕ) (start clock : ℕ → ℕ) (pos : ∀ n, 0 < start n)
+    (avoid : ∀ n j, j ≤ clock n → T^[j] (start n) ∉ S)
+    (link : ∀ n, ∃ d, T^[d] (start (n+1)) = start n ∧ clock (n+1) = clock n + d)
+    (surplus : ∀ i A, ∃ k, RankedGap.budget (start (i+k)) + A < clock (i+k)) (R : ℕ) :
+    ¬ Nonempty (RankedGap.Certificate S R) :=
+  RankedGap.no_finite_rank_of_nested_paths S start clock pos avoid link surplus R
 
 open Collatz.CheckpointInverseTree
 
