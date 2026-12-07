@@ -7,8 +7,8 @@ public import ResiduePressure.ParityThreshold
 /-!
 # Main results
 
-Each statement below is checked against its named proof. The papers use the
-same convention throughout. One odd input counts as one shortcut step.
+Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and DeepSeek-V4.1-Flash.
+Each statement below is checked against its named proof. One odd input counts as one shortcut step.
 -/
 
 open Collatz Filter

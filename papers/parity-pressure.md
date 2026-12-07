@@ -1,5 +1,7 @@
 # Parity pressure and descent modulo 27
 
+*Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and DeepSeek-V4.1-Flash.*
+
 Use the shortcut Collatz map. Count the input of each step. A stretch of $n$ steps has $n$ inputs and one final endpoint. The parity count uses the inputs. The deadlines below include the endpoint.
 
 **Parity bound.** On any finite stretch whose inputs avoid the remainders 20 and 26 modulo 27, the odd steps can outnumber the even steps by at most three.

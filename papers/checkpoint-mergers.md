@@ -1,5 +1,7 @@
 # Checkpoint mergers in the shortcut Collatz map
 
+*Aarnav Devulapalli, with AI assistance from gpt-6.2-astra and DeepSeek-V4.1-Flash.*
+
 The shortcut map halves an even integer and sends an odd integer $x$ to $(3x+1)/2$.
 Take a start whose first $r\ge2$ steps are odd. Suppose its next step is even and
 the step after that is odd. Call the value after those $r+2$ steps the *checkpoint*.
