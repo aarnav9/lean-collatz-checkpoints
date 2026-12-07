@@ -13,11 +13,10 @@
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\rset}[2]{\{x\in\pos:x\bmod #1\in\{#2\}\}}
 \title{How many stages does a Collatz first visit take?}
-\author{Aarnav Devulapalli\\[0.3em]
-  \small With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\author{Aarnav Devulapalli}
 \hypersetup{
   pdftitle={How many stages does a Collatz first visit take?},
-  pdfauthor={Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+  pdfauthor={Aarnav Devulapalli}
 }
 \date{}
 \begin{document}
@@ -28,7 +27,12 @@ For the shortcut \(3x+1\) map, how many steps can a number take before it
 reaches a prescribed set of remainders? We start with the odd run from \(11\)
 and use its binary countdown to define a ranked-gap certificate. A certificate
 with \(R\) stages gives a logarithmic deadline for every positive starting
-number. Every \(x>0\) reaches \(2\bmod 9\) in at most
+number. The converse fails even for a union of three decimal classes.
+Every positive \(x\) reaches a number ending in \(1,3,9\) within
+\(4\log_2 x/\log_2(16/3)+6\) steps, yet this target admits no finite
+ranked-gap certificate. A nested family of inverse paths proves the
+obstruction and gives a lower coefficient of \(12/(12-\log_2 3)\).
+Every \(x>0\) reaches \(2\bmod 9\) in at most
 \(\lfloor\log_2 x\rfloor+3\) steps, with equality for every \(3\cdot2^a\),
 \(a\geq0\). Exactly \(6,12,24,\ldots\) need a third stage. On this same
 class, the optimal power bounding the value at the next visit is
@@ -893,6 +897,131 @@ It gives arbitrarily long stretches above the start outside either of
 our targets, even though Theorem~\ref{thm:eleven-weighted} bounds every
 first visit logarithmically.
 
+\section{A logarithmic first visit with no finite rank}\label{sec:mod-ten}
+
+Theorem~\ref{thm:deadline} starts with a certificate and bounds the
+first visit. Can we go backwards from a logarithmic deadline to a
+finite rank? Consider the target
+\[
+                    A=\rset{10}{1,3,9}.
+\]
+Monks et al. list \(A\) among their forward sufficient sets
+\cite[Table~2]{monks}. Here the last digit gives a deadline, while an
+inverse path through \(7\) shows why no fixed number of ranked-gap
+stages can account for it.
+
+\begin{theorem}[First visits to the decimal target]\label{thm:decimal-clock}
+Put \(B=4/\log_2(16/3)\) and \(c=12/(12-\log_2 3)\).
+Every \(x\in\pos\) satisfies
+\[
+                   \tau_A(x)\leq B\log_2 x+6 .
+\]
+There is a strictly increasing sequence \(x_n\equiv7\pmod{30}\),
+starting at \(x_0=7\), whose members first visit \(A\) at the value \(11\), with
+\[
+                \tau_A(x_n)\geq 1+c\bigl(\log_2(x_n+1)-3\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(D=\rset{10}{2,4,6,7,8}\). A step from \(D\) stays in \(D\) or
+enters \(A\), as one checks on the two lifts of each last digit modulo
+\(20\). The avoiding residue graph branches at \(4\). Both
+\(4\to2\to6\to8\to4\) and \(4\to7\to6\to8\to4\) are cycles, so the
+simple-cycle hypothesis of Theorem~\ref{thm:monks} fails here.
+The only odd inputs in \(D\) end in \(7\).
+If \(u,v\) are consecutive odd inputs during a stay in \(D\), with \(v\)
+occurring \(j\) steps after \(u\), then \(2^jv=3u+1\). Both inputs equal
+\(2\bmod5\), so \(2^j\equiv1\pmod5\). Thus \(4\mid j\). Among four
+consecutive inputs in \(D\) at most one is odd. If there is an odd step,
+its \(+1\) contributes one of \(1,2,4,8\) to the four-step numerator.
+Four even steps have numerator \(x\). In either case, \(y=T^4x\) satisfies
+\[
+             16y\leq3x+8,\qquad y-1\leq\tfrac{3}{16}(x-1).
+\]
+If the trajectory stays in \(D\) through time \(4k\), its endpoint is
+at least two, so \((16/3)^k\leq x-1\). This excludes an infinite stay.
+For \(x\in D\) the first visit has time \(t\geq1\). Taking
+\(k=\floor{(t-1)/4}\) gives
+\[
+                t\leq4k+4\leq B\log_2(x-1)+4.
+\]
+To cover every start, an even \(x\) takes one step to \(x/2\).
+Since \(B\geq1\), the bound for \(x/2\) implies the bound for \(x\).
+An odd start outside \(A\cup D\) ends in \(5\).
+Its successor \(z=(3x+1)/2\) ends in \(3\) or \(8\).
+In the latter case \(z-1\leq3x/2\), and the bound just proved for \(D\)
+gives \(1+B\log_2(z-1)+4\leq B\log_2 x+6\) because
+\((3/2)^4\leq16/3\). These cases give the first inequality by strong
+induction on \(x\).
+
+For the lower bound, start at \(7\) and work backwards. Given
+\(y\equiv7\pmod{30}\), choose \(d\) from the following three possibilities.
+\[
+\begin{array}{c|ccc}
+ y\bmod 90 &7&37&67\\ \hline
+ d &4&8&12
+\end{array}
+\qquad
+                x=\frac{2^d y-1}{3}.
+\]
+In each column \(2^dy\equiv22\pmod{90}\). Hence \(x\equiv7\pmod{30}\)
+and \(x>y\). Forward from \(x\), one odd step and \(d-1\) halvings
+return to \(y\). Every intermediate input is even, so the block avoids
+\(A\). The first extension reads
+\[
+                 37\to56\to28\to14\to7\to11 .
+\]
+Iterating the construction gives \(x_n\). Let \(m_n\) count the steps
+from \(x_n\) back to \(7\), so \(m_0=0\) and \(\tau_A(x_n)=m_n+1\).
+Each block satisfies \(3(x+1)=2^dy+2\leq2^d(y+1)\). Multiplying along
+the path and using \(x_0+1=8\) gives
+\begin{equation}
+           3^n(x_n+1)\leq2^{m_n+3},\qquad m_n\leq12n .
+           \tag{5}\label{eq:decimal-height}
+\end{equation}
+Taking logarithms yields \(\ell(x_n)+n\log_2 3\leq m_n+3\).
+Substituting \(n\geq m_n/12\) gives the stated lower bound.
+\end{proof}
+
+The two coefficients bound the upper limit of
+\(\tau_A(x)/\log_2 x\) as \(x\to\infty\) between \(1.15218\ldots\) and
+\(1.65628\ldots\). The exact value is undetermined by these bounds. The obstruction to
+finite rank uses another feature of the lower family. Every new path
+contains the entire preceding path.
+
+\begin{theorem}[Obstruction from nested avoiding paths]\label{thm:nested-obstruction}
+Let \(S\subseteq\pos\). Suppose positive integers \(x_n\) and
+nonnegative integers \(m_n\) satisfy the following for every \(n\geq0\).
+\begin{enumerate}
+\item \(T^j x_n\notin S\) for all \(0\leq j\leq m_n\).
+\item For some \(d_n\geq0\), \(T^{d_n}x_{n+1}=x_n\) and
+      \(m_{n+1}=m_n+d_n\).
+\end{enumerate}
+If \(m_n-b(x_n)\) is unbounded above on every tail of this sequence,
+then \(S\) admits no finite ranked-gap certificate.
+\end{theorem}
+\begin{proof}
+Suppose a certificate has rank at most \(R\). Rank cannot increase on
+a forward path avoiding \(S\), so the backwards sequence
+\(\rho(x_0),\rho(x_1),\ldots\) is nondecreasing. Its terms are integers
+between \(1\) and \(R\). Choose \(N\) from which they are constant.
+For every \(n\geq N\), all \(m_n-m_N\) steps from \(x_n\) to \(x_N\)
+stay at that same positive rank, since the endpoint ranks agree.
+Choose \(n\) on this tail with \(m_n-b(x_n)>m_N\). This segment lasts
+longer than \(b(x_n)\), but \eqref{eq:budget} forces a rank drop within
+the first \(b(x_n)\) steps.
+\end{proof}
+
+\begin{corollary}\label{cor:decimal-rank}
+The decimal target \(A\) has no ranked-gap certificate of any finite rank.
+\end{corollary}
+\begin{proof}
+The paths from \(x_n\) to \(7\) avoid \(A\) up to and including their
+common endpoint. Since \(2^n\leq3^n\), \eqref{eq:decimal-height} gives
+\(m_n-b(x_n)\geq n-3\). Theorem~\ref{thm:nested-obstruction} applies.
+\end{proof}
+
 \section{Build nested targets of prescribed rank}
 
 Return to the two marked allowances from \(7\). Modulo
@@ -1014,7 +1143,7 @@ Inselmann's Theorem~1.1, in base-two logarithms, says that for every
  \ \leq\ \log_2(T^t x)\
  \leq\ (1+\varepsilon)D-\delta t
        \qquad(0\leq t\leq K).
- \tag{5}\label{eq:inselmann}
+ \tag{6}\label{eq:inselmann}
 \]
 In particular we may take such \(x\) arbitrarily large. \cite{inselmann}
 
@@ -1038,9 +1167,17 @@ Lemma~\ref{lem:prefix} for each fixed \(n\).
 \bigskip
 
 \noindent\textit{Formal verification.}
-Theorem~\ref{thm:deadline} is checked in
-\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/3d5251e2605b2f8b880ee3c27ecf3a48b458cbc7/lean/RankedGap.lean\#L137}{\texttt{RankedGap.lean}}.
-The other modules named here belong to the larger research formalization.
+The public Lean package checks Theorem~\ref{thm:deadline} in
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap.lean\#L153}{\texttt{RankedGap.lean}}.
+For Theorem~\ref{thm:decimal-clock} it checks the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/ModTen.lean\#L147}{all-input deadline}
+and the \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/ModTen.lean\#L337}{first visits along the inverse family}.
+Theorem~\ref{thm:nested-obstruction} is checked in
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/Obstruction.lean\#L27}{\texttt{Obstruction.lean}}.
+Its application in Corollary~\ref{cor:decimal-rank} is checked in
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/ModTen.lean\#L356}{\texttt{ModTen.lean}}.
+
+The following modules belong to the larger research formalization.
 \texttt{RankedGapExamples} and \texttt{ElevenModTarget} supply the finite
 certificates. \texttt{TwoLoopRankSeparation} verifies both bounds in
 Theorem~\ref{thm:two} and the lower bound inherited by \(S\).
@@ -1061,6 +1198,11 @@ and~\ref{thm:uniform-descent}, the lifting lemma,
 Corollaries~\ref{cor:sparse} and~\ref{cor:one-density},
 and the arbitrary-rank construction using Inselmann's theorem are proved
 in this paper.
+
+\medskip
+\noindent\textit{Acknowledgments.}
+DeepSeek V4.1 Flash and GPT-6.2 Astra assisted with the development
+of the arguments, the Lean formalization, and preparation of the manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{monks}
