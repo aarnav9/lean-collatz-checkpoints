@@ -1,0 +1,1081 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vTwo}{v_2}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\rset}[2]{\{x\in\pos:x\bmod #1\in\{#2\}\}}
+\title{How many stages does a Collatz first visit take?}
+\author{Aarnav Devulapalli}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the shortcut \(3x+1\) map, how many steps can a number take before it
+reaches a prescribed set of remainders? We start with the odd run from \(11\)
+and use its binary countdown to define a ranked-gap certificate. A certificate
+with \(R\) stages gives a logarithmic deadline for every positive starting
+number. Every \(x>0\) reaches \(2\bmod 9\) in at most
+\(\lfloor\log_2 x\rfloor+3\) steps, with equality for every \(3\cdot2^a\),
+\(a\geq0\). Exactly \(6,12,24,\ldots\) need a third stage. On this same
+class, the optimal power bounding the value at the next visit is
+\(\log_2 3\), with an explicit family attaining that order. Tracking the
+fraction of odd steps on each cycle gives a first-entry bound for graphs
+that allow switching. For any residue target we also characterize when
+every sufficiently large input must visit it or reach at most half its
+starting value within a fixed number of steps. Modulo \(11\)
+we exhibit a target of minimum rank two whose waiting time exceeds
+\(\lfloor\log_2 x\rfloor\) by an unbounded amount. We characterize minimum
+rank by iterated reachability. For the simple-cycle criterion of Monks
+et al., the first stage covers a set of natural density one, and a
+computable finite rank suffices whenever the target contains \(1\) or
+\(2\). We also construct nested residue targets of minimum ranks
+\(0,1,\ldots,n\) for each prescribed \(n\).
+\end{abstract}
+
+\section{Start with 11}
+
+Take \(11\). It is odd, so we multiply by three, add one, and divide by two.
+This gives \(17\). Doing it once more gives \(26\). If all we wanted was
+the first even number, we are done in two steps.
+One step throughout this paper means one application of
+\[
+  T(x)=
+  \begin{cases}
+    J(x)=x/2,& x\text{ even},\\
+    K(x)=(3x+1)/2,& x\text{ odd}.
+  \end{cases}
+\]
+Starting at \(x\) gives the trajectory \(x,T(x),T^2(x),\ldots\).
+For a \emph{target} \(S\subseteq\pos\), write
+\(\tau_S(x)=\min\{t\geq0:T^t(x)\in S\}\). We give this the value
+\(\infty\) if the trajectory misses \(S\) forever. An input already in
+\(S\) has first visit at time zero.
+
+Could we have read the two steps from the starting number? Write \(11\)
+in binary as \(1011\). Its two trailing ones become two trailing zeros
+in \(11+1=12\). Along the trajectory the shifted numbers are
+\[
+ \begin{array}{c|ccc}
+  x &11&17&26\\
+  x+1 &12=2^2\cdot3&18=2\cdot9&27
+ \end{array}
+\]
+At each odd step \(T(x)+1=3(x+1)/2\). Multiplication by three preserves
+the number of factors of two. Division by two spends exactly one. If
+\(\vTwo(a)\) counts the factors of two in a positive integer \(a\), an odd
+\(x\) therefore takes exactly \(\vTwo(x+1)\) steps to reach an even number.
+On \(x=2^a-1\), \(a\geq1\), this takes all \(a=\log_2(x+1)\) steps.
+
+Now change the target to \(E=\rset{6}{0,1,4}\) and start at \(3\).
+Its trajectory is \(3\to5\to8\to4\). The first even number, \(8\),
+has remainder \(2\), and we still owe one step. The first visit takes
+three steps even though \(\log_2(3+1)=2\). We need to remember what is
+left to do when the first countdown ends.
+
+\section{A countdown that can start again}
+
+Give each \(x\) a nonnegative integer \(\rho(x)\), its \emph{rank}.
+While the rank stays positive and unchanged, keep track of a positive
+integer \(g(x)\), its \emph{gap}. A stage ends on the step that first
+lowers the rank. The rank may fall by more than one on this step.
+
+\begin{definition}\label{def:certificate}
+A ranked-gap certificate of rank at most \(R\) for \(S\) consists of
+functions \(\rho,g:\pos\to\mathbb Z_{\geq0}\) such that
+\(0\leq\rho(x)\leq R\), with \(\rho(x)=0\) exactly on \(S\).
+Whenever \(\rho(x)>0\), we have \(0<2g(x)\leq x+1\). Each such
+\(x\) satisfies one of the following conditions.
+\begin{enumerate}
+\item \(\rho(Tx)<\rho(x)\).
+\item \(\rho(Tx)=\rho(x)\) and \(2g(Tx)\in\{g(x),3g(x)\}\).
+\end{enumerate}
+\end{definition}
+
+For the even target take rank one at odd numbers and put \(g(x)=(x+1)/2\)
+there. The division by two in \(g\) accounts for the last step out of
+the stage. For the target \(E\) above, assign rank one to remainder
+\(2\) and rank two to remainders \(3,5\). Use \(g(x)=\lfloor(x+1)/2\rfloor\).
+From remainder \(2\) one step reaches \(1\) or \(4\) modulo six.
+From \(3\) or \(5\), an odd successor that stays at rank two satisfies
+\(2g(Tx)=3g(x)\), and every other successor lowers the rank. The
+trajectory from \(3\) proves this target has minimum rank two by the next bound.
+
+\begin{theorem}[Deadline from \(R\) stages]\label{thm:deadline}
+Let \(S\) have a certificate of rank at most \(R\). With
+\(\alpha=\log_2 3\), every \(x\in\pos\) satisfies
+\[
+ \tau_S(x)\leq (1+\alpha+\cdots+\alpha^{R-1})\log_2(x+1).
+\]
+The sum is zero for \(R=0\).
+\end{theorem}
+\begin{proof}
+At unchanged rank, either gap equation gives
+\(\vTwo(g(Tx))=\vTwo(g(x))-1\). Hence the first drop comes within
+\(\vTwo(g(x))+1\) steps. If the stage takes \(d\) steps, then
+\(2^d\leq2g(x)\leq x+1\). A stage starting at \(x\) has at most
+\[
+                 b(x)=\floor{\log_2(x+1)}
+                 \tag{1}\label{eq:budget}
+\]
+steps available.
+
+The next stage begins with a different integer. At either parity,
+\(T(y)+1\leq\frac32(y+1)\). Put \(\ell(y)=\log_2(y+1)\). At the first drop,
+\[
+ \ell(T^d x)\leq \ell(x)+(\alpha-1)d\leq\alpha\ell(x).
+\]
+Rank zero is already in the target. If \(F_r\ell(y)\) bounds the wait
+at rank at most \(r\), the wait at rank at most \(r+1\) is bounded by
+\(\ell(x)+F_r\alpha\ell(x)\). Starting with \(F_0=0\) gives the stated sum.
+\end{proof}
+
+\section{Two loops modulo 11}\label{sec:loops}
+
+The example from \(3\) misses the one-stage deadline by a single step.
+Could every rank-two example be handled by giving that deadline a fixed
+number of extra steps? Consider the two targets
+\[
+ S=\rset{11}{0,2,5},\qquad U=\rset{11}{0,2,5,8,10}.
+\]
+Monks, Monks, Monks and Monks give a graph criterion for strong
+sufficiency in Proposition~6.2 and list \(S\) in Table~1. \cite{monks}
+Here we keep the clock running until the first forward visit.
+
+Write \(x=11q+r\), \(0\leq r<11\). The following table gives a certificate
+for \(S\). The last columns record the next remainder for each possible
+parity of an input with remainder \(r\).
+\[
+\begin{array}{c|cc|cc}
+r&\rho(x)&g(x)&J&K\\ \hline
+1&3&q+1&6&2\\
+4&3&q+1&2&1\\
+6&3&q+1&3&4\\
+8&3&q+2&4&7\\
+3&2&5q+1&7&5\\
+7&2&5q+3&9&0\\
+9&2&5q+4&10&3\\
+10&1&q+1&5&10\\
+0,2,5&0&0&-&-
+\end{array}
+\]
+For example, at \(x=22h+17\) the remainder is \(6\) and the step is odd.
+Then \(Tx=33h+26=11(3h+2)+4\). The gaps are \(2h+2\) and \(3h+3\),
+so the rank stays at three and \(2g(Tx)=3g(x)\). For \(x=22h+6\) the even
+step gives \(11h+3\), where the rank drops to two. In each row the same
+substitution \(q=2h\) or \(2h+1\) checks Definition~\ref{def:certificate}.
+The deadline for \(S\) is consequently \((1+\alpha+\alpha^2)\log_2(x+1)\).
+
+Now stop also at \(8\) and \(10\). At \(U\) set the rank to zero.
+Off \(U\) subtract one from each old rank and keep the same gap. The old
+positive ranks that remain are three and two, so this gives a rank-two
+certificate for \(U\). The surviving arrows form two loops and a crossing.
+\[
+ \underbrace{6\xrightarrow{K}4\xrightarrow{K}1\xrightarrow{J}6}_{\text{first loop}}
+ \ \xrightarrow{J}\
+ \underbrace{3\xrightarrow{J}7\xrightarrow{J}9\xrightarrow{K}3}_{\text{second loop}} .
+\]
+The vertices are remainders. To see one integer make the crossing, start
+at \(1315\). The two rows follow the same eight successive values.
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{value} &1315&1973&2960&1480&740&370&185&278\\
+ \text{remainder} &6&4&1&6&3&7&9&3
+\end{array}
+\]
+At \(1480\) the first lap is complete. Halving to \(740\) puts the
+trajectory at the entrance to the second loop.
+
+\begin{theorem}[Two successive waits]\label{thm:two}
+Every positive \(x\) reaches \(U\) within \((1+\alpha)\log_2(x+1)\) steps.
+For every integer \(B\geq0\) there is a positive \(x\) such that, writing
+\(L=\floor{\log_2 x}\), its first visit also satisfies
+\[
+       \tau_U(x)>L+B,\qquad
+       \tau_U(x)\geq L+\floor{\log_2 L}-6 .
+\]
+The minimum certificate rank of \(U\) is two.
+\end{theorem}
+\begin{proof}
+The upper bound follows from the table. For the lower bound we choose
+one starting number that stays in both loops in succession.
+
+\smallskip\noindent\emph{How do we stay in the first loop?}
+For \(u>0\) divisible by \(11\), three actual steps give
+\[
+  8u-5\longrightarrow12u-7\longrightarrow18u-10\longrightarrow9u-5.
+\]
+Starting with \(x=77\cdot8^a-5\) buys \(a\) laps. Each lap replaces
+one factor \(8\) in \(x+5\) with a factor \(9\). The result
+\(77\cdot9^a-5\) is even. One further step crosses from remainder
+\(6\) to remainder \(3\), at \(z=(77\cdot9^a-5)/2\).
+
+\smallskip\noindent\emph{What buys a lap in the second loop?}
+If \(8\mid 5z-4\), then \(z=8v+4\), and the three steps are
+\[
+  8v+4\longrightarrow4v+2\longrightarrow2v+1\longrightarrow3v+2=z'.
+\]
+Here \(5z'-4=3(5z-4)/8\). Hence \(8^b\mid 5z-4\) buys \(b\) laps.
+At the crossing we have \(5z-4=11(35\cdot9^a-3)/2\).
+We can now choose \(a\) to give the next \(b\) laps.
+
+\smallskip\noindent\emph{Choosing the starting number.}
+For each \(n\geq0\) there is \(0\leq a<2^n\) with
+\(35\cdot9^a\equiv3\pmod{2^{n+3}}\).
+Start with \(a=0\) modulo \(8\). The identity
+\(\vTwo(9^{2^n}-1)=n+3\) follows by squaring, since
+\(9^{2^n}+1\equiv2\pmod8\). To lift from \(2^{n+3}\) to \(2^{n+4}\),
+the values of \(35\cdot9^a\) at exponents \(a\) and \(a+2^n\) differ
+by an odd multiple of \(2^{n+3}\). Exactly one works.
+
+Take \(n=3b\). The choice \(a<8^b\) gives \(8^b\mid 5z-4\), so the
+orbit stays outside \(U\) through time \(3a+1+3b\), including that
+endpoint. Meanwhile \(L\leq3a+6\) and \(L<2^{3b+3}\). It follows that
+\[
+ \tau_U(x)-L\geq3b-4,\qquad
+ L+\floor{\log_2 L}\leq3a+3b+8\leq\tau_U(x)+6 .
+\]
+Taking \(b=B+2\) proves both inequalities. A rank-one certificate would
+give \(\tau_U(x)\leq\log_2(x+1)\leq L+1\), contradicting the first inequality
+for \(B=1\).
+\end{proof}
+
+Since \(S\subset U\), every one of these lower bounds also holds for
+\(\tau_S\) at the same inputs. The extra \(\log_2 L\) grows without
+bound while \((\log_2 L)/L\) tends to zero. The optimal leading
+coefficient for either target remains undetermined here.
+Section~\ref{sec:weighted} improves both upper bounds by retaining the
+size change through each of the two loops.
+
+\section{What does it mean to need a rank?}
+
+A number written in a rank column records a choice we made. To prove
+that a smaller rank is impossible, we need a test that applies to
+\emph{every} choice of gap. The bound \(b(x)\) in \eqref{eq:budget}
+gives one. For any target \(A\) put
+\[
+ W(A)=\{x\in\pos:\ T^j x\in A\text{ for some }0\leq j\leq b(x)\}.
+\]
+This is the set of starting numbers that can reach \(A\) in one stage's
+allowance. Starting in \(A\) uses zero steps, so \(A\subseteq W(A)\).
+Write \(W^0(S)=S\) and \(W^{r+1}(S)=W(W^r(S))\).
+For the modulo-six target \(E\), the number \(5\) belongs to \(W(E)\)
+because \(5\to8\to4\) takes \(b(5)=2\) steps. The number \(3\) misses
+\(E\) in its first two steps, but \(3\to5\) already reaches \(W(E)\).
+Thus \(3\) first appears in the second layer.
+
+\begin{theorem}[Exact rank criterion]\label{thm:layers}
+For every \(R\geq0\), the target \(S\) has a ranked-gap certificate of
+rank at most \(R\) if and only if \(W^R(S)=\pos\).
+\end{theorem}
+\begin{proof}
+In a certificate, any point of rank at most \(r\) lies in \(W^r(S)\).
+At rank zero this is the definition of the target. At a positive rank,
+the stage-drop argument in Theorem~\ref{thm:deadline} reaches a lower
+rank in at most \(b(x)\) steps. Induction and the nesting of the sets
+give the claim.
+
+Conversely, suppose \(W^R(S)=\pos\) and let \(\rho(x)\) be the least
+\(r\) with \(x\in W^r(S)\). For \(\rho(x)=r>0\), let \(d(x)\) be the
+first time \(x\) reaches \(W^{r-1}(S)\). Thus \(1\leq d(x)\leq b(x)\).
+Set \(g(x)=2^{d(x)-1}\), with \(g=0\) at rank zero.
+
+At either parity \(x+1\leq2(Tx+1)\), hence \(b(x)\leq1+b(Tx)\).
+If \(d(x)=1\), the rank drops. If \(d(x)>1\), the successor is still
+outside \(W^{r-1}(S)\) and reaches it for the first time in
+\(d(x)-1\leq b(Tx)\) steps. Its rank is exactly \(r\), and
+\(2g(Tx)=g(x)\). Finally \(2g(x)=2^{d(x)}\leq x+1\).
+\end{proof}
+
+Write \(\rank(S)\) for the least certificate rank when a finite one
+exists. Definition~\ref{def:certificate} allows arbitrary functions
+on the positive integers. The gap just constructed can depend on a
+future segment of the trajectory. An application that requires an affine
+gap on each of finitely many residue classes has an extra condition to prove.
+
+\begin{corollary}[Exact rank compression]\label{cor:compress}
+If \(\rank(S)=R<\infty\), then for every \(h\geq0\),
+\[
+                 \rank(W^h(S))=\max\{R-h,0\}.
+\]
+\end{corollary}
+\begin{proof}
+The \(j\)th layer for the enlarged target is
+\(W^j(W^h(S))=W^{j+h}(S)\). Its first equality with \(\pos\) occurs at
+the stated \(j\).
+\end{proof}
+
+This operation changes the target. For a fixed target \(S\), compressing
+a proposed rank \(R\geq1\) to \(R-1\) requires \(W^{R-1}(S)=\pos\).
+A single starting number outside that layer rules out the compression.
+For a supplied certificate there is also a direct way to erase levels.
+If a new target \(U\) contains every point of old rank at most \(h\), set
+the new rank to zero on \(U\) and to \(\rho-h\) elsewhere. The old gap
+still works and the rank bound is at most \(\max\{R-h,0\}\).
+The passage from \(S\) to \(U\) in Section~\ref{sec:loops} uses this rule.
+We can see that \(U\) and \(W(S)\) are different on the input \(1\).
+The step \(1\to2\) puts \(1\) in \(W(S)\), and \(1\) lies outside \(U\).
+
+\subsection*{How far can two stages reach?}
+
+Start at \(7\). How far could \emph{two} stages possibly go before a
+third stage is needed? Taking the full first allowance gives \(b(7)=3\).
+That brings us to \(26\), where \(b(26)=4\). Mark the two endpoints.
+\[
+  7\to11\to17\to\boxed{26}\to13\to20\to10\to\boxed{5}\to8 .
+\]
+Could ending the first stage earlier let the second stage reach \(8\)?
+Write \(x_i=T^i x\). The function \(i\mapsto i+b(x_i)\) is nondecreasing
+because \(b(x_i)\leq1+b(x_{i+1})\). Moving a stage boundary later can
+only move its furthest possible endpoint forward.
+
+In general let \(H_0(x)=0\) and let
+\[
+          H_{j+1}(x)=H_j(x)+b\bigl(T^{H_j(x)}x\bigr).
+          \tag{2}\label{eq:horizon}
+\]
+The reachable times in \(j\) successive allowances are exactly the
+integers from \(0\) to \(H_j(x)\). Indeed, if all times through \(H_j\)
+are available, a zero-length next stage retains them all. Starting
+at \(H_j\) supplies every further time through \(H_{j+1}\), and the
+monotonicity just proved bounds all earlier choices. In particular
+\[
+       x\in W^j(S)\quad\Longleftrightarrow\quad \tau_S(x)\leq H_j(x).
+       \tag{3}\label{eq:witness}
+\]
+
+\section{Which starting numbers need a third stage modulo 9?}\label{sec:nine}
+
+Let \(A=\rset{9}{2}\). Every positive trajectory meets \(A\) by
+Corollary~5.8 of Monks et al. Zarnowski also describes how remainders
+\(2\) and \(8\) occur in the forward dynamics. We ask for the time of
+the first visit to the single remainder \(2\). \cite{monks,zarnowski}
+
+\begin{theorem}[Sharp deadline modulo \(9\)]\label{thm:nine-time}
+For every \(x\in\pos\),
+\[
+              \tau_A(x)\leq\floor{\log_2 x}+3 .
+\]
+Equality holds for \(x=3\cdot2^a\) for every \(a\geq0\).
+\end{theorem}
+\begin{proof}
+Start with odd \(x\) outside \(A\). Its first step has remainder \(2,5\)
+or \(8\), since the image of an odd number is \(2\bmod 3\). From \(5\bmod9\)
+an odd step goes to \(8\), and an even step goes to \(7\). From \(7\) the
+next step goes to \(2\) or \(8\). Thus we either hit \(A\) within three
+steps or arrive at \(y\equiv8\pmod9\) by one of the chronological words
+\(K,KK,KJJ\). Write \(m\) for the length of that word.
+
+Starting at \(y\), exactly \(r=\vTwo(y+1)\) successive odd steps keep
+remainder \(8\) until we reach an even value. Halving gives remainder \(4\),
+from which either parity gives \(2\). To bound the time, use both divisors
+of \(y+1\). We have \(9\cdot2^r\mid y+1\). For the three possible words,
+\(2^m(y+1)\) is respectively \(3x+3,9x+9,3x+9\), each at most \(9(x+1)\).
+Hence \(2^{m+r}\leq x+1\) and
+\[
+        m+r+2\leq\floor{\log_2(x+1)}+2\leq\floor{\log_2x}+3 .
+\]
+For even \(x\), each initial halving reduces \(\floor{\log_2 x}\) by
+exactly one, so the odd-input bound pays for the entire trajectory to \(A\).
+Finally, \(3\cdot2^a\) takes \(a\) halvings to \(3\), then follows
+\(3\to5\to8\to4\to2\). All preceding values miss \(A\), giving the
+first hit at \(a+4=\floor{\log_2(3\cdot2^a)}+3\).
+\end{proof}
+
+How can three stages be necessary when there are only three extra steps
+in the deadline? From \(6\) the first full allowance ends at \(5\) and
+the second ends at \(4\). The next step is the first hit.
+\[
+              6\to3\to\boxed{5}\to8\to\boxed{4}\to2 .
+\]
+To find every such starting number we work backward from the end of the
+first allowance. The same reduction applies to other targets.
+
+\begin{lemma}[The endpoint after the first allowance]\label{lem:small-end}
+Let \(B\subseteq\pos\), let \(C\geq0\) be an integer, and suppose
+\(\tau_B(x)\leq b(x)+C\). If \(x\notin W^2(B)\), then
+\(y=T^{b(x)}x\) satisfies
+\[
+                 b(y)<\tau_B(y)\leq C,\qquad y+1<2^C .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:witness}, the first \(b(x)+b(y)\) steps and the initial
+value all miss \(B\). The first visit from \(y\) is therefore later
+than \(b(y)\) and takes at most the \(C\) steps that remain in the
+deadline. In particular \(\floor{\log_2(y+1)}<C\).
+\end{proof}
+
+\begin{theorem}[Exact rank coverage modulo \(9\)]\label{thm:nine-rank}
+The two-stage exceptions and the full three-stage coverage are
+\[
+ \pos\setminus W^2(A)=\{3\cdot2^a:a\geq1\},
+                  \qquad W^3(A)=\pos .
+\]
+In particular the minimum rank of \(A\) is three.
+\end{theorem}
+\begin{proof}
+If \(x\notin W^2(A)\), Theorem~\ref{thm:nine-time} allows \(C=3\) in
+Lemma~\ref{lem:small-end}. The endpoint \(y\) is one of six integers.
+\[
+\begin{array}{c|rrrrrr}
+y&1&2&3&4&5&6\\ \hline
+b(y)&1&1&2&2&2&2\\
+\tau_A(y)&1&0&4&1&3&5
+\end{array}
+\]
+Only \(5\) has \(b(y)<\tau_A(y)\leq3\). Now \(x=1,2\) already lie in
+\(W(A)\), so \(x\geq3\) and \(b(x)\geq2\). The step into \(5\) came
+from \(3\) or \(10\). The only predecessor of \(10\) is \(20\), already
+in \(A\), so the preceding value was \(3\). Every multiple of three
+has only its double as a predecessor, since an odd step ends at
+\(2\bmod3\). Working back from \(3\) gives \(x=3\cdot2^a\).
+Here \(a=0\) is impossible because \(b(3)=2\) ends at \(8\).
+
+Conversely, take \(a\geq1\). We have \(b(3\cdot2^a)=a+1\).
+The first allowance ends at \(5\), the next two steps end at \(4\), and
+one further step reaches \(2\). Theorem~\ref{thm:nine-time} gives first
+entry exactly at \(a+4\), so precisely three allowances are needed.
+Theorem~\ref{thm:layers} now gives the minimum rank.
+\end{proof}
+
+Every exception in Theorem~\ref{thm:nine-rank} subsequently reaches
+\(2\) and then \(1\). In particular any trajectory that never reaches
+\(1\) would have to visit \(2\bmod9\) within two allowances from
+every one of its starting points.
+
+Even when the exact exceptions are harder to identify, the same
+endpoint argument controls how many there can be.
+
+\begin{corollary}\label{cor:sparse}
+Suppose \(\tau_B(x)\leq b(x)+C\) for every \(x\in\pos\), where \(C\)
+is a fixed nonnegative integer. Put \(q=\floor{(C+1)/\log_2 3}\). Then
+\[
+ \#\{1\leq x\leq X:x\notin W^2(B)\}
+          =O_C\bigl((1+\log_2 X)^{q+1}\bigr)\qquad(X\geq1).
+\]
+In particular the starting numbers covered by two stages have natural
+density one.
+\end{corollary}
+\begin{proof}
+For an exception put \(m=b(x)\) and \(y=T^m x\). If \(s\) of the first
+\(m\) steps are odd, their affine composition gives
+\(3^s x\leq2^m y\leq(x+1)y\). Thus \(3^s\leq2y<2^{C+1}\) by
+Lemma~\ref{lem:small-end}, so \(s\leq q\). For fixed \(m\) there are
+at most \(\sum_{i=0}^q\binom mi\) possible words. Each word and each
+of the fewer than \(2^C\) choices of \(y\) determine at most one
+starting integer, since its word map is affine with positive slope.
+Sum over \(m\leq b(\lfloor X\rfloor)\) to obtain the bound.
+\end{proof}
+
+\subsection*{How large can the value at the next visit be?}
+
+Start at \(11\in A\). Its next visit to \(A\) comes at
+\[
+                    11\to17\to26\to13\to20 .
+\]
+So a quick return can increase the value. Write
+\(r(x)=\min\{t\geq1:T^t x\in A\}\) and \(P(x)=T^{r(x)}x\) for
+\(x\in A\). These exist by Theorem~\ref{thm:nine-time} applied to \(Tx\).
+
+\begin{theorem}[Optimal exponent for the first return value]\label{thm:nine-height}
+Put \(\alpha=\log_2 3\). Every \(x\in A\) satisfies
+\[
+                  P(x)+1\leq (3/2)^5(x+1)^\alpha .
+\]
+For each \(j\geq1\), the starting value \(x_j=3\cdot4^j-1\) lies in \(A\) and
+\[
+         r(x_j)=2j+2,\qquad P(x_j)=\frac{9^{j+1}-1}{4}.
+\]
+Consequently \(\alpha\) is the least real \(p\) for which
+\(P(x)+1\leq C(x+1)^p\) holds on all of \(A\) for some constant \(C>0\).
+\end{theorem}
+\begin{proof}
+The first return is one step to \(Tx\) followed by its first visit to
+\(A\). Since \(Tx\leq2x\), Theorem~\ref{thm:nine-time} gives
+\(r(x)\leq\floor{\log_2 x}+5\). At every step \(T(y)+1\leq(3/2)(y+1)\).
+Multiplying over those steps gives the upper bound, using
+\(1+\log_2(3/2)=\alpha\).
+
+For the lower bound, \(x_j+1=3\cdot2^{2j}\equiv3\pmod9\).
+For \(1\leq i\leq2j\), the first \(i\) steps are odd and satisfy
+\[
+             T^i x_j+1=3^{i+1}2^{2j-i}.
+\]
+Thus every one of those values is \(8\bmod9\). Their last value is
+\(y=3\cdot9^j-1\equiv2\pmod4\). Halving gives an odd integer of
+remainder \(4\bmod9\). Its next step gives
+\((3y+2)/4=(9^{j+1}-1)/4\), of remainder \(2\bmod9\). This proves
+the asserted time is the first return. Finally
+\((x_j+1)^\alpha=3^\alpha9^j\), so
+\[
+       \lim_{j\to\infty}\frac{P(x_j)+1}{(x_j+1)^\alpha}
+              =\frac{9}{4\cdot3^\alpha}>0 .
+\]
+Every smaller exponent therefore fails along this same family.
+\end{proof}
+
+\section{A deadline for the simple-cycle criterion}\label{sec:monks}
+
+What made the modulo-\(11\) calculation possible was the limited choice
+while a trajectory stayed in one loop. The same observation gives a
+uniform time bound across the class of residue graphs in
+Proposition~6.2 of Monks et al. \cite{monks}
+
+\begin{theorem}\label{thm:monks}
+Let \(A\) be a union of residue classes modulo \(d\geq1\) satisfying
+the hypotheses of Proposition~6.2 of Monks et al. Then
+\(A^*=A\cup\{1,2\}\) has a computable finite upper bound on its rank.
+If \(1\in A\) or \(2\in A\), the same holds for \(A\) itself. In either
+case one can compute \(K\) such that every positive \(x\) reaches the
+respective target in at most \(K\log_2(x+1)\) shortcut steps.
+\end{theorem}
+\begin{proof}
+Use their graph with the two parities distinguished on the edges. Delete
+the target residues. If \(3\mid d\), their graph also omits the multiples
+of three. A start divisible by three leaves those vertices after
+\(\vTwo(x)\) halvings and one odd step, at a cost of at most \(b(x)+1\).
+No later value is divisible by three. An earlier visit to \(A^*\) ends
+the argument. Proposition~6.2 gives eventual entry into \(A^*\) because
+every divergent trajectory and every nontrivial positive cycle meets
+\(A\), and the ordinary cycle contains \(1,2\).
+
+Follow the finite trajectory up to just before its first hit. Keep the
+edges between distinct strongly connected components so that exits
+are represented. Such an edge can be used at most once, since a return
+would put both vertices in the same component. Each internal edge of
+a component containing a cycle lies on a cycle. The hypothesis of
+Proposition~6.2 therefore makes the internal edges of that component
+one simple directed cycle. There are at most \(d\) components to visit.
+
+Enter one such cycle at value \(y\). Read its chronological word \(w\)
+from the entrance vertex. Let \(m=|w|\), let \(s\) count its odd steps,
+and let \(c_w\) be the integer for which a full lap sends \(y\) to
+\((3^s y+c_w)/2^m\). For \(D_w(y)=(2^m-3^s)y-c_w\) one lap satisfies
+\[
+                 2^m D_w(T^m y)=3^s D_w(y).
+\]
+Consequently \(k\) complete laps imply \(2^{km}\mid D_w(y)\).
+If \(k\geq1\) and \(D_w(y)=0\), that first lap would give an actual
+positive periodic orbit entirely outside \(A^*\), which the proposition
+excludes. Enumerate the cycle words at all entrance vertices and choose
+an integer \(h\geq0\) with \(2^h\geq |2^m-3^s|+c_w\) for every word.
+For \(k\geq1\), \(2^{km}\leq |D_w(y)|\leq2^h(y+1)\), so
+\(km\leq b(y)+h\). A partial lap and the exit together use at most
+\(d\) further steps. An acyclic singleton uses at most one exit step.
+
+Any segment of length at most \(b(y)+h+d\) fits into \(1+h+d\) stages.
+Use the first allowance and then one step per additional stage as
+needed, since every positive value has an allowance of at least one.
+Thus \(R=3+d(1+h+d)\) stages suffice for \(A^*\), including two for
+the initial multiples of three and one for the final step to the target.
+If \(A\) contains \(1\) or \(2\), one further step on the ordinary cycle
+suffices whenever needed. Apply Theorems~\ref{thm:layers}
+and~\ref{thm:deadline} to the resulting integer rank bound.
+\end{proof}
+
+For instance, their Table~1 includes \(\{5,11\bmod21\}\).
+A start at \(1\) can never reach those two remainders. For that row the
+theorem bounds the time to a listed remainder or to the ordinary cycle.
+For the row \(\{0,2,5\bmod11\}\), the target contains \(2\), and the
+deadline applies to the three remainders themselves. Section~\ref{sec:loops}
+gives the smaller rank bound for that particular row.
+
+\begin{corollary}[Coverage after one stage]\label{cor:one-density}
+For every residue target \(A\) satisfying the graph hypotheses of
+Theorem~\ref{thm:monks}, including targets that miss \(1,2\), we have
+\[
+ \#\{1\leq x\leq X:x\notin W(A)\}
+          =O_{A,d}\bigl((1+\log_2 X)^{d+2}\bigr).
+\]
+In particular \(W(A)\) has natural density one.
+\end{corollary}
+\begin{proof}
+Fix \(m\geq1\). To count possible parity words of length \(m\) avoiding
+\(A\), record the components visited, their entrance and exit vertices,
+and the edges between components. There are finitely many such records,
+independently of \(m\). Inside each component the number of complete
+laps determines the path once its endpoints are specified. Each
+component has at most \(m+1\) possible lap counts, and there are at most
+\(d\) components. If \(3\mid d\), the initial portion on multiples of
+three is either all halvings or a run of halvings and one odd step.
+This costs at most \(m+2\) choices. There are consequently
+\(O_{A,d}((m+1)^{d+1})\) possible words.
+
+All starts following one such word are congruent modulo \(2^m\).
+Indeed, subtracting the affine formulas at two starts shows
+\(2^m\mid 3^s(x-x')\), where \(s\) is the number of odd steps.
+The starts with \(b(x)=m\) form the interval
+\([2^m-1,2^{m+1}-2]\), which contains each remainder modulo \(2^m\)
+exactly once. Hence each word accounts for at most one start missing
+\(A\) in its first allowance there. Summing over \(m\leq b(\lfloor X\rfloor)\)
+gives the claimed estimate.
+\end{proof}
+
+For \(2\bmod9\), a proportion \(1/9\) of all starts are in the target
+at time zero, and a proportion \(8/9\) first enter within one allowance
+after time zero. The remaining starts have density zero even though
+infinitely many require three allowances. For \(S\) modulo \(11\)
+the first two proportions are \(3/11\) and \(8/11\), and for \(U\supset S\)
+they are \(5/11\) and \(6/11\). These are densities of the least number
+of allowances an input needs.
+
+\section{What does one loop leave for the next?}\label{sec:weighted}
+
+The first loop modulo \(11\) multiplies \(y+5\) by \(9/8\) every
+three steps. The second multiplies \(5y-4\) by \(3/8\) every three
+steps, when based at remainder \(3\). The stage bound from
+Theorem~\ref{thm:deadline} allowed three odd steps in either lap.
+The time spent in the second loop actually reduces the size from
+which a later wait can begin.
+
+Suppose a stage starts at \(y\), lasts \(t\leq\ell(y)\) steps and
+exits at \(z\), with \(\ell(z)\leq\ell(y)+(q-1)t\). If the remaining
+wait is at most \(B\ell(z)\), \(B\geq0\), the total satisfies
+\[
+ t+B\ell(z)\leq B\ell(y)+\bigl(1+(q-1)B\bigr)t
+     \leq \max\{B,\,1+qB\}\,\ell(y).
+ \tag{4}\label{eq:weighted}
+\]
+The maximum allows a trajectory to leave a contracting component early.
+Fixed additive errors in the time, exit size, or remaining wait give
+only a fixed additive error in \eqref{eq:weighted}.
+
+\begin{theorem}[Two improved deadlines without an additive term]\label{thm:eleven-weighted}
+Let \(\alpha=\log_2 3\). For every \(x\in\pos\) the two targets of
+Section~\ref{sec:loops} satisfy
+\[
+\begin{aligned}
+ \tau_{\{0,2,5,8,10\}\bmod11}(x)
+     &\leq \left(1+\frac{2\alpha}{3}\right)\log_2(x+1),\\
+ \tau_{\{0,2,5\}\bmod11}(x)
+     &\leq \left(1+\frac{2\alpha}{3}
+                    \left(1+\frac{\alpha}{3}\right)\right)\log_2(x+1).
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+Use the same gaps \(g\) as in the table in Section~\ref{sec:loops}.
+To track the change in size across a partial lap as well as a full
+one, put the following weights on the six remainders.
+\[
+\begin{array}{c|rrr|rrr}
+r&1&4&6&3&7&9\\ \hline
+P(x)/g(x)^3&27&81&243&1&3&9
+\end{array}
+\]
+For \(x>1\), \(P(x)\leq(x+1)^3\). In the first group write
+\(x=11a+r\) and use \(g=a+1\). For \(r=1\), \(x>1\) gives
+\(a\geq1\). For \(r=4,6\) one has \(81\leq5^3\) and
+\(243\leq7^3\). In the second group \(11g\leq5(x+1)\) and
+\(9\cdot5^3\leq11^3\). The input \(1\) reaches both targets in one step.
+
+Each internal step in the first group satisfies \(8P(Tx)=9P(x)\),
+and in the second group it satisfies \(8P(Tx)=3P(x)\). These identities
+follow by moving one column along the appropriate cycle and using the
+gap equation. For example, the odd step \(6\to4\) multiplies \(g\) by
+\(3/2\) and replaces \(243\) by \(81\), giving the factor \(9/8\).
+For an exit into another surviving group the same inequalities hold
+with \(P(Tx)\) replaced by \((Tx+1)^3\). The table gives both exits.
+\[
+\begin{array}{c|c|l}
+\text{exit}&x&\text{required inequality}\\ \hline
+6\to3&22a+6  &8(11a+4)^3\leq9\cdot243(2a+1)^3\\
+9\to10&22a+20&8(11a+11)^3\leq3\cdot9(10a+9)^3
+\end{array}
+\]
+The first follows from \(2(11a+4)\leq11(2a+1)\) and \(11^3\leq9\cdot243\).
+The second follows from \(2(11a+11)\leq3(10a+9)\).
+
+Multiply these inequalities along a stage of \(t\) steps from \(y\)
+to a surviving exit \(z\). If its lap contains \(s\) odd steps, then
+\(8^t(z+1)^3\leq3^{st}(y+1)^3\). Thus \eqref{eq:weighted} applies
+with \(q=s\alpha/3\). Each such stage already has \(t\leq\ell(y)\) by
+the original gap certificate. A stage that hits the target uses this
+time bound directly. For \(U\), the last stage has coefficient one.
+Prepending the first loop gives \(1+2\alpha/3\). For \(S\), the loop
+at \(10\) has coefficient one. Prepending the second and first loops
+in order gives \(B_-=1+\alpha/3\) and \(B_+=1+(2\alpha/3)B_-\).
+
+Only an initial \(8\bmod11\) for \(S\) remains. If \(x\) is even, one
+step takes it to \(4\bmod11\). Since \(x\geq8\),
+\(\ell(x)-\ell(x/2)\geq1/2\) and \(B_+\geq2\), paying for this step.
+If \(x\) is odd, it moves to \(7\bmod11\), where the cost is
+\(B_-\ell(Tx)=B_-(\ell(x)+\alpha-1)\). Here \(B_+-B_-\geq1\),
+\(\ell(x)\geq3\), and \(1+B_-(\alpha-1)\leq3\), which pays for
+the odd step as well.
+\end{proof}
+
+\subsection*{When a component allows switching}
+
+Use the full residue graph modulo \(d\), with an edge for each
+possible actual parity step. Delete the target residues \(A\) and
+their incident edges. An \emph{avoiding cycle of integers} is a
+periodic trajectory of positive integers wholly outside \(A\). Let
+\(Z\) consist of the integers on all such cycles.
+
+\begin{theorem}[Deadline from the fractions of odd steps]\label{thm:component-rates}
+Let \(p_C\) be the largest fraction of odd edges on a simple cycle in
+each strongly connected component \(C\) containing a cycle. Assume each
+such component is one simple directed cycle or satisfies
+\(p_C<1/\alpha\). There may be arbitrary
+switching inside a component with this property. Then \(Z\) is finite
+and computable. Every \(x>0\) satisfies
+\[
+     \tau_{A\cup Z}(x)\leq B\log_2(x+1)+D
+\]
+for a computable \(D\). Compute \(B\) backward on the component graph.
+At a component \(C\) take \(M\) to be the largest coefficient at a
+possible next component, including \(0\) as a possible end. Assign
+\[
+ B_C=\begin{cases}
+ M,& C\text{ has no cycle},\\
+ \max\{M,1+\alpha p_C M\},& C\text{ is a simple cycle of odd fraction }p_C,\\
+ \max\{M,(1-\alpha p_C)^{-1}\},& C\text{ allows switching}.
+ \end{cases}
+\]
+Take \(B=\max(\{0\}\cup\{B_C\})\). In particular the finite check
+\(Z=\varnothing\) is equivalent to every positive start visiting \(A\).
+\end{theorem}
+\begin{proof}
+First suppose \(C\) is simple. Start reading its word \(w\) at the
+entrance vertex, write \(m=|w|\), \(s=\#K(w)\), and let \(v=T^{km}y\)
+after \(k\) full laps. The gap identity from Theorem~\ref{thm:monks} gives
+\[
+           2^{km}D_w(v)=3^{ks}D_w(y).
+\]
+An integer cycle in this component returns to its entrance after a
+positive number of laps. Since \(2^m\ne3^s\), its entrance value must
+be the one candidate \(c_w/(2^m-3^s)\). Check its positivity, residue
+and actual itinerary for each rotation of \(w\). This finds \(Z\) here.
+On a completed lap before hitting \(A\cup Z\) the gap is nonzero.
+For any integer \(u>0\) with nonzero gap,
+\[
+       u+1\leq(c_w+2)|D_w(u)|,\qquad
+       |D_w(u)|\leq (|2^m-3^s|+c_w)(u+1).
+\]
+The identity now gives \(km\leq\ell(y)+O_C(1)\) and
+\(\ell(v)\leq\ell(y)+(\alpha p_C-1)km+O_C(1)\).
+A partial lap and one exit cost at most \(m\) steps. They change the
+two estimates by bounded amounts, including when \(k=0\).
+Equation~\eqref{eq:weighted} then gives the simple-cycle coefficient.
+
+Now suppose switching is possible. Write \(p=p_C\), \(N=|C|\),
+\(\delta=1-\alpha p>0\) and \(\theta=3^p/2=2^{-\delta}<1\).
+Erasing closed subwalks from any internal walk of length \(t\) leaves
+a simple path of length less than \(N\). Each erased closed walk is
+a union of simple cycles, so the walk has at most \(pt+N\) odd edges.
+Its affine slope is at most \(K\theta^t\), where \(K=3^N\).
+This estimate also holds for every suffix of the walk. Each individual
+step adds either \(0\) or \(1/2\) to its linear part, whence
+\[
+               T^t y\leq K\theta^t y+H,\qquad
+               H=\frac{K}{2(1-\theta)} .
+\]
+Repeating a periodic trajectory arbitrarily often shows that every
+integer on it is at most \(H\). Thus a finite search in this component
+finds all its avoided integer cycles.
+
+After \(\lceil\ell(y)/\delta\rceil\) internal steps, every further
+value inside the component is at most \(K+H\). A segment avoiding
+\(Z\) cannot repeat an integer. Counting these bounded values gives
+\(t\leq\ell(y)/\delta+O_C(1)\) for its duration, including a possible
+exit step. The same affine bound gives the exit log size at most
+\(\max\{0,\ell(y)-\delta t\}+O_C(1)\). The duration bound makes this
+at most \(\ell(y)-\delta t+O_C(1)\). Including a suffix of coefficient
+\(M\), the total cost is therefore at most
+\[
+ M\ell(y)+(1-\delta M)t+O_G(1)
+       \leq \max\{M,1/\delta\}\ell(y)+O_G(1).
+\]
+An acyclic component costs at most one step. Along any avoiding path
+the components occur without return, so backward induction gives the
+stated bound. The estimates also bound every finite avoiding prefix,
+which excludes infinite avoidance of \(A\cup Z\). All additive constants
+come from the finitely many lap words, the displayed geometric bounds,
+and finitely many exits. Each can be rounded upward before the induction.
+\end{proof}
+
+Monks et al., Proposition~6.5(a), use the same strict cycle-fraction
+inequality to prove forward sufficiency. Theorem~\ref{thm:component-rates}
+adds a first-entry clock, accounts for positive periodic exceptions,
+and permits simple expanding cycles on the same component path.
+For their pruned graph when \(3\mid d\), an initial multiple of three
+takes \(a=\vTwo(x)\) halvings and one odd step to leave. Its new value
+satisfies \(y+1\leq(3/2)(x/2^a+1)\), so adding this prefix replaces
+\(B\) by at most \(\max\{1,B\}\) in the deadline. \cite{monks}
+
+\subsection*{Exactly when does a fixed number of steps force descent?}
+
+There is a converse when the only question is whether an orbit must
+hit the target or fall below its start within a fixed number of steps.
+Vasilyev's Theorem~5.11 gives a related equivalence for modified
+Collatz maps with a branch rule periodic modulo a power of two. Here the
+map is fixed, the deleted target can have any modulus, and the obstruction
+keeps every intermediate iterate above the start. The proof uses the
+following path property of the full residue graph. \cite{vasilyev}
+
+\begin{lemma}[Lifting a finite residue path]\label{lem:lift-path}
+For every \(d\geq1\), every parity-labelled path of length \(h\) in the
+full residue graph modulo \(d\) is realized by all members of some
+positive arithmetic progression of common difference \(d2^h\).
+\end{lemma}
+\begin{proof}
+For \(h=0\) take the prescribed initial residue. Suppose the first
+\(h\) steps are realized at \(x_0+d2^h n\) for all \(n\geq0\) and
+have \(s\) odd steps. Their endpoints are \(T^h x_0+d3^s n\) by the
+affine formula. A representative for the prescribed next edge exists
+by the definition of a residue edge. Its class modulo \(2d\) determines
+both its parity and its image modulo \(d\). The endpoints have the
+same residue modulo \(d\) as that representative. Since \(3^s\) is odd,
+the two parities of \(n\) realize both lifts modulo \(2d\). Keep the
+required parity of \(n\) to extend the progression by one step.
+\end{proof}
+
+\begin{theorem}[Uniform descent or target entry]\label{thm:uniform-descent}
+Fix any modulus \(d\geq1\) and any union \(A\) of residue classes.
+Consider the full parity-labelled graph after deleting \(A\).
+The following conditions are equivalent.
+\begin{enumerate}
+\item Every simple avoiding cycle of length \(m\) with \(s\) odd
+steps satisfies \(3^s<2^m\).
+\item For each rational \(0<\eta<1\) there are computable integers
+\(h\geq1,X\geq1\) such that every \(x\geq X\)
+satisfies \(\tau_A(x)\leq h\) or \(T^h x\leq\eta x\).
+\item There are \(h\geq1,X\) such that every \(x\geq X\) hits \(A\)
+within \(h\) steps or has \(T^j x<x\) for some \(1\leq j\leq h\).
+\end{enumerate}
+If the first condition fails, then for every \(h\) a positive
+arithmetic progression of starts avoids \(A\) through time \(h\)
+and has \(T^j x>x\) for \emph{every} \(1\leq j\leq h\).
+\end{theorem}
+\begin{proof}
+An acyclic avoidance graph gives \(\tau_A(x)\leq d\). Otherwise let
+\(p\) be the largest odd-step fraction among its simple cycles. Under
+the first condition the cycle-erasing argument in
+Theorem~\ref{thm:component-rates} applies to the entire graph with
+\(K=3^d,\ \theta=3^p/2<1,\ H=K/(2(1-\theta))\).
+For every surviving length-\(h\) path,
+\(T^h x\leq K\theta^h x+H\). Choose \(h\) with \(K\theta^h\leq\eta/2\)
+and \(X\geq2H/\eta\). This proves the second condition, and taking
+\(\eta=1/2\) gives the third.
+
+Conversely, for a cycle that fails the first condition one has
+\(3^s>2^m\), since \(2^m\) is even and \(3^s\) odd. Give its edges
+weights \(\log(1/2)\) and \(\log(3/2)\) for \(J\) and \(K\).
+Their sum is positive. Rotate the word to start at a minimum of the
+partial sums on one lap. Every prefix of the indefinitely repeated
+rotated word has nonnegative weight, including prefixes that cross
+the original start. The slope \(3^a/2^j\) for \(j>0\) rules out zero
+weight on any nonempty prefix. Every such slope is therefore
+strictly greater than one. All affine offsets are nonnegative.
+Realize the first \(h\) edges by Lemma~\ref{lem:lift-path}. Every
+member \(x\) of this progression stays outside \(A\), with \(T^j x>x\)
+at every positive time through \(h\). This excludes the third condition.
+\end{proof}
+
+The progression in this obstruction may change with \(h\).
+For instance, the first loop modulo \(11\) has slope \(9/8\).
+It gives arbitrarily long stretches above the start outside either of
+our targets, even though Theorem~\ref{thm:eleven-weighted} bounds every
+first visit logarithmically.
+
+\section{Build nested targets of prescribed rank}
+
+Return to the two marked allowances from \(7\). Modulo
+\(64\), declare everything a target except the first eight remainders
+on the displayed path. Thus \(5\) is the last excluded remainder and
+\(8\) is the first hit from \(7\), at time eight. Since \(H_2(7)=7\),
+\eqref{eq:witness} rules out rank two.
+
+For the upper bound, a number with the same remainder as an entry of
+the path has the same parity. Its image agrees with the next entry
+modulo \(32\). All eight excluded remainders are below \(32\), so a
+surviving step must go to the next entry. Each lift is at least its
+displayed remainder and has at least its allowance. The following
+certificate can also be checked along the seven surviving arrows.
+\[
+\begin{array}{c|rrrrrrrr}
+r&7&11&17&26&13&20&10&5\\ \hline
+\rho&3&3&3&2&2&2&2&1\\
+g&4&2&1&8&4&2&1&1
+\end{array}
+\]
+Every other remainder has rank and gap zero. This target has
+\emph{minimum rank three}. By ending the exclusion list at \(7\),
+then \(26\), then \(5\), we obtain nested targets of minimum ranks
+one, two and three on the same modulus.
+
+\subsection*{Ladders of arbitrary finite length}
+
+The preceding construction suggests a general recipe. Mark the
+furthest times in \eqref{eq:horizon}, then turn the initial stretch of
+the trajectory into the excluded remainders.
+
+\begin{lemma}[Turning a trajectory into targets]\label{lem:prefix}
+Fix \(n\geq1\). Suppose the integers \(x_i=T^i x\) are distinct for
+\(0\leq i\leq H_n(x)\). Take a power of two \(Q>2\max_{i\leq H_n(x)}x_i\).
+Put \(S_0=\pos\), and for \(1\leq j\leq n\) put
+\[
+ S_j=\{y\in\pos: y\bmod Q\notin\{x_0,\ldots,x_{H_{j-1}(x)}\}\}.
+\]
+Then \(S_0\supsetneq S_1\supsetneq\cdots\supsetneq S_n\), and
+\(\rank(S_j)=j\). The certificates can be chosen constant on residue classes.
+\end{lemma}
+\begin{proof}
+Fix \(j\geq1\), write \(H_k=H_k(x)\), and set \(m=H_{j-1}+1\leq H_j\).
+From \(x\) the first hit is exactly at time \(m\), by distinctness.
+Equation~\eqref{eq:witness} rules out rank \(j-1\).
+
+Any input outside \(S_j\) has remainder \(x_i\) with \(i<m\).
+Its next remainder agrees with \(x_{i+1}\) modulo \(Q/2\), since
+adding \(Q\) to an input adds \(Q/2\) or \(3Q/2\) to its image.
+The only possible surviving successor is \(x_{i+1}\), since
+all excluded remainders are below \(Q/2\). At \(i=m-1\) both possible
+successors enter the target.
+
+Use the boundaries \(t_0=0,t_1=H_1,\ldots,t_{j-1}=H_{j-1},t_j=m\).
+On the class \(x_i\bmod Q\), for \(t_k\leq i<t_{k+1}\), set
+\[
+        \rho=j-k,\qquad g=2^{t_{k+1}-i-1}.
+\]
+Set both to zero on the target. At an internal step the gap halves.
+Crossing a boundary lowers the rank. To check the gap size, use
+\(i+b(x_i)\geq t_k+b(x_{t_k})=H_{k+1}\geq t_{k+1}\).
+Every positive lift \(y\) of \(x_i\) satisfies \(y\geq x_i\), so
+\(2g\leq2^{b(x_i)}\leq y+1\). This supplies the upper bound for every
+starting number. Each successive exclusion list grows strictly since
+\(b(y)\geq1\).
+\end{proof}
+
+\begin{theorem}[Realization of every finite rank]\label{thm:ladder}
+For every \(n\geq1\) there is one power-of-two modulus and a nested
+family of residue targets of minimum ranks \(0,1,\ldots,n\). The modulus
+may depend on \(n\).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:prefix} reduces this to finding one orbit without
+a repetition through \(H_n(x)\). The appendix derives such inputs
+from Inselmann's orbit approximation theorem. \cite[Theorem~1.1]{inselmann}
+\end{proof}
+
+This also gives a way to build the tables for a chosen \(n\). Try
+\(x=1,2,3,\ldots\), computing \eqref{eq:horizon} and stopping a trial
+at its first repeated value. Keep the first trial that stays distinct
+through \(H_n(x)\), choose \(Q\) as in the lemma, and write down the
+successive exclusion lists. The theorem guarantees that this search ends.
+
+For these particular \(S_j\), every input hits within the fixed number
+\(H_{j-1}(x)+1\) of steps for \(j\geq1\), and increasing \(Q\)
+makes their densities arbitrarily close to one. The two-loop example
+in Section~\ref{sec:loops} has waits that grow with the starting number.
+
+\subsection*{An open rank question modulo 11}
+Return to \(S=\rset{11}{0,2,5}\). The table gives \(\rank(S)\leq3\), and
+Theorem~\ref{thm:two} gives \(\rank(S)\geq2\) since \(S\subset U\).
+Does any \(x\) miss all three remainders at every time from zero through
+\(H_2(x)\), including both endpoints? Here
+\[
+       H_2(x)=b(x)+b\bigl(T^{b(x)}x\bigr).
+\]
+For \(1753\), the first ten steps end at \(139\), and step eleven first
+hits \(S\) at \(209\). Among \(1\leq x\leq2^{24}\), direct enumeration
+found 96 inputs still waiting after one allowance and none after two.
+One input still waiting after two would prove minimum rank three.
+A proof that all \(x\) hit by \(H_2(x)\) would give a rank-two
+certificate by Theorem~\ref{thm:layers}.
+
+\appendix
+\section{Why a long enough prefix exists}\label{app:density}
+
+A later iterate smaller than everything in an initial stretch certifies
+that the stretch has no repetition. Any earlier repetition would have
+trapped the trajectory in a cycle.
+
+Fix \(n\geq1\). Put \(\delta=1-\log_2\sqrt3\), \(p=1-\delta\) and
+\(c=p^n>0\). Write \(D=\log_2 x\) and \(K=\lfloor D/\delta\rfloor\).
+Inselmann's Theorem~1.1, in base-two logarithms, says that for every
+\(\varepsilon>0\) a set of starting values of natural density one satisfies
+\[
+ (1-\varepsilon)D-\delta t
+ \ \leq\ \log_2(T^t x)\
+ \leq\ (1+\varepsilon)D-\delta t
+       \qquad(0\leq t\leq K).
+ \tag{5}\label{eq:inselmann}
+\]
+In particular we may take such \(x\) arbitrarily large. \cite{inselmann}
+
+Choose \(0<\varepsilon<c/8\) and \(D\) large enough that \(1/D<c/8\)
+and \(\delta/D<c/8\). Since \(b(y)\leq\log_2 y+1\), the upper bound
+in \eqref{eq:inselmann} gives
+\(H_{j+1}\leq pH_j+(1+\varepsilon)D+1\) whenever \(H_j\leq K\).
+Induction through \(j=n\) gives
+\[
+ \frac{\delta H_j}{D}\leq(1+\varepsilon+1/D)(1-p^j)
+       \leq(1+c/4)(1-c)\leq1-3c/4 .
+\]
+This also verifies \(H_j\leq K\) at each use of the approximation.
+For every \(t\leq H_n\) the lower bound in \eqref{eq:inselmann}
+gives \(\log_2(T^t x)>(5c/8)D\). At \(K\) the upper bound gives
+\(\log_2(T^K x)\leq\varepsilon D+\delta<(c/4)D\).
+If a value had repeated by \(H_n\), the subsequent trajectory would
+cycle among values already seen by \(H_n\). The strictly smaller
+value at \(K\) rules this out. This proves the hypothesis of
+Lemma~\ref{lem:prefix} for each fixed \(n\).
+\bigskip
+
+\noindent\textit{Formal verification.}
+The Lean module \texttt{RankedGap} proves Theorem~\ref{thm:deadline}.
+\texttt{RankedGapExamples} and \texttt{ElevenModTarget} supply the finite
+certificates. \texttt{TwoLoopRankSeparation} verifies both bounds in
+Theorem~\ref{thm:two} and the lower bound inherited by \(S\).
+\texttt{RankWindows} proves the exact rank criterion, the compression
+formula, \eqref{eq:witness}, and the modulo-64 example.
+Theorems~\ref{thm:nine-time} and~\ref{thm:nine-rank} and
+Lemma~\ref{lem:small-end} are verified in \texttt{CompressedModNine}
+and \texttt{ModNineRanks}. The logarithmic form of the return-height
+bound and the exact values along the sharpness family in
+Theorem~\ref{thm:nine-height} are verified in \texttt{ModNineReturn}.
+The displayed limit then follows by division.
+\texttt{WordGraphPhases} proves the abstract
+graph deadline. \texttt{CycleDeadlines} verifies \eqref{eq:weighted},
+the weighted-cube estimates and the two all-input bounds of
+Theorem~\ref{thm:eleven-weighted}. The graph applications in
+Theorems~\ref{thm:monks}, \ref{thm:component-rates}
+and~\ref{thm:uniform-descent}, the lifting lemma,
+Corollaries~\ref{cor:sparse} and~\ref{cor:one-density},
+and the arbitrary-rank construction using Inselmann's theorem are proved
+in this paper.
+
+\begin{thebibliography}{9}
+\bibitem{monks}
+K. Monks, K. G. Monks, K. M. Monks and M. Monks,
+\emph{Strongly sufficient sets and the distribution of arithmetic
+sequences in the \(3x+1\) graph},
+Discrete Mathematics \textbf{313} (2013), 468--489.
+\href{https://arxiv.org/pdf/1204.3904}{Full text}.
+
+\bibitem{vasilyev}
+O. Vasilyev, \emph{Up or down at every integer: Collatz-type maps of
+arbitrary sets and the up-down graph}, arXiv:2611.20344v2 (2026).
+\href{https://arxiv.org/abs/2611.20344}{Full text}.
+
+\bibitem{zarnowski}
+R. Zarnowski, \emph{A refinement of the \(3x+1\) conjecture},
+Notes on Number Theory and Discrete Mathematics \textbf{26} (2020),
+234--244. \href{https://doi.org/10.7546/nntdm.2020.26.3.234-244}{Full text}.
+
+\bibitem{inselmann}
+M. Inselmann, \emph{An approximation of the Collatz map and a lower bound
+for the average total stopping time}, arXiv:2402.03276v3 (2024).
+\href{https://arxiv.org/abs/2402.03276}{Full text}.
+\end{thebibliography}
+\end{document}

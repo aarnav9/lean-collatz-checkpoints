@@ -1,0 +1,68 @@
+module
+
+import all MainResults
+import all MergerProofs
+import all ResiduePressure
+import all MergerProofs.Runs
+import all MergerProofs.Construction
+import all MergerProofs.FiniteDeadline
+import all MergerProofs.PrimeAtClock
+import all MergerProofs.PrimeCofactors
+import all ResiduePressure.Deadline
+import all ResiduePressure.SmallerRoot
+import all MergerProofs.InverseTree
+import all MergerProofs.InversePaths
+import all MergerProofs.LinearCoefficient
+import all MergerProofs.Lift
+import all MergerProofs.LowerBound
+import all MergerProofs.Orbit
+import all ResiduePressure.LogGrowth
+import all ResiduePressure.ParityThreshold
+import all ResiduePressure.Frequency
+import Lean.Util.CollectAxioms
+
+/-! Check every theorem and axiom defined in a supplement module, including private ones. -/
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  if env.header.moduleNames.any (`CollatzProofs |>.isPrefixOf ·) then
+    throwError "The supplement imported the full research project."
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut count : Nat := 0
+  let mut used : Array Name := #[]
+  for (name, info) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? name | continue
+    let owner := env.header.moduleNames[idx.toNat]!
+    unless owner == `MainResults || (`MergerProofs |>.isPrefixOf owner) ||
+        (`ResiduePressure |>.isPrefixOf owner) do continue
+    match info with
+    | .thmInfo _ | .axiomInfo _ =>
+      let axioms ← Lean.collectAxioms name
+      if axioms.contains name then throwError "Custom axiom {name} in {owner}"
+      for ax in axioms do
+        unless allowed.contains ax do throwError "Unexpected axiom {ax} in {name}"
+        unless used.contains ax do used := used.push ax
+      count := count + 1
+    | _ => pure ()
+  if count == 0 then throwError "No supplement theorems found."
+  logInfo m!"Audited {count} local declarations. Axiom union: {used}"
+
+#print axioms Collatz.CheckpointInverseTree.checkpoint_merger_theorem
+#print axioms Collatz.CheckpointInverseTree.merger_error_bound
+#print axioms Collatz.CheckpointInverseTree.uniform_coefficient_iff
+#print axioms Collatz.CheckpointDepthBarrier.checkpoint_log_delay
+#print axioms Collatz.CheckpointDepthBarrier.fixed_slack_bounds_valuation
+#print axioms Collatz.ResiduePressure.parity_bound_of_avoids
+#print axioms Collatz.ResiduePressure.descent_or_entry
+#print axioms Collatz.ResiduePressure.reaches_one_of_avoids
+
+#print axioms Collatz.CheckpointInverseTree.sharp_checkpoint_merger_theorem
+#print axioms Collatz.CheckpointInverseTree.merger_progression_at_clock
+#print axioms Collatz.CheckpointInverseTree.prime_cofactors_at_clock
+#print axioms Collatz.CheckpointInverseTree.prime_uniform_coefficient_iff
+#print axioms Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline
+#print axioms Collatz.ResiduePressure.reduction_deadline_iff
+#print axioms Collatz.ResiduePressure.least_counterexample_checkpoint_sharp
+#print axioms Collatz.ParityFrequency.drop_iff
+#print axioms Collatz.ParityFrequency.deep_frequency_of_sparse_twenty

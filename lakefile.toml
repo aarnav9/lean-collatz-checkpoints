@@ -1,0 +1,24 @@
+name = "collatz_results"
+version = "0.1.0"
+srcDir = "lean"
+defaultTargets = ["MainResults", "Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MergerProofs"
+
+[[lean_lib]]
+name = "ResiduePressure"
+
+[[lean_lib]]
+name = "MainResults"
+
+[[lean_lib]]
+name = "Audit"
