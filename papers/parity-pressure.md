@@ -4,6 +4,8 @@
 
 Use the shortcut Collatz map. Count the input of each step. A stretch of $n$ steps has $n$ inputs and one final endpoint. The parity count uses the inputs. The deadlines below include the endpoint.
 
+The paper allows independent binary and ternary depths and unions of the resulting conditions. The examples below use the single pair $(k,k)$, so the target condition becomes $6^k\mid y+1$. The exit class appears because three consecutive odd steps put the orbit at $-1\bmod 27$. From an even input in that class the next two values have residues $13$ and $20$, whatever the parity of the intermediate value. [General theorem and proof](parity-pressure/main.pdf)
+
 **Parity bound.** On any finite stretch whose inputs avoid the remainders 20 and 26 modulo 27, the odd steps can outnumber the even steps by at most three.
 
 To see where three comes from, assign each remainder a value using this table.
@@ -68,7 +70,7 @@ steps the orbit of $m$ must reach either
 The first possibility is available at every depth $k$. The theorem leaves open
 whether an orbit can satisfy these alternatives indefinitely. [Smaller roots and the conditional theorem](../lean/ResiduePressure/SmallerRoot.lean)
 
-**Persistent avoidance.** Reapply the deadline whenever the orbit drops to a smaller positive value. Strong induction gives a visit to 1. Applying this argument to any tail shows that an orbit that never reaches 1 must visit the union of the two residue classes infinitely often. The Lean theorem `reaches_one_of_avoids` proves the persistent-avoidance implication. [Formal statement](../lean/ResiduePressure.lean)
+**Persistent avoidance.** If every iterate avoids both $20$ and $26$ modulo $27$, the four-step lemma gives a smaller positive value at each start above one. Strong induction gives a visit to $1$. Applied to each tail, this shows that an orbit never reaching $1$ visits $\{20,26\}\bmod 27$ infinitely often. [Formal statement](../lean/ResiduePressure.lean)
 
 ## From exact halvings to checkpoint frequency
 
@@ -114,4 +116,4 @@ On an escaping orbit the correction $\log(1+1/(3x_i))$ at each odd input
 tends to zero, so its average over the segment tends to zero. The exact
 product and $x_n\ge1$ then give $\liminf s_n/n\ge\log 2/\log 3$.
 Divide the finite inequality by $n$ and use $A(n)/n\to0$. This gives the
-claimed lower bound at each fixed depth. [Finite counting inequality](../lean/ResiduePressure.lean#L127) · [Lean proof of the frequency theorem](../lean/ResiduePressure/Frequency.lean#L83)
+claimed lower bound at each fixed depth. [Finite counting inequality](../lean/ResiduePressure.lean) · [Lean proof of the frequency theorem](../lean/ResiduePressure/Frequency.lean)

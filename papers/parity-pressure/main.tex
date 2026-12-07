@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/3d5251e2605b2f8b880ee3c27ecf3a48b458cbc7/lean/#1\#L#2}{\code{#3}}}
+\title{Sharp deadlines and visit frequencies\\for Collatz valuation targets}
+\author{Aarnav Devulapalli\\[0.35em]
+  \small With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\date{}
+\hypersetup{
+  pdftitle={Sharp deadlines and visit frequencies for Collatz valuation targets},
+  pdfauthor={Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An odd shortcut Collatz step exchanges one factor of two in the current
+integer plus one for a factor of three. Consider any nonempty union of
+target conditions \(2^a3^b\mid y+1\), with \(a\ge1\) and \(b\ge3\), and
+let \(d\) be the least \(a+b\) in the union. From every \(x>1\), the orbit
+drops below \(x\), enters the exit class \(20\bmod27\), or meets a target
+condition within \(d+1\) steps. This deadline is exact. One arithmetic
+progression of starts attains it for every union with the same \(d\).
+A finite count of odd and even steps also bounds visit frequencies. On an
+orbit tending to infinity with zero frequency in the exit class, the lower
+visit frequency in each fixed target union is at least \(2\log 2/\log 3-1\).
+\end{abstract}
+
+\section{What an odd run records}
+
+Write \(x_0=x\) and \(x_{i+1}=T(x_i)\) for the successive values of the
+shortcut Collatz map. One step halves an even input and sends an odd
+input \(u\) to \((3u+1)/2\). For an odd input,
+\begin{equation}\label{eq:shift}
+                     T(u)+1=\frac{3(u+1)}{2}.
+\end{equation}
+Let \(\nu_p(m)\) be the number of factors of the prime \(p\) in the
+positive integer \(m\). If \(u+1\) has \(r\) factors of two and \(s\)
+factors of three, then \(T(u)+1\) has \(r-1\) and \(s+1\), respectively.
+The sum stays constant throughout consecutive odd steps. A condition
+\(2^a3^b\mid u+1\) asks whether this exchange has put at least \(a\)
+factors on the binary side and at least \(b\) on the ternary side.
+
+Where does the orbit go when the odd run ends? Modulo any odd \(q\ge3\),
+the odd branch fixes \(-1\). The even branch from that residue begins
+a two-step path with the same endpoint for either next parity,
+\[
+ -1\ \xrightarrow{\ \mathrm{even}\ }\ -\tfrac12
+     \ \xrightarrow{\ \mathrm{either\ parity}\ }\ -\tfrac14
+       \qquad(\bmod q).
+\]
+The fractions denote multiplication by modular inverses. At \(-1/2\) the
+two branch formulas agree since their difference is \((2u+1)/2\).
+Three consecutive odd steps put every starting value at \(-1\bmod 3^3\)
+by~\eqref{eq:shift}. At this modulus the path reads
+\(26\longrightarrow13\longrightarrow20\). This gives the fixed exit class
+\[
+ E=\{y>0:27\mid 4y+1\}=\{y>0:y\equiv20\pmod{27}\}.
+\]
+For \(x>1\), Lemma~\ref{lem:four} shows that every shorter opening run gives
+a strict descent or a visit to \(E\) by time four.
+
+\section{An exact deadline for a family of sets}
+
+Choose any nonempty collection \(\mathcal D\) of integer pairs
+\((a,b)\) with \(a\ge1\) and \(b\ge3\). Define
+\[
+ B_{\mathcal D}=\{y>0:\ 2^a3^b\mid y+1
+                     \text{ for some }(a,b)\in\mathcal D\},
+ \qquad d=\min_{(a,b)\in\mathcal D}(a+b).
+\]
+The collection \(\mathcal D\) may be finite or infinite. For \(x>1\) start
+the clock at time zero and stop it at the first strict descent below
+the starting value or the first visit to either checkpoint. Its stopping time is
+\[
+ \tau_{\mathcal D}(x)
+   =\min\{t\ge0:\ x_t<x\ \text{or}\ x_t\in E\cup B_{\mathcal D}\},
+ \qquad \min\varnothing=\infty .
+\]
+
+\begin{theorem}\label{thm:deadline}
+For every such \(\mathcal D\),
+\[
+                    \max_{x>1}\tau_{\mathcal D}(x)=d+1.
+\]
+Every start satisfying \(3\mid x\) and \(\nu_2(x+1)=d-1\) attains the
+maximum. Its first event is a visit to \(E\).
+\end{theorem}
+
+Taking \(\mathcal D=\{(k,k)\}\) recovers \(6^k\mid y+1\) and the deadline
+\(2k+1\) for every \(k\ge3\). If either
+\((a+1,b)\) or \((a,b+1)\) is acceptable, the deadline is \(a+b+2\).
+The two divisibility conditions admit different integers. Their common
+total depth determines the worst wait.
+
+A companion theorem treats the first visit to an arbitrary target \(S\)
+with a ranked-gap certificate~\cite{ranked}. The rank is at most \(R\)
+and vanishes exactly on \(S\). Outside \(S\) the certificate supplies an
+integer gap with \(0<2g(x)\le x+1\). Each step either lowers the rank
+or preserves it with \(2g(Tx)\in\{g(x),3g(x)\}\). Every positive \(x\)
+then visits \(S\) within
+\((\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)\) steps.
+In
+Theorem~\ref{thm:deadline} a strict descent also stops the clock. For
+example, \(4\) drops to \(2\) in one step and its subsequent orbit stays
+in \(\{1,2\}\), outside both checkpoints.
+
+\begin{lemma}\label{lem:four}
+For \(x>1\), there is a strict descent by time four, \(27\mid x_3+1\),
+or \(x_4\in E\).
+\end{lemma}
+\begin{proof}
+An even first input gives immediate descent. An odd input followed by an
+even input gives \(x_2=(3x+1)/4<x\). Consider two initial odd inputs.
+If the third is odd then \(8(x_3+1)=27(x+1)\).
+If the third is even, \(x_2\equiv-1\pmod9\) and \(x_3=x_2/2\equiv4\pmod9\).
+An odd fourth input gives \(2x_4=3x_3+1\equiv13\pmod{27}\), so \(x_4\in E\).
+An even fourth input gives \(x_4=(9x+5)/16<x\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deadline}]
+Take a pair \((a,b)\) of least sum. Lemma~\ref{lem:four} leaves only
+\(y=x_3\) with \(27\mid y+1\), since \(d\ge4\). Write
+\(r=\nu_2(y+1)\) and \(s=\nu_3(y+1)\ge3\). The next \(r\) inputs are
+odd and \(T^r(y)\) is even. For all \(0\le j\le r\),
+\begin{equation}\label{eq:run}
+ \bigl(\nu_2(T^j(y)+1),\,\nu_3(T^j(y)+1)\bigr)=(r-j,s+j).
+\end{equation}
+If \(r\ge d-3\), take \(j=b-3\). The two coordinates are then at least
+\(a\) and \(b\), giving a visit to \(B_{\mathcal D}\) by time \(b\).
+If \(r\le d-4\), the even state at the end of the run is still
+\(-1\bmod27\). Two more steps reach \(E\). This takes at most
+\(3+r+2\le d+1\) steps from \(x\).
+
+For equality, let \(r=d-1\) and take \(x\) as in the theorem. Since
+\(3\mid x\), the opening run has initial ternary valuation zero.
+Its valuation pairs, including the first even state, are
+\[
+                     (r,0),(r-1,1),\ldots,(0,r).
+\]
+Each pair sums to \(d-1\), so the whole run misses \(B_{\mathcal D}\).
+All its iterates are at least \(x\). A visit to \(E\) would have ternary
+valuation exactly one and could therefore occur only at time one. But
+\(x_1=(3x+1)/2\equiv5\pmod9\), while \(E\) has remainder \(2\bmod9\).
+
+At time \(r\ge3\) the even state is \(-1\bmod27\). Its half has remainder
+\(13\bmod27\), so the half has ternary valuation zero after adding one.
+Writing \(z=x_{r-2}\), the last two odd steps and the following halving
+give \(x_{r+1}=(9z+5)/8>z\ge x\).
+The next step reaches \(E\) at time \(r+2=d+1\).
+
+The witness conditions are \(x\equiv0\pmod3\) and
+\(x\equiv2^{d-1}-1\pmod{2^d}\). By the Chinese remainder theorem
+they give one residue class modulo \(3\cdot2^d\). In particular,
+\(10^{d-1}-1\) is a witness at every allowed \(d\). On the diagonal
+\(d=2k\), the original start \(5\cdot2^{2k-1}-1\) belongs to this progression.
+\end{proof}
+
+\section{Counting visits on one orbit}
+
+Among the \(n\) inputs \(x_0,\ldots,x_{n-1}\), let \(s_n\) count odd
+inputs, \(A_n\) visits to \(E\), and \(B_n\) visits to \(B_{\mathcal D}\).
+A state satisfying several depth conditions is counted once. The signed
+quantity \(2s_n-n\) counts the excess of odd over even steps.
+
+\begin{theorem}\label{thm:counts}
+Every positive start and every \(n\ge0\) satisfy
+\begin{equation}\label{eq:finite}
+                 2s_n-n\ \le\ B_n+(d-2)A_n+d-1 .
+\end{equation}
+If \(x_n\to\infty\) and \(A_n/n\to0\), then for every fixed
+nonempty family \(\mathcal D\) of nonnegative exponent pairs,
+\begin{equation}\label{eq:frequency}
+        \liminf_{n\to\infty}\frac{B_n}n
+           \ \ge\ 2\frac{\log 2}{\log 3}-1
+           \ =\ 0.26185950\ldots .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Assign weight \(+1\) to each odd step and \(-1\) to each even step.
+At an input in \(E\) charge two units, and at an odd input congruent to
+\(-1\bmod27\) charge one. The remaining weight on a single step is at
+most the increase of a potential \(P\) taking values from zero to three.
+The appendix gives the potential and the one-step inequality.
+
+Let \(C_n\) count the charged odd inputs at \(-1\bmod27\). Summation
+cancels the intermediate potentials, so
+\[
+       2s_n-n\le P(x_n)-P(x_0)+2A_n+C_n\le 3+2A_n+C_n.
+\]
+Between two consecutive runs of these charged odd inputs there is a visit
+to \(E\), by the two-step exit. Hence there are at most \(A_n+1\) runs,
+including runs cut by the ends of the segment. Fix a pair \((a,b)\) of
+least sum. In one run the ternary valuation starts at least at three and
+increases by one per step. At most \(b-3\) inputs have ternary valuation
+below \(b\). The positive binary valuations decrease by one per step, so
+at most \(a-1\) inputs have binary valuation below \(a\). Every other input
+in the run belongs to \(B_{\mathcal D}\). Therefore
+\[
+           C_n\le B_n+(d-4)(A_n+1),
+\]
+which gives~\eqref{eq:finite}.
+
+For the frequency assertion, multiply the exact single-step ratios and
+take natural logarithms to obtain
+\begin{equation}\label{eq:log}
+ \log x_n=\log x+s_n\log 3-n\log 2+
+ \sum_{\substack{0\le i<n\\x_i\ \mathrm{odd}}}
+       \log\!\left(1+\frac{1}{3x_i}\right).
+\end{equation}
+The sum keeps the
+contribution from each \(+1\) in the odd branch~\cite[Lemma~2.5]{rozier}.
+On an escaping orbit the corrections, zero at even inputs, tend to zero.
+Their arithmetic means do too. Dividing by \(n\) and using \(\log x_n\ge0\) gives
+\(\liminf s_n/n\ge\log 2/\log 3\)~\cite[Proposition~6.3(a)]{monks}.
+Substitution in~\eqref{eq:finite} gives~\eqref{eq:frequency} when \(A_n/n\to0\) and, for every escaping orbit,
+\[
+ \liminf_{n\to\infty}\frac{B_n+(d-2)A_n}{n}
+                  \ge 2\frac{\log 2}{\log 3}-1.
+\]
+For general exponents take any pair in \(\mathcal D\). Raise its first
+exponent to at least one and its second to at least three. Each visit for
+this stronger pair belongs to \(B_{\mathcal D}\), giving~\eqref{eq:frequency}.
+\end{proof}
+
+For the single pair \((k,k)\), the density of the target among all integers
+is \(6^{-k}\). Under the hypotheses of Theorem~\ref{thm:counts}, its lower
+frequency along the orbit is bounded below by the same constant at every
+fixed \(k\).
+
+\section{A restriction on a least counterexample}
+
+\begin{corollary}\label{cor:least}
+Suppose \(m\) is the least positive integer whose orbit never reaches
+one. Every \(y\) on its orbit and every \(h\ge1\) with \(3^h\mid y+1\) satisfy
+\[
+                         2^h(y+1)\ge3^h(m+1).
+\]
+For every target family above, the orbit of \(m\) visits \(E\cup B_{\mathcal D}\)
+by time \(d+1\). At an exit visit the height inequality applies with \(h=1\).
+At a visit satisfying the pair \((a,b)\) it applies with \(h=b\).
+\end{corollary}
+\begin{proof}
+Every positive predecessor of a state on this orbit is at least \(m\).
+Indeed, a smaller positive predecessor would reach one by minimality,
+and visit one infinitely often on the cycle \(1,2\). The common tail would
+then take \(m\) to one. In particular the orbit of \(m\) never drops below
+\(m\), so Theorem~\ref{thm:deadline} forces a checkpoint visit.
+
+Write \(y+1=3^h u\). The positive integer \(z=2^h u-1\) reaches \(y\) in
+\(h\) odd steps by~\eqref{eq:shift}. The inequality follows from \(z\ge m\).
+\end{proof}
+A single visit to \(E\) meets the conclusion for every family whose deadline
+includes that visit, however large its valuation thresholds become.
+
+\paragraph{Related work.}
+Monks, Monks, Monks and Monks proved that every divergent orbit and every
+nontrivial cycle visits \(E\)~\cite[Theorem~6.4]{monks}. The two-step exit
+at this modulus also appears in a subsequent reconstruction~\cite[\S2]{ranknote}.
+Here the exact deadline and the visit count depend on the least total depth
+in the chosen family. A separate density question counts starting integers
+below a cutoff. Mazur gave a positive lower proportion reaching one in
+logarithmic time~\cite[Theorem~1.1]{mazur}. Lau refined that count and
+extended it to prescribed positive targets coprime to three~\cite{lau}.
+
+\appendix
+\section{The finite potential}\label{sec:potential}
+Write \(o(u)=1\) if \(u\) is odd and \(0\) otherwise. Let \(I_H(u)\)
+denote membership in \(H=\{u:27\mid u+1\}\) and \(I_E(u)\) membership
+in \(E\), both as zero-one indicators. The potential used in the proof
+of Theorem~\ref{thm:counts} has the following values on residues modulo 27.
+\[
+\begin{array}{c|l}
+P(u)&u\bmod27\\ \hline
+3&20,26\\
+2&8,13,17\\
+1&2,4,5,11,14,22,23\\
+0&\text{all remaining residues}
+\end{array}
+\]
+The two branch images of \(r\bmod27\) are \(14r\) and \(14(3r+1)\).
+Substitution in the table gives
+\[
+  2o(u)-1\le P(T(u))-P(u)+2I_E(u)+o(u)I_H(u).
+\]
+One can reproduce the table starting with zero at every residue. For each
+edge from \(r\) to \(s\), raise \(P(s)\) to at least \(P(r)\) plus the edge
+weight after charges. Simultaneous updates give the displayed values after
+five rounds, and the next round leaves them fixed.
+
+\paragraph{Formal verification.}
+The following links open the Lean declarations used in this manuscript.
+The lemma \proofat{ResiduePressure/Targets.lean}{15}{mem_depthTarget_iff} identifies the
+formal target with the union of divisibility conditions.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Theorem~\ref{thm:deadline}, deadline & \proofat{ResiduePressure/Targets.lean}{95}{depth_target_deadline_iff}\\
+Equality conditions & \proofat{ResiduePressure/Targets.lean}{34}{depth_target_equality_family}\\
+Arithmetic progression & \proofat{ResiduePressure/Targets.lean}{67}{depth_target_progression}\\
+Lemma~\ref{lem:four}, opening steps & \proofat{ResiduePressure/Deadline.lean}{65}{descent_or_checkpoint_four}\\
+Theorem~\ref{thm:counts}, finite count & \proofat{ResiduePressure/Targets.lean}{122}{depth_target_pressure}\\
+Conditional lower frequency & \proofat{ResiduePressure/Targets.lean}{188}{depth_target_liminf}\\
+Weighted lower frequency & \proofat{ResiduePressure/Targets.lean}{199}{depth_target_weighted_liminf}\\
+Corollary~\ref{cor:least}, height & \proofat{ResiduePressure/SmallerRoot.lean}{98}{least_height_at_depth}\\
+Checkpoint visit & \proofat{ResiduePressure/Targets.lean}{151}{least_counterexample_depth_target}\\
+Two-step exit & \proofat{ResiduePressure/Deadline.lean}{88}{exit_modulus}\\
+Companion's ranked-gap theorem & \proofat{RankedGap.lean}{137}{first_entry_geometric}
+\end{tabular}
+\end{center}
+The command \code{lake build} checks the proofs and the axiom audit at revision
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/3d5251e2605b2f8b880ee3c27ecf3a48b458cbc7}{\code{3d5251e}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ranked}
+A. Devulapalli, \emph{How many stages does a Collatz first visit take?},
+companion manuscript, 2026.
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/740b748ac3a345346a614a9531c41133b1cec100/papers/ranked-first-entry/ranked_first_entry.pdf}{Manuscript}.
+
+\bibitem{monks}
+K. Monks, K. G. Monks, K. M. Monks and M. Monks,
+\emph{Strongly sufficient sets and the distribution of arithmetic sequences
+in the \(3x+1\) graph}, Discrete Mathematics \textbf{313} (2013), 468--489.
+\href{https://arxiv.org/pdf/1204.3904}{Author preprint}.
+
+\bibitem{ranknote}
+Collatz-Conjecture-Work project, \emph{Two exact theorem imports and a ranked
+reconstruction}, research note, 2026.
+\href{https://github.com/Sodelin/Collatz-Conjecture-Work/blob/main/proof-search/sources/Sufficiency_Rank_Audit_2026-09-05.md}{Project note, section 2}.
+
+\bibitem{mazur}
+L. Mazur, \emph{Explicit positive-density Collatz convergence in logarithmic
+time}, manuscript, version 2.1, 2026.
+\href{https://www.proofatlas.ai/papers/positive-density-log-time-collatz/Mazur_Explicit_Positive_Density_Collatz_Convergence_in_Logarithmic_Time_v2.pdf}{Manuscript}.
+
+\bibitem{lau}
+K. Lau, \emph{Explicit positive lower density for the Collatz Conjecture},
+Hexagon preprint 2610.00249v2, 2026.
+\href{https://hexagonmath.org/pdf/2610.00249v2}{Preprint}.
+\href{https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42}{Axiom Math formalization}.
+
+\bibitem{rozier}
+O. Rozier, \emph{The \(3x+1\) problem: a lower bound hypothesis},
+arXiv:1510.01610, version 4, 2016.
+\href{https://www.ipgp.fr/~rozier/pub/LBHv4.pdf}{Author preprint}.
+\end{thebibliography}
+\end{document}

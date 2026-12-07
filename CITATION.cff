@@ -7,4 +7,4 @@ authors:
     family-names: Devulapalli
   - name: DeepSeek V4.1 Flash
   - name: GPT-6.2 Astra
-repository-code: "https://github.com/aarnav9/CollatzCheckpoints"
+repository-code: "https://github.com/aarnav9/lean-collatz-checkpoints"
