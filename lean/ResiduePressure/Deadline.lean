@@ -83,42 +83,112 @@ theorem descent_or_checkpoint_four (x : ℕ) (pos : 1 < x) :
 theorem four_step_deadline_is_sharp :
     ∀ t : Fin 4, 27 ≤ T^[t.val] 27 ∧ T^[t.val] 27%27 ≠ 20 ∧ T^[t.val] 27%27 ≠ 26 := by decide
 
+/-- From an even input in the class −1, the next two residues are −1/2 and
+−1/4 modulo any odd modulus. The divisibility form holds for every modulus. -/
+theorem exit_modulus {q x : ℕ} (even : x%2 = 0) (entry : q ∣ x+1) :
+    q ∣ 2*T x+1 ∧ q ∣ 4*T (T x)+1 := by
+  have half := two_mul_T_even even
+  refine ⟨by rwa [half], ?_⟩
+  by_cases next : T x%2 = 0
+  · have := two_mul_T_even next
+    rwa [show 4*T (T x)+1 = x+1 by omega]
+  · have := two_mul_T_odd (x := T x) (by omega)
+    rw [show 4*T (T x)+1 = 3*(x+1) by omega]
+    exact dvd_mul_of_dvd_right entry 3
+
 /-- The two steps following an even visit to residue 26. -/
 theorem even_twenty_six_exit {a : ℕ} (even : a%2 = 0) (entry : a%27 = 26) :
     T a%27 = 13 ∧ T (T a)%27 = 20 := by
-  have half := two_mul_T_even even
-  have next : T a%27 = 13 := by omega
-  refine ⟨next,?_⟩
-  by_cases par : T a%2 = 0
-  · have := two_mul_T_even par; omega
-  · have := two_mul_T_odd (x := T a) (by omega); omega
+  obtain ⟨half,exitAt⟩ := exit_modulus (q := 27) even (by omega)
+  exact ⟨by omega, by omega⟩
 
-private theorem afterTwentySix (k y : ℕ) (depth : 3 ≤ k) (entry : y%27 = 26) :
-    ∃ j ≤ 2*k-2, T^[j] y%27 = 20 ∨ 6^k ∣ T^[j] y+1 := by
+private theorem afterTwentySix (a b y : ℕ) (ha : 1 ≤ a) (hb : 3 ≤ b) (entry : y%27 = 26) :
+    ∃ j ≤ a+b-2, T^[j] y%27 = 20 ∨
+      a ≤ padicValNat 2 (T^[j] y+1) ∧ b ≤ padicValNat 3 (T^[j] y+1) := by
   let r := padicValNat 2 (y+1)
   have initial := threeDepth entry
-  by_cases long : 2*k-3 ≤ r
-  · have before : k-3 ≤ r := by omega
-    obtain ⟨two,three⟩ := valuations_during_maximal_run y (k-3) before
-    change padicValNat 2 (T^[k-3] y+1) = r-(k-3) at two
-    exact ⟨k-3, by omega, Or.inr (deep_of_valuations (by omega) (by omega))⟩
+  by_cases long : a+b-3 ≤ r
+  · have before : b-3 ≤ r := by omega
+    obtain ⟨two,three⟩ := valuations_during_maximal_run y (b-3) before
+    change padicValNat 2 (T^[b-3] y+1) = r-(b-3) at two
+    exact ⟨b-3, by omega, Or.inr ⟨by omega, by omega⟩⟩
   · obtain ⟨_,three⟩ := valuations_during_maximal_run y r le_rfl
     have div : 27 ∣ T^[r] y+1 := (Valuation.dvd_iff (p := 3) (n := 3) (by omega)).mpr (by omega)
     refine ⟨r+2, by omega, Or.inl ?_⟩
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (even_twenty_six_exit (a := T^[r] y) (maximal_run_valuation y).2 (by omega)).2
 
-/-- A visit to 26 costs at most three steps of entry and another 2k−2 to resolve. -/
-theorem sharp_reduction_deadline (k x : ℕ) (depth : 3 ≤ k) (pos : 1 < x) :
-    ∃ t ≤ 2*k+1, T^[t] x < x ∨ T^[t] x%27 = 20 ∨ 6^k ∣ T^[t] x+1 := by
+/-- Binary and ternary thresholds can be prescribed independently. -/
+theorem depth_deadline (a b x : ℕ) (ha : 1 ≤ a) (hb : 3 ≤ b) (pos : 1 < x) :
+    ∃ t ≤ a+b+1, T^[t] x < x ∨ T^[t] x%27 = 20 ∨
+      a ≤ padicValNat 2 (T^[t] x+1) ∧ b ≤ padicValNat 3 (T^[t] x+1) := by
   rcases descent_or_checkpoint_four x pos with ⟨t,time,down⟩ | run | hit
   · exact ⟨t, by omega, Or.inl down⟩
-  · obtain ⟨j,bound,hit⟩ := afterTwentySix k (T^[3] x) depth run
+  · obtain ⟨j,bound,hit⟩ := afterTwentySix a b (T^[3] x) ha hb run
     exact ⟨j+3, by omega, Or.inr (by rwa [Function.iterate_add_apply])⟩
   · exact ⟨4, by omega, Or.inr (Or.inl hit)⟩
 
-/-- At every depth, the start 5·2^(2k−1)−1 first meets the three-way
-alternative at time 2k+1, at residue 20. -/
+theorem sharp_reduction_deadline (k x : ℕ) (depth : 3 ≤ k) (pos : 1 < x) :
+    ∃ t ≤ 2*k+1, T^[t] x < x ∨ T^[t] x%27 = 20 ∨ 6^k ∣ T^[t] x+1 := by
+  obtain ⟨t,time,drop | hit | ⟨two,three⟩⟩ := depth_deadline k k x (by omega) depth pos
+  · exact ⟨t, by omega, Or.inl drop⟩
+  · exact ⟨t, by omega, Or.inr (Or.inl hit)⟩
+  · exact ⟨t, by omega, Or.inr (Or.inr (deep_of_valuations two three))⟩
+
+/-- A start divisible by three and having r trailing binary ones misses the exit
+through time r+1. Each of those states either has total valuation r or has
+ternary valuation zero. This one witness works for every collection of depth
+thresholds whose least sum is r+1. -/
+theorem depth_witness {r x : ℕ} (hr : 3 ≤ r) (hx : x%3 = 0)
+    (binary : padicValNat 2 (x+1) = r) :
+    T^[r+2] x%27 = 20 ∧ ∀ t ≤ r+1, x ≤ T^[t] x ∧ T^[t] x%27 ≠ 20 ∧
+      (padicValNat 2 (T^[t] x+1) + padicValNat 3 (T^[t] x+1) = r ∨
+       padicValNat 3 (T^[t] x+1) = 0) := by
+  have ternary := Valuation.zero_of_not_dvd (by omega : ¬3 ∣ x+1)
+  obtain ⟨odd,even⟩ := maximal_run_valuation x
+  rw [binary] at odd even
+  have above : ∀ t ≤ r, x ≤ T^[t] x := by
+    intro t
+    induction t with
+    | zero => simp
+    | succ t ih =>
+      intro ht
+      have prev := ih (by omega)
+      have step := two_mul_T_odd (odd t (by omega))
+      rw [Function.iterate_succ_apply']
+      omega
+  have endThree := (valuations_during_maximal_run x r (by omega)).2
+  have divisor : 27 ∣ T^[r] x+1 :=
+    (Valuation.dvd_iff (p := 3) (n := 3) (by omega)).2 (by omega)
+  obtain ⟨halfMod,exitMod⟩ := even_twenty_six_exit even (by omega)
+  refine ⟨by simpa only [Function.iterate_succ_apply'] using exitMod, ?_⟩
+  intro t ht
+  by_cases inRun : t ≤ r
+  · obtain ⟨two,three⟩ := valuations_during_maximal_run x t (by omega)
+    refine ⟨above t inRun, ?_, Or.inl (by omega)⟩
+    intro hit
+    have one := Valuation.one_le_of_dvd (p := 3) (n := T^[t] x+1) (by omega) (by omega)
+    have noNine : ¬ 3^2 ∣ T^[t] x+1 := by change ¬ 9 ∣ _; omega
+    have small := mt (Valuation.dvd_iff (by omega : T^[t] x+1 ≠ 0)).2 noNine
+    have atOne : t = 1 := by omega
+    rw [atOne, Function.iterate_one] at hit
+    have startOdd : x%2 = 1 := odd 0 (by omega)
+    have := two_mul_T_odd startOdd
+    omega
+  · rw [show t = r+1 by omega, Function.iterate_succ_apply']
+    refine ⟨?_, by omega, Or.inr (Valuation.zero_of_not_dvd (by omega))⟩
+    -- The last two odd steps and the following halving send z to (9z+5)/8.
+    let j := r-2
+    have lastTwo : r = j+1+1 := by dsimp [j]; omega
+    have earlier := above j (by omega)
+    have first := two_mul_T_odd (odd j (by omega))
+    have second := two_mul_T_odd (odd (j+1) (by omega))
+    have half := two_mul_T_even even
+    rw [lastTwo] at half ⊢
+    simp only [Function.iterate_succ_apply'] at second half ⊢
+    omega
+
+/-- The original diagonal example has odd binary depth 2k−1. -/
 theorem sharp_reduction_family (k : ℕ) (depth : 3 ≤ k) :
     let x := 5*2^(2*k-1)-1
     1 < x ∧ T^[2*k+1] x%27 = 20 ∧
@@ -129,74 +199,26 @@ theorem sharp_reduction_family (k : ℕ) (depth : 3 ≤ k) :
   have eqStart : 5*2^(2*k-1)-1 = x := by rw [Nat.mul_comm 5]; change 2^r*5-1 = x; omega
   dsimp only
   rw [eqStart]
-  have rbig : 3 ≤ r := by dsimp [r]; omega
+  have hr : 3 ≤ r := by dsimp [r]; omega
   have xp : 1 < x := by have := Nat.one_le_pow r 2 (by decide); omega
-  have two : padicValNat 2 (x+1) = r := gamma_iter_v2 r 4 (by decide)
-  have three : padicValNat 3 (x+1) = 0 :=
-    (gamma_iter_v3 r 4).trans (Valuation.zero_of_not_dvd (by decide))
-  have endEven : T^[r] x%2 = 0 := maximal_run_end r 4 (by decide)
-  have endForm : T^[r] x+1 = 3^r*5 := by
-    simpa using run_formula_add_one r r 4 le_rfl
-  have endMod : T^[r] x%27 = 26 := by
-    have div : 27 ∣ 3^r := Nat.pow_dvd_pow 3 rbig
-    have := div.trans (dvd_mul_right (3^r) 5)
-    omega
-  obtain ⟨nextMod,lastMod⟩ := even_twenty_six_exit endEven endMod
-  have last : T^[2*k+1] x%27 = 20 := by
-    rw [show 2*k+1 = r+1+1 by dsimp [r]; omega, Function.iterate_succ_apply',
-      Function.iterate_succ_apply']
-    exact lastMod
-  refine ⟨xp,last,?_⟩
+  have powTwo : 2^r = 4^(k-1)*2 := by
+    rw [show r=2*(k-1)+1 by dsimp [r]; omega, pow_succ, pow_mul]
+    rfl
+  have rem : 4^(k-1) ≡ 1 [MOD 3] := by
+    simpa using (show 4 ≡ 1 [MOD 3] by decide).pow (k-1)
+  change 4^(k-1)%3 = 1 at rem
+  rw [powTwo] at start
+  have ⟨exitAt,early⟩ := depth_witness (x := x) hr (by omega) (gamma_iter_v2 r 4 (by decide))
+  refine ⟨xp, by rwa [show 2*k+1 = r+2 by dsimp [r]; omega], ?_⟩
   intro t ht
-  by_cases inRun : t ≤ r
-  · have ⟨v2,v3⟩ := valuations_during_maximal_run x t (two ▸ inRun)
-    rw [two] at v2
-    rw [three,Nat.zero_add] at v3
-    have form : T^[t] x+1 = 3^t*2^(r-t)*5 := run_formula_add_one r t 4 inRun
-    have split : 2^r*5 = 2^t*(2^(r-t)*5) := by
-      rw [← Nat.mul_assoc, ← pow_add, Nat.add_sub_of_le inRun]
-    have order : x+1 ≤ T^[t] x+1 := calc
-      x+1 = 2^t*(2^(r-t)*5) := start.trans split
-      _ ≤ 3^t*(2^(r-t)*5) := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (by decide) t)
-      _ = _ := by simpa only [Nat.mul_assoc] using form.symm
-    refine ⟨by omega,?_,?_⟩
-    · intro hit
-      have valPos := Valuation.one_le_of_dvd (p := 3) (n := T^[t] x+1) (by omega) (by omega)
-      have valSmall : ¬ 2 ≤ padicValNat 3 (T^[t] x+1) := by
-        intro large
-        have nine : 9 ∣ T^[t] x+1 := (Valuation.dvd_iff (p := 3) (by omega)).2 large
-        omega
-      have atOne : t = 1 := by omega
-      rw [atOne, Function.iterate_one] at hit
-      have binary : 2^r = 4^(k-1)*2 := by
-        rw [show r=2*(k-1)+1 by dsimp [r]; omega, pow_succ, pow_mul]
-        rfl
-      have modThree : 4^(k-1) ≡ 1 [MOD 3] := by
-        simpa using (show 4 ≡ 1 [MOD 3] by decide).pow (k-1)
-      change 4^(k-1)%3 = 1 at modThree
-      have first := two_mul_T_odd (x := x) (by rw [binary] at start; omega)
-      rw [binary] at start
-      omega
-    · intro deep
-      have d2 := (Valuation.dvd_iff (p := 2) (n := k) (by omega)).1
-        ((pow_dvd_pow_of_dvd (by decide : (2:ℕ) ∣ 6) k).trans deep)
-      have d3 := (Valuation.dvd_iff (p := 3) (n := k) (by omega)).1
-        ((pow_dvd_pow_of_dvd (by decide : (3:ℕ) ∣ 6) k).trans deep)
-      dsimp [r] at v2
-      omega
-  · have clock : t = r+1 := by dsimp [r] at *; omega
-    rw [clock,Function.iterate_succ_apply']
-    have half := two_mul_T_even endEven
-    have gain : 2*2^r ≤ 3^r := by
-      obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le (show 2 ≤ r by omega)
-      rw [hd,pow_add,pow_add]
-      have := Nat.pow_le_pow_left (by decide : 2 ≤ 3) d
-      norm_num
-      omega
-    refine ⟨by omega, by omega, fun deep => ?_⟩
-    have factor : 3 ∣ 6^k := dvd_trans (by decide : 3 ∣ 6) (dvd_pow_self 6 (by omega : k ≠ 0))
-    have := factor.trans deep
-    omega
+  obtain ⟨higher,miss,loss⟩ := early t (by dsimp [r]; omega)
+  refine ⟨higher,miss,fun divides => ?_⟩
+  have two := (Valuation.dvd_iff (p := 2) (n := k) (by omega)).1
+    ((pow_dvd_pow_of_dvd (by decide : (2:ℕ) ∣ 6) k).trans divides)
+  have three := (Valuation.dvd_iff (p := 3) (n := k) (by omega)).1
+    ((pow_dvd_pow_of_dvd (by decide : (3:ℕ) ∣ 6) k).trans divides)
+  dsimp [r] at loss
+  omega
 
 /-- The complete set of uniform integral deadlines has minimum 2k+1. -/
 theorem reduction_deadline_iff (k b : ℕ) (depth : 3 ≤ k) :

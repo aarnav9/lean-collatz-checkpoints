@@ -21,11 +21,21 @@ def visits (p : ℕ → Prop) [DecidablePred p] : ℕ → ℕ → ℕ
   | 0, _ => 0
   | n+1, x => (if p x then 1 else 0) + visits p n (T x)
 
+theorem visits_le (p : ℕ → Prop) [DecidablePred p] (n x : ℕ) : visits p n x ≤ n := by
+  induction n generalizing x with
+  | zero => rfl
+  | succ n ih =>
+    have tail := ih (T x)
+    simp only [visits]
+    split <;> omega
+
 abbrev visits20 := visits (fun x => x % 27 = 20)
 abbrev deepVisits (k : ℕ) := visits (fun x => 6^k ∣ x+1)
 
-/-- Maximum number of missing valuations at the two ends of a run at 26. -/
-def endLoss (k : ℕ) := (k-1) + (k-3)
+/-- Maximum number of inputs lost at the ends of an odd run at residue 26. -/
+def depthLoss (a b : ℕ) := (a-1) + (b-3)
+
+abbrev endLoss (k : ℕ) := depthLoss k k
 
 /-- Finite potential controlling the excess of odd steps between checkpoints. -/
 def residuePotential : ℕ → ℕ
@@ -65,22 +75,23 @@ private theorem oddCount_succ (n x : ℕ) : oddCount (itinerary (n+1) x) =
 
 /-- At 26, count how much each valuation can still contribute. 13 goes
 straight to 20, where the allowance for a new run becomes available. -/
-private def runPotential (k x : ℕ) : ℕ :=
-  if x%27 = 26 then min (k-1) (padicValNat 2 (x+1)) + (k - padicValNat 3 (x+1))
-  else if x%27 = 13 ∨ x%27 = 20 then 0 else endLoss k
+private def runPotential (a b x : ℕ) : ℕ :=
+  if x%27 = 26 then min (a-1) (padicValNat 2 (x+1)) + (b - padicValNat 3 (x+1))
+  else if x%27 = 13 ∨ x%27 = 20 then 0 else depthLoss a b
 
-private theorem runPotentialBound (k x : ℕ) : runPotential k x ≤ endLoss k := by
-  unfold runPotential endLoss
+private theorem runPotentialBound (a b x : ℕ) : runPotential a b x ≤ depthLoss a b := by
+  unfold runPotential depthLoss
   split_ifs with h
   · have := threeDepth h
     omega
   all_goals omega
 
-private theorem runStep (k x : ℕ) :
-    (if x%2 = 1 ∧ x%27 = 26 then 1 else 0) + runPotential k (T x) ≤
-      (if 6^k ∣ x+1 then 1 else 0) +
-      endLoss k*(if x%27 = 20 then 1 else 0) + runPotential k x := by
-  have upper := runPotentialBound k (T x)
+private theorem runStep {a b : ℕ} (p : ℕ → Prop) [DecidablePred p]
+    (contains : ∀ y, a ≤ padicValNat 2 (y+1) → b ≤ padicValNat 3 (y+1) → p y) (x : ℕ) :
+    (if x%2 = 1 ∧ x%27 = 26 then 1 else 0) + runPotential a b (T x) ≤
+      (if p x then 1 else 0) +
+      depthLoss a b*(if x%27 = 20 then 1 else 0) + runPotential a b x := by
+  have upper := runPotentialBound a b (T x)
   by_cases loop : x%27 = 26
   · by_cases odd : x%2 = 1
     · have next : T x%27 = 26 := by have := two_mul_T_odd odd; omega
@@ -89,10 +100,10 @@ private theorem runStep (k x : ℕ) :
       have shift := valuations_during_maximal_run x 1 one
       simp only [Function.iterate_one] at shift
       simp [odd, loop, next, runPotential]
-      by_cases deep : 6^k ∣ x+1
+      by_cases deep : p x
       · simp [deep]; omega
-      · have missing : ¬(k ≤ padicValNat 2 (x+1) ∧ k ≤ padicValNat 3 (x+1)) :=
-          fun h => deep (deep_of_valuations h.1 h.2)
+      · have missing : ¬(a ≤ padicValNat 2 (x+1) ∧ b ≤ padicValNat 3 (x+1)) :=
+          fun h => deep (contains x h.1 h.2)
         simp [deep]; omega
     · have next : T x%27 = 13 := by have := two_mul_T_even (x := x) (by omega); omega
       simp [runPotential, odd, next]
@@ -106,32 +117,39 @@ private theorem runStep (k x : ℕ) :
       · simp [hit, runPotential, show (20:ℕ) ≠ 26 by decide] at *
         omega
       · simpa [runPotential, loop, terminal, hit] using
-          upper.trans (Nat.le_add_left (endLoss k) (if 6^k ∣ x+1 then 1 else 0))
+          upper.trans (Nat.le_add_left (depthLoss a b) (if p x then 1 else 0))
 
-private theorem compensatedCount (k n x : ℕ) :
-    2*oddCount (itinerary n x) + residuePotential (x%27) + runPotential k (T^[n] x) ≤
-      n + deepVisits k n x + (endLoss k+2)*visits20 n x +
-        residuePotential ((T^[n] x)%27) + runPotential k x := by
+private theorem compensatedCount {a b : ℕ} (p : ℕ → Prop) [DecidablePred p]
+    (contains : ∀ y, a ≤ padicValNat 2 (y+1) → b ≤ padicValNat 3 (y+1) → p y) (n x : ℕ) :
+    2*oddCount (itinerary n x) + residuePotential (x%27) + runPotential a b (T^[n] x) ≤
+      n + visits p n x + (depthLoss a b+2)*visits20 n x +
+        residuePotential ((T^[n] x)%27) + runPotential a b x := by
   induction n generalizing x with
-  | zero => simp [itinerary, oddCount, deepVisits, visits20, visits]
+  | zero => simp [itinerary, oddCount, visits20, visits]
   | succ n ih =>
     have tail := ih (T x)
     have red := residueStep x
-    have trim := runStep k x
-    simp only [deepVisits, visits20] at tail
-    simp only [oddCount_succ, deepVisits, visits20, visits, Function.iterate_succ_apply]
+    have trim := runStep p contains x
+    simp only [visits20] at tail
+    simp only [oddCount_succ, visits20, visits, Function.iterate_succ_apply]
     linarith only [red, trim, tail]
 
-/-- Finite parity-pressure bound for every positive or zero starting value.
-The two counts include the input and exclude the time-n endpoint. -/
-theorem finite_parity_pressure (k n x : ℕ) :
+/-- Count visits to any set containing a prescribed pair of valuation depths. -/
+theorem parity_pressure_of_contains {a b : ℕ} (p : ℕ → Prop) [DecidablePred p]
+    (contains : ∀ y, a ≤ padicValNat 2 (y+1) → b ≤ padicValNat 3 (y+1) → p y) (n x : ℕ) :
     2*oddCount (itinerary n x) ≤
-      n + deepVisits k n x + (endLoss k+2)*visits20 n x + endLoss k+3 := by
-  have budget := compensatedCount k n x
+      n + visits p n x + (depthLoss a b+2)*visits20 n x + depthLoss a b+3 := by
+  have budget := compensatedCount p contains n x
   have atEnd := potentialBound ⟨T^[n] x%27, by omega⟩
-  have atStart := runPotentialBound k x
+  have atStart := runPotentialBound a b x
   change residuePotential ((T^[n] x)%27) ≤ 3 at atEnd
   omega
+
+/-- Equal binary and ternary depths give the class −1 modulo 6^k. -/
+theorem finite_parity_pressure (k n x : ℕ) :
+    2*oddCount (itinerary n x) ≤
+      n + deepVisits k n x + (endLoss k+2)*visits20 n x + endLoss k+3 :=
+  parity_pressure_of_contains (fun y => 6^k ∣ y+1) (fun _ => deep_of_valuations) n x
 
 /-- If the visited states are at least M, an odd step multiplies by at
 most (3M+1)/(2M). This integer form also accounts for all even steps. -/

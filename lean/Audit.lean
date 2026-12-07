@@ -1,6 +1,7 @@
 module
 
 import all MainResults
+import all RankedGap
 import all MergerProofs
 import all ResiduePressure
 import all MergerProofs.Runs
@@ -19,6 +20,7 @@ import all MergerProofs.Orbit
 import all ResiduePressure.LogGrowth
 import all ResiduePressure.ParityThreshold
 import all ResiduePressure.Frequency
+import all ResiduePressure.Targets
 import Lean.Util.CollectAxioms
 
 /-! Check every theorem and axiom defined in a supplement module, including private ones. -/
@@ -34,7 +36,7 @@ run_cmd do
   for (name, info) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
     let owner := env.header.moduleNames[idx.toNat]!
-    unless owner == `MainResults || (`MergerProofs |>.isPrefixOf owner) ||
+    unless owner == `MainResults || owner == `RankedGap || (`MergerProofs |>.isPrefixOf owner) ||
         (`ResiduePressure |>.isPrefixOf owner) do continue
     match info with
     | .thmInfo _ | .axiomInfo _ =>
@@ -66,3 +68,12 @@ run_cmd do
 #print axioms Collatz.ResiduePressure.least_counterexample_checkpoint_sharp
 #print axioms Collatz.ParityFrequency.drop_iff
 #print axioms Collatz.ParityFrequency.deep_frequency_of_sparse_twenty
+#print axioms Collatz.ResiduePressure.depth_target_deadline_iff
+#print axioms Collatz.ResiduePressure.depth_target_equality_family
+#print axioms Collatz.ResiduePressure.depth_target_pressure
+#print axioms Collatz.ResiduePressure.depth_target_progression
+#print axioms Collatz.ResiduePressure.depth_target_liminf
+#print axioms Collatz.ResiduePressure.depth_target_weighted_liminf
+#print axioms Collatz.ResiduePressure.least_counterexample_depth_target
+#print axioms Collatz.ResiduePressure.least_height_at_depth
+#print axioms Collatz.RankedGap.Certificate.first_entry_geometric

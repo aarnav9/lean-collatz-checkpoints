@@ -18,6 +18,9 @@ name = "MergerProofs"
 name = "ResiduePressure"
 
 [[lean_lib]]
+name = "RankedGap"
+
+[[lean_lib]]
 name = "MainResults"
 
 [[lean_lib]]

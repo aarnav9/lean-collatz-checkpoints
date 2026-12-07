@@ -94,6 +94,16 @@ private theorem shorter_root_or_bound (x y h : ℕ) (positive : 0 < y) (depth : 
     3^h*(x+1) ≤ 3^h*(z+1) := Nat.mul_le_mul_left _ (by omega)
     _ = 2^h*(y+1) := by rw [form, hu]; ring
 
+/-- Every state of a least counterexample has the height forced by its ternary depth. -/
+theorem least_height_at_depth {m y : ℕ} (least : ParityPressure.LeastCounterexample m)
+    (visit : Reaches m y) (h : ℕ) (depth : 3^h ∣ y+1) :
+    3^h*(m+1) ≤ 2^h*(y+1) := by
+  obtain ⟨t,ht⟩ := visit
+  have pos : 0 < y := ht ▸ iterate_pos t m least.positive
+  rcases shorter_root_or_bound m y h pos depth with ⟨z,zpos,smaller,pred⟩ | bound
+  · exact (smaller.not_ge (least.le_of_common_state ⟨t,ht⟩ pred zpos)).elim
+  · exact bound
+
 /-- At the bounded checkpoint, either a smaller positive root reaches it or
 its height above the start is forced by its ternary depth. -/
 theorem smaller_root_or_height_sharp (k x : ℕ) (depth : 3 ≤ k) (pos : 1 < x) :

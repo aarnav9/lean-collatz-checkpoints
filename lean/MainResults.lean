@@ -1,7 +1,8 @@
 module
 
 public import MergerProofs
-public import ResiduePressure.Frequency
+public import RankedGap
+public import ResiduePressure.Targets
 public import ResiduePressure.ParityThreshold
 
 /-!
@@ -14,20 +15,44 @@ Each statement below is checked against its named proof. One odd input counts as
 open Collatz Filter
 open scoped Topology
 
-/-- The least uniform deadline for descent or one of the two checkpoint conditions. -/
+/-- For a nonempty collection of depth pairs, the least uniform deadline for
+descent or a checkpoint is one plus the smallest sum of a pair. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
+    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (h : ℕ) :
+    (∀ x > 1, ∃ t ≤ h, T^[t] x < x ∨ T^[t] x % 27 = 20 ∨
+      T^[t] x ∈ ResiduePressure.depthTarget D) ↔ ResiduePressure.leastDepthSum D + 1 ≤ h :=
+  ResiduePressure.depth_target_deadline_iff nonempty depths h
+
+/-- The diagonal depth pair (k,k) gives the class −1 modulo 6^k. -/
 example (k b : ℕ) (hk : 3 ≤ k) :
     (∀ x > 1, ∃ t ≤ b,
       T^[t] x < x ∨ T^[t] x % 27 = 20 ∨ 6 ^ k ∣ T^[t] x + 1) ↔ 2 * k + 1 ≤ b :=
   ResiduePressure.reduction_deadline_iff k b hk
 
-/-- On an escaping orbit with zero visit frequency at 20 modulo 27, the lower
-frequency of inputs equal to −1 modulo 6^k is at least 2 log(2)/log(3) − 1. -/
-example {x : ℕ} (hx : 0 < x) (k : ℕ)
+/-- Theorem 3.1 counts inputs at times 0 through n−1. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
+    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (n x : ℕ) :
+    2*oddCount (itinerary n x) ≤ n + ResiduePressure.depthTargetVisits D n x +
+      (ResiduePressure.leastDepthSum D-2)*ResiduePressure.visits20 n x +
+      (ResiduePressure.leastDepthSum D-1) :=
+  ResiduePressure.depth_target_pressure nonempty depths n x
+
+/-- The lower visit frequency for the entire target union on an escaping orbit
+with zero visit frequency in the exit class. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
     (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
-    (sparse : Tendsto (fun n : ℕ => (ResiduePressure.visits20 n x : ℝ) / n)
-      atTop (𝓝 0)) {b : ℝ} (hb : b < 2 * (Real.log 2 / Real.log 3) - 1) :
-    ∀ᶠ n : ℕ in atTop, b ≤ (ResiduePressure.deepVisits k n x : ℝ) / n :=
-  ParityFrequency.deep_frequency_of_sparse_twenty hx k escape sparse hb
+    (sparse : Tendsto (fun n : ℕ => (ResiduePressure.visits20 n x : ℝ) / n) atTop (𝓝 0)) :
+    2*(Real.log 2 / Real.log 3)-1 ≤
+      liminf (fun n : ℕ => (ResiduePressure.depthTargetVisits D n x : ℝ) / n) atTop :=
+  ResiduePressure.depth_target_liminf nonempty hx escape sparse
+
+/-- The companion's ranked-gap theorem bounds the first actual visit to any
+target S admitting a certificate of rank at most R. -/
+example {S : Set ℕ} {R : ℕ} (certificate : RankedGap.Certificate S R) (x : ℕ) (hx : 0 < x) :
+    ∃ t : ℕ, T^[t] x ∈ S ∧ (∀ j < t, T^[j] x ∉ S) ∧
+      (t : ℝ) ≤ (∑ i ∈ Finset.range R, (Real.log 3 / Real.log 2)^i) *
+        (Real.log ((x:ℝ)+1) / Real.log 2) :=
+  certificate.first_entry_geometric x hx
 
 open Collatz.CheckpointInverseTree
 
