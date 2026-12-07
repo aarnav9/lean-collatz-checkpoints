@@ -7,7 +7,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/#1\#L#2}{\code{#3}}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/#1\#L#2}{#3}}
 \title{Sharp deadlines and visit frequencies\\for Collatz valuation targets}
 \author{Aarnav Devulapalli\\[0.35em]
   \small With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
@@ -34,50 +34,28 @@ visit frequency in each fixed target union is at least \(2\log 2/\log 3-1\).
 
 \section{What an odd run records}
 
-Write \(x_0=x\) and \(x_{i+1}=T(x_i)\) for the successive values of the
-shortcut Collatz map. One step halves an even input and sends an odd
-input \(u\) to \((3u+1)/2\). For an odd input,
+For a positive integer \(x\), put \(x_0=x\) and \(x_{i+1}=T(x_i)\). The shortcut Collatz map \(T\)
+halves an even input and sends an odd input \(u\) to \((3u+1)/2\).
+At each odd step,
 \begin{equation}\label{eq:shift}
                      T(u)+1=\frac{3(u+1)}{2}.
 \end{equation}
-Let \(\nu_p(m)\) be the number of factors of the prime \(p\) in the
-positive integer \(m\). If \(u+1\) has \(r\) factors of two and \(s\)
-factors of three, then \(T(u)+1\) has \(r-1\) and \(s+1\), respectively.
-The sum stays constant throughout consecutive odd steps. A condition
-\(2^a3^b\mid u+1\) asks whether this exchange has put at least \(a\)
-factors on the binary side and at least \(b\) on the ternary side.
-
-Where does the orbit go when the odd run ends? Modulo any odd \(q\ge3\),
-the odd branch fixes \(-1\). The even branch from that residue begins
-a two-step path with the same endpoint for either next parity,
-\[
- -1\ \xrightarrow{\ \mathrm{even}\ }\ -\tfrac12
-     \ \xrightarrow{\ \mathrm{either\ parity}\ }\ -\tfrac14
-       \qquad(\bmod q).
-\]
-The fractions denote multiplication by modular inverses. At \(-1/2\) the
-two branch formulas agree since their difference is \((2u+1)/2\).
-Three consecutive odd steps put every starting value at \(-1\bmod 3^3\)
-by~\eqref{eq:shift}. At this modulus the path reads
-\(26\longrightarrow13\longrightarrow20\). This gives the fixed exit class
-\[
- E=\{y>0:27\mid 4y+1\}=\{y>0:y\equiv20\pmod{27}\}.
-\]
-For \(x>1\), Lemma~\ref{lem:four} shows that every shorter opening run gives
-a strict descent or a visit to \(E\) by time four.
+For example, the run \(7,11,17,26\) gives the shifted values
+\(8,12,18,27\). Each step exchanges one factor of two for one of three.
+Writing \(\nu_p(m)\) for the exponent of the prime \(p\) in \(m\), the sum
+\(\nu_2(u+1)+\nu_3(u+1)\) stays constant throughout an odd run.
 
 \section{An exact deadline for a family of sets}
 
-Choose any nonempty collection \(\mathcal D\) of integer pairs
-\((a,b)\) with \(a\ge1\) and \(b\ge3\). Define
+Fix a nonempty, possibly infinite collection \(\mathcal D\) of integer
+pairs \((a,b)\) with \(a\ge1\) and \(b\ge3\). Write
 \[
  B_{\mathcal D}=\{y>0:\ 2^a3^b\mid y+1
                      \text{ for some }(a,b)\in\mathcal D\},
  \qquad d=\min_{(a,b)\in\mathcal D}(a+b).
 \]
-The collection \(\mathcal D\) may be finite or infinite. For \(x>1\) start
-the clock at time zero and stop it at the first strict descent below
-the starting value or the first visit to either checkpoint. Its stopping time is
+Let \(E=\{y>0:y\equiv20\pmod{27}\}\). For \(x>1\) the first event is a
+strict descent below \(x\) or a visit to either checkpoint, including at time zero.
 \[
  \tau_{\mathcal D}(x)
    =\min\{t\ge0:\ x_t<x\ \text{or}\ x_t\in E\cup B_{\mathcal D}\},
@@ -94,25 +72,23 @@ maximum. Its first event is a visit to \(E\).
 \end{theorem}
 
 Taking \(\mathcal D=\{(k,k)\}\) recovers \(6^k\mid y+1\) and the deadline
-\(2k+1\) for every \(k\ge3\). If either
-\((a+1,b)\) or \((a,b+1)\) is acceptable, the deadline is \(a+b+2\).
+\(2k+1\) for every \(k\ge3\). For
+\(\mathcal D=\{(a+1,b),(a,b+1)\}\), the deadline is \(a+b+2\).
 The two divisibility conditions admit different integers. Their common
 total depth determines the worst wait.
 
-A companion theorem treats the first visit to an arbitrary target \(S\)
-with a ranked-gap certificate~\cite{ranked}. The rank is at most \(R\)
-and vanishes exactly on \(S\). Outside \(S\) the certificate supplies an
-integer gap with \(0<2g(x)\le x+1\). Each step either lowers the rank
-or preserves it with \(2g(Tx)\in\{g(x),3g(x)\}\). Every positive \(x\)
-then visits \(S\) within
-\((\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)\) steps.
-Every positive \(x\) reaches a number ending in \(1\), \(3\), or \(9\)
-within \(4\log_2 x/\log_2(16/3)+6\) steps, and nested inverse paths
-rule out every finite ranked-gap certificate for this target~\cite[Section~8]{ranked}.
+For example, \(4\) drops to \(2\) in one step and its subsequent orbit
+stays in \(\{1,2\}\), outside both checkpoints. The companion paper
+studies clocks that run until an actual target visit. It gives a target
+with logarithmic first-visit time that admits no finite ranked-gap
+certificate~\cite[\S8]{ranked}.
 
-In Theorem~\ref{thm:deadline} a strict descent also stops the clock. For
-example, \(4\) drops to \(2\) in one step and its subsequent orbit stays
-in \(\{1,2\}\), outside both checkpoints.
+To see where \(E\) comes from, let an even input have residue \(-1\)
+modulo an odd \(q\ge3\). Its half has residue \(-1/2\), where both
+branch formulas give \(-1/4\) modulo \(q\). Here division means
+multiplication by a modular inverse. Three consecutive odd steps put
+the orbit at \(-1\bmod27\) by~\eqref{eq:shift}. Once an even input
+occurs there, the next two residues are \(13\) and \(20\).
 
 \begin{lemma}\label{lem:four}
 For \(x>1\), there is a strict descent by time four, \(27\mid x_3+1\),
@@ -173,7 +149,8 @@ A state satisfying several depth conditions is counted once. The signed
 quantity \(2s_n-n\) counts the excess of odd over even steps.
 
 \begin{theorem}\label{thm:counts}
-Every positive start and every \(n\ge0\) satisfy
+For every family satisfying the hypotheses of Theorem~\ref{thm:deadline},
+every positive start and every \(n\ge0\) satisfy
 \begin{equation}\label{eq:finite}
                  2s_n-n\ \le\ B_n+(d-2)A_n+d-1 .
 \end{equation}
@@ -187,14 +164,24 @@ nonempty family \(\mathcal D\) of nonnegative exponent pairs,
 \end{theorem}
 
 \begin{proof}
-Assign weight \(+1\) to each odd step and \(-1\) to each even step.
-At an input in \(E\) charge two units, and at an odd input congruent to
-\(-1\bmod27\) charge one. The remaining weight on a single step is at
-most the increase of a potential \(P\) taking values from zero to three.
-The appendix gives the potential and the one-step inequality.
-
-Let \(C_n\) count the charged odd inputs at \(-1\bmod27\). Summation
-cancels the intermediate potentials, so
+Let \(o(u)\) be one for odd inputs and zero for even inputs, and write
+\(H=\{u:27\mid u+1\}\). Let \(C_n\) count the odd inputs in \(H\) among
+\(x_0,\ldots,x_{n-1}\). Define a potential on the residues modulo \(27\) by
+\[
+\begin{array}{c|l}
+P(u)&u\bmod27\\ \hline
+3&20,26\\
+2&8,13,17\\
+1&2,4,5,11,14,22,23\\
+0&\text{all remaining residues}.
+\end{array}
+\]
+The two images of residue \(r\) are \(14r\) and \(14(3r+1)\) modulo \(27\).
+Substituting them in the table gives the one-step inequality
+\[
+  2o(u)-1\le P(T(u))-P(u)+2\mathbf 1_E(u)+o(u)\mathbf 1_H(u).
+\]
+On summing, the potential terms cancel except at the endpoints. Thus
 \[
        2s_n-n\le P(x_n)-P(x_0)+2A_n+C_n\le 3+2A_n+C_n.
 \]
@@ -246,7 +233,8 @@ one. Every \(y\) on its orbit and every \(h\ge1\) with \(3^h\mid y+1\) satisfy
 \[
                          2^h(y+1)\ge3^h(m+1).
 \]
-For every target family above, the orbit of \(m\) visits \(E\cup B_{\mathcal D}\)
+For every family in Theorem~\ref{thm:deadline}, the orbit of \(m\) visits
+\(E\cup B_{\mathcal D}\)
 by time \(d+1\). At an exit visit the height inequality applies with \(h=1\).
 At a visit satisfying the pair \((a,b)\) it applies with \(h=b\).
 \end{corollary}
@@ -273,54 +261,17 @@ below a cutoff. Mazur gave a positive lower proportion reaching one in
 logarithmic time~\cite[Theorem~1.1]{mazur}. Lau refined that count and
 extended it to prescribed positive targets coprime to three~\cite{lau}.
 
-\appendix
-\section{The finite potential}\label{sec:potential}
-Write \(o(u)=1\) if \(u\) is odd and \(0\) otherwise. Let \(I_H(u)\)
-denote membership in \(H=\{u:27\mid u+1\}\) and \(I_E(u)\) membership
-in \(E\), both as zero-one indicators. The potential used in the proof
-of Theorem~\ref{thm:counts} has the following values on residues modulo 27.
-\[
-\begin{array}{c|l}
-P(u)&u\bmod27\\ \hline
-3&20,26\\
-2&8,13,17\\
-1&2,4,5,11,14,22,23\\
-0&\text{all remaining residues}
-\end{array}
-\]
-The two branch images of \(r\bmod27\) are \(14r\) and \(14(3r+1)\).
-Substitution in the table gives
-\[
-  2o(u)-1\le P(T(u))-P(u)+2I_E(u)+o(u)I_H(u).
-\]
-One can reproduce the table starting with zero at every residue. For each
-edge from \(r\) to \(s\), raise \(P(s)\) to at least \(P(r)\) plus the edge
-weight after charges. Simultaneous updates give the displayed values after
-five rounds, and the next round leaves them fixed.
-
 \paragraph{Formal verification.}
-The following links open the Lean declarations used in this manuscript.
-The lemma \proofat{ResiduePressure/Targets.lean}{15}{mem_depthTarget_iff} identifies the
-formal target with the union of divisibility conditions.
-\begin{center}\small
-\begin{tabular}{@{}ll@{}}
-Theorem~\ref{thm:deadline}, deadline & \proofat{ResiduePressure/Targets.lean}{95}{depth_target_deadline_iff}\\
-Equality conditions & \proofat{ResiduePressure/Targets.lean}{34}{depth_target_equality_family}\\
-Arithmetic progression & \proofat{ResiduePressure/Targets.lean}{67}{depth_target_progression}\\
-Lemma~\ref{lem:four}, opening steps & \proofat{ResiduePressure/Deadline.lean}{65}{descent_or_checkpoint_four}\\
-Theorem~\ref{thm:counts}, finite count & \proofat{ResiduePressure/Targets.lean}{122}{depth_target_pressure}\\
-Conditional lower frequency & \proofat{ResiduePressure/Targets.lean}{188}{depth_target_liminf}\\
-Weighted lower frequency & \proofat{ResiduePressure/Targets.lean}{199}{depth_target_weighted_liminf}\\
-Corollary~\ref{cor:least}, height & \proofat{ResiduePressure/SmallerRoot.lean}{98}{least_height_at_depth}\\
-Checkpoint visit & \proofat{ResiduePressure/Targets.lean}{151}{least_counterexample_depth_target}\\
-Two-step exit & \proofat{ResiduePressure/Deadline.lean}{88}{exit_modulus}\\
-Companion's ranked-gap theorem & \proofat{RankedGap.lean}{153}{first_entry_geometric}\\
-Decimal first-entry deadline & \proofat{RankedGap/ModTen.lean}{147}{q10_sharper_first_entry}\\
-Decimal rank obstruction & \proofat{RankedGap/ModTen.lean}{356}{q10_no_finite_rank}
-\end{tabular}
-\end{center}
-The command \code{lake build} checks the proofs and the axiom audit at revision
-\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/4a96db9dd493f0fab1392c7bf437c975145a858c}{\code{4a96db9}}.
+For a proposed deadline \(h\), the
+\proofat{ResiduePressure/Targets.lean}{95}{Lean theorem} says that it works
+for every \(x>1\) exactly when \(d+1\le h\). The public formalization also checks the
+\proofat{ResiduePressure/Targets.lean}{34}{equality family},
+the \proofat{ResiduePressure/Targets.lean}{122}{finite count},
+the \proofat{ResiduePressure/Targets.lean}{188}{frequency bound}, and the
+\proofat{ResiduePressure/Targets.lean}{151}{least-counterexample corollary}.
+The \href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/parity-pressure}{paper folder}
+links each statement to its proof.
+\code{lake build} checks the proofs and audits their axioms.
 
 \begin{thebibliography}{9}\small
 \bibitem{ranked}

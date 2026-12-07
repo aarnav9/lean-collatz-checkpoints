@@ -1,53 +1,52 @@
 # Collatz checkpoints
 
-This repository formalizes descent, residue visits, and trajectory mergers for the
-shortcut Collatz map in Lean 4. An even `x` maps to `x / 2` and an odd `x` maps to
-`(3x + 1) / 2`.
+Two papers study the shortcut Collatz map in one Lean 4 project. One step
+halves an even input and sends an odd input $x$ to $(3x+1)/2$. Both papers
+start from the observation that an odd step removes one factor of two from
+$x+1$ and adds one factor of three.
+[Formal statements](lean/MainResults.lean) · [Build instructions](#verification)
 
-## Main Results
-
-- Choose any nonempty family of pairs `(a,b)` with `a ≥ 1` and `b ≥ 3`.
-  A value `y` belongs to the target union if `2^a · 3^b ∣ y + 1` for some pair.
-  Let `d` be the smallest `a + b`. From every `x > 1` the orbit drops below
-  `x`, reaches `20 (mod 27)`, or enters the union within `d + 1` steps.
-  A single arithmetic progression of starts attains the deadline for every
-  family with the same `d`.
-- If an orbit tends to infinity and visits `20 (mod 27)` with frequency zero,
-  then its lower visit frequency in every fixed nonempty target union is at least
-  `2 log(2) / log(3) − 1 ≈ 0.26186`. The frequency bound allows any nonnegative exponents.
-- Any target set with a ranked-gap certificate of rank at most `R` is reached
-  from every positive `x`. The first visit takes at most
-  `(1 + α + ⋯ + α^(R−1)) log₂(x+1)` steps with `α = log₂(3)`.
-  A rank-zero certificate gives immediate entry.
-- Every positive `x` reaches a number ending in `1`, `3`, or `9` within
-  `(4 / log₂(16/3)) log₂(x) + 6` steps. This target admits no finite
-  ranked-gap certificate. An increasing family first enters at `11` and
-  gives the lower coefficient `12 / (12 − log₂(3))`.
-- Fix a ternary depth `v ≥ 1`. For each opening depth `r ≥ 2`, minimize the
-  smaller start’s merger time minus `r` over pairs of starts. The largest of
-  these minima is `γ H(v) + O(1)`, where `γ = log(3) / log(3/2)` and `H(v)`
-  is the fewest even steps on a path to `1` with `v` odd steps.
-
-The exact statements and their proofs are linked in [MainResults.lean](lean/MainResults.lean).
+<a name="main-results"></a>
+<a name="paper-and-lean-statements"></a>
 
 ## Papers
 
-- *Sharp deadlines and visit frequencies for Collatz valuation targets*. [PDF](papers/parity-pressure/main.pdf) · [LaTeX source](papers/parity-pressure/main.tex) · [Notes on equal depths](papers/parity-pressure.md)
-- [Checkpoint mergers in the shortcut Collatz map](papers/checkpoint-mergers.md) gives the two-sided merger bound, arithmetic progressions of starts, and the prime-cofactor theorem.
-- *How many stages does a Collatz first visit take?* is a companion manuscript on ranked first entry. The public build checks the general ranked bound, the nested-path obstruction, and both modulo-10 first-entry estimates. The manuscript identifies the proofs of its other results. [PDF](papers/ranked-first-entry/ranked_first_entry.pdf) · [LaTeX source](papers/ranked-first-entry/ranked_first_entry.tex)
+### Main paper
 
-## Paper and Lean statements
+**Sharp deadlines and visit frequencies for Collatz valuation targets** · [Read the PDF](papers/parity-pressure/main.pdf) · [LaTeX](papers/parity-pressure/main.tex) · [Theorems in Lean](papers/parity-pressure/README.md#theorems-in-lean)
 
-| Manuscript statement | Checked proof |
-| --- | --- |
-| Sharp deadlines, Theorem 2.1 | [Least uniform deadline](lean/ResiduePressure/Targets.lean#L95) · [Equality conditions](lean/ResiduePressure/Targets.lean#L34) · [Arithmetic progression](lean/ResiduePressure/Targets.lean#L67) |
-| Sharp deadlines, Lemma 2.2 | [Opening four steps](lean/ResiduePressure/Deadline.lean#L65) · [Two-step exit](lean/ResiduePressure/Deadline.lean#L88) |
-| Sharp deadlines, Theorem 3.1 | [Finite count](lean/ResiduePressure/Targets.lean#L122) · [Conditional lower frequency](lean/ResiduePressure/Targets.lean#L188) · [Weighted bound on every escaping orbit](lean/ResiduePressure/Targets.lean#L199) |
-| Sharp deadlines, Corollary 4.1 | [Height at any visit](lean/ResiduePressure/SmallerRoot.lean#L98) · [Checkpoint by the deadline](lean/ResiduePressure/Targets.lean#L151) |
-| How many stages, Definition 2.1 and Theorem 2.2 | [Certificate assumptions](lean/RankedGap.lean#L64) · [First visit to the target](lean/RankedGap.lean#L153) |
-| How many stages, Theorem 8.1 | [All-input upper bound](lean/RankedGap/ModTen.lean#L147) · [Increasing inverse family](lean/RankedGap/ModTen.lean#L308) · [First visits and lower bound](lean/RankedGap/ModTen.lean#L337) |
-| How many stages, Theorem 8.2 | [Obstruction for any target with nested avoiding paths](lean/RankedGap/Obstruction.lean#L27) |
-| How many stages, Corollary 8.3 | [No finite rank for the decimal target](lean/RankedGap/ModTen.lean#L356) |
+Choose any nonempty family of pairs $(a,b)$ with $a\ge 1$ and $b\ge 3$. A value
+$y$ meets a target condition when $2^a3^b\mid y+1$ for some pair in the
+family. If $d$ is the least $a+b$, every start $x>1$ drops below $x$, visits
+$20\pmod{27}$, or meets a target condition within **$d+1$ steps**. One
+arithmetic progression of starts attains this deadline for every family
+with the same $d$.
+
+Counting visits to the same checkpoints gives a frequency bound. If an orbit
+tends to infinity and visits $20\pmod{27}$ with frequency zero, its lower
+visit frequency in each fixed target union is at least
+$2\log 2/\log 3-1\approx 0.26186$. This frequency bound allows any
+nonempty family of nonnegative exponent pairs.
+
+### Companion paper
+
+**How many stages does a Collatz first visit take?** · [Read the PDF](papers/ranked-first-entry/ranked_first_entry.pdf) · [LaTeX](papers/ranked-first-entry/ranked_first_entry.tex) · [Theorems in Lean](papers/ranked-first-entry/README.md#theorems-in-lean)
+
+Here the clock runs until the orbit enters the target. A ranked-gap
+certificate with at most $R$ stages bounds the first visit from every positive
+$x$ by $(\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)$. The decimal endings
+$1,3,9$ give a target with a logarithmic first-visit bound that admits no such
+certificate at any finite rank. Section 8 proves this using a nested family
+of inverse paths.
+
+## Related merger results
+
+For a ternary depth $v\ge 1$, let $H(v)$ be the fewest even steps on a path
+to $1$ with exactly $v$ odd steps. At each opening depth $r\ge2$, minimize
+the smaller start's merger time minus $r$ over pairs with the prescribed
+depths. The largest of these minima over $r$ is
+$(\log 3/\log(3/2))H(v)+O(1)$, uniformly in $v$.
+[Checkpoint mergers](papers/checkpoint-mergers.md)
 
 ## Dependencies
 
@@ -69,32 +68,40 @@ including private lemmas. It permits the standard axioms `propext`,
 `Classical.choice`, and `Quot.sound`. [Axiom audit](lean/Audit.lean) · [GitHub Actions](https://github.com/aarnav9/lean-collatz-checkpoints/actions/workflows/lean.yml)
 
 <details>
-<summary>Independent kernel checks for the ranked first-entry results</summary>
+<summary>Independent kernel checks for both papers</summary>
 
-From the repository root after `lake build`, export the ranked bound, the
-general obstruction, and the four modulo-10 results with their dependencies.
-The pinned Lean distribution includes both checkers.
+From the repository root after `lake build`, export the valuation deadline,
+its equality family, the visit counts and the least-counterexample corollary,
+together with the ranked bound, obstruction, and modulo-10 results. Each proof
+export includes its dependencies. The pinned Lean distribution supplies both checkers.
 
 ```sh
-q10_dir=$(mktemp -d)
+collatz_check_dir=$(mktemp -d)
 lake env leanexport MainResults -- \
+  Collatz.ResiduePressure.depth_target_deadline_iff \
+  Collatz.ResiduePressure.depth_target_equality_family \
+  Collatz.ResiduePressure.depth_target_progression \
+  Collatz.ResiduePressure.depth_target_pressure \
+  Collatz.ResiduePressure.depth_target_liminf \
+  Collatz.ResiduePressure.depth_target_weighted_liminf \
+  Collatz.ResiduePressure.least_counterexample_depth_target \
   Collatz.RankedGap.Certificate.first_entry_geometric \
   Collatz.RankedGap.no_finite_rank_of_nested_paths \
   Collatz.ContractingBlocks.q10_sharper_first_entry \
   Collatz.ContractingBlocks.q10LowerFamily_strictMono \
   Collatz.ContractingBlocks.q10_lower_first_entry \
-  Collatz.ContractingBlocks.q10_no_finite_rank > "$q10_dir/q10.ndjson"
-lake env con-ron --verified --jobs=2 "$q10_dir/q10.ndjson"
-cat > "$q10_dir/nanoda.json" <<EOF
+  Collatz.ContractingBlocks.q10_no_finite_rank > "$collatz_check_dir/papers.ndjson"
+lake env con-ron --verified --jobs=2 "$collatz_check_dir/papers.ndjson"
+cat > "$collatz_check_dir/nanoda.json" <<EOF
 {
-  "export_file_path": "$q10_dir/q10.ndjson",
+  "export_file_path": "$collatz_check_dir/papers.ndjson",
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "unpermitted_axiom_hard_error": true,
   "nat_extension": true, "string_extension": true, "num_threads": 2,
   "pp_to_stdout": true, "print_success_message": true
 }
 EOF
-lake env nanoda_bin "$q10_dir/nanoda.json"
+lake env nanoda_bin "$collatz_check_dir/nanoda.json"
 ```
 
 </details>
