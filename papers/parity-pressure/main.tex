@@ -1,6 +1,9 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.04in]{geometry}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -8,17 +11,16 @@
 \numberwithin{equation}{section}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/#1\#L#2}{#3}}
-\title{Sharp deadlines and visit frequencies\\for Collatz valuation targets}
-\author{Aarnav Devulapalli\\[0.35em]
-  \small With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
-\date{}
+\title[Deadlines and frequencies for Collatz valuation targets]
+  {Sharp deadlines and visit frequencies\\for Collatz valuation targets}
+\DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
 \hypersetup{
   pdftitle={Sharp deadlines and visit frequencies for Collatz valuation targets},
   pdfauthor={Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
 }
 
 \begin{document}
-\maketitle
 \begin{abstract}
 An odd shortcut Collatz step exchanges one factor of two in the current
 integer plus one for a factor of three. Consider any nonempty union of
@@ -31,6 +33,7 @@ A finite count of odd and even steps also bounds visit frequencies. On an
 orbit tending to infinity with zero frequency in the exit class, the lower
 visit frequency in each fixed target union is at least \(2\log 2/\log 3-1\).
 \end{abstract}
+\maketitle
 
 \section{What an odd run records}
 
@@ -251,7 +254,7 @@ Write \(y+1=3^h u\). The positive integer \(z=2^h u-1\) reaches \(y\) in
 A single visit to \(E\) meets the conclusion for every family whose deadline
 includes that visit, however large its valuation thresholds become.
 
-\paragraph{Related work.}
+\subsection*{Related work}
 Monks, Monks, Monks and Monks proved that every divergent orbit and every
 nontrivial cycle visits \(E\)~\cite[Theorem~6.4]{monks}. The two-step exit
 at this modulus also appears in a subsequent reconstruction~\cite[\S2]{ranknote}.
@@ -261,7 +264,7 @@ below a cutoff. Mazur gave a positive lower proportion reaching one in
 logarithmic time~\cite[Theorem~1.1]{mazur}. Lau refined that count and
 extended it to prescribed positive targets coprime to three~\cite{lau}.
 
-\paragraph{Formal verification.}
+\subsection*{Formal verification}
 For a proposed deadline \(h\), the
 \proofat{ResiduePressure/Targets.lean}{95}{Lean theorem} says that it works
 for every \(x>1\) exactly when \(d+1\le h\). The public formalization also checks the
@@ -273,7 +276,7 @@ The \href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/p
 links each statement to its proof.
 \code{lake build} checks the proofs and audits their axioms.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{9}
 \bibitem{ranked}
 A. Devulapalli, \emph{How many stages does a Collatz first visit take?},
 companion manuscript, 2026.
