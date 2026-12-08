@@ -10,14 +10,14 @@ $(4/\log_2(16/3))\log_2 x+6$ steps. This target admits no finite
 ranked-gap certificate. An increasing family of starts first visits the
 target at the integer $11$ and gives a lower coefficient of $12/(12-\log_2 3)$.
 
-Pages 14–16 follow the orbit beyond its first visit. For every positive
+Pages 13–15 follow the orbit beyond its first visit. For every positive
 start the lower limiting fraction of inputs ending in 1, 3, or 9 is at
 least $1/4$. On an escaping orbit it is at least
 $\beta=(4\log_3 2-1)/6$. Every escaping orbit has running-maximum
 exponent at least $1.052680\ldots$. If its decimal visit frequency
 converges to $\beta$, that exponent is at least $2$. Here the exponent
 means $\liminf_{n\to\infty}\log M_n/\log n$, where $M_n$ is the largest
-of the first $n$ inputs. [Theorem 8.4 through Theorem 8.6](ranked_first_entry.pdf#page=14)
+of the first $n$ inputs. [Theorem 8.4 through Theorem 8.6](ranked_first_entry.pdf#page=13)
 
 The parity-window paper uses the same countdown along a run of odd inputs and also
 allows the clock to stop when the orbit drops below its start.
@@ -54,4 +54,4 @@ For the four-step contraction, the paper separates odd inputs using their
 residues modulo five. Lean checks the four successive input parities using
 the same constraint. The manuscript's formal verification paragraph identifies
 which further results have proofs in the larger research project and which are
-proved in the text. [Verification scope](ranked_first_entry.tex#L1333) · [Shared build instructions](../../README.md#verification)
+proved in the text. [Verification scope](ranked_first_entry.tex#L1328) · [Shared build instructions](../../README.md#verification)

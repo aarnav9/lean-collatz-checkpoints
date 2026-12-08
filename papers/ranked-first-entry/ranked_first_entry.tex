@@ -1,28 +1,29 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
 \newcommand{\pos}{\mathbb Z_{>0}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\vTwo}{v_2}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\rset}[2]{\{x\in\pos:x\bmod #1\in\{#2\}\}}
-\title{How many stages does a Collatz first visit take?}
-\DeclareRobustCommand{\AIcredit}{AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
-\author{Aarnav Devulapalli\\{\normalsize\AIcredit}}
+\title[Stages of Collatz first entry]{How many stages does\\a Collatz first visit take?}
+\DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
 \hypersetup{
   pdftitle={How many stages does a Collatz first visit take?},
   pdfauthor={Aarnav Devulapalli}, pdfsubject={\AIcredit}
 }
 \date{}
 \begin{document}
-\maketitle
-
 \begin{abstract}
 For the shortcut \(3x+1\) map, how many steps can a number take before it
 reaches a prescribed set of remainders? We start with the odd run from \(11\)
@@ -54,6 +55,7 @@ computable finite rank suffices whenever the target contains \(1\) or
 \(2\). We also construct nested residue targets of minimum ranks
 \(0,1,\ldots,n\) for each prescribed \(n\).
 \end{abstract}
+\maketitle
 
 \section{Start with 11}
 
@@ -136,10 +138,9 @@ At unchanged rank, either gap equation gives
 \(\vTwo(g(Tx))=\vTwo(g(x))-1\). Hence the first drop comes within
 \(\vTwo(g(x))+1\) steps. If the stage takes \(d\) steps, then
 \(2^d\leq2g(x)\leq x+1\). A stage starting at \(x\) has at most
-\[
+\begin{equation}\label{eq:budget}
                  b(x)=\floor{\log_2(x+1)}
-                 \tag{1}\label{eq:budget}
-\]
+\end{equation}
 steps available.
 
 The next stage begins with a different integer. At either parity,
@@ -352,19 +353,17 @@ because \(b(x_i)\leq1+b(x_{i+1})\). Moving a stage boundary later can
 only move its furthest possible endpoint forward.
 
 In general let \(H_0(x)=0\) and let
-\[
+\begin{equation}\label{eq:horizon}
           H_{j+1}(x)=H_j(x)+b\bigl(T^{H_j(x)}x\bigr).
-          \tag{2}\label{eq:horizon}
-\]
+\end{equation}
 The reachable times in \(j\) successive allowances are exactly the
 integers from \(0\) to \(H_j(x)\). Indeed, if all times through \(H_j\)
 are available, a zero-length next stage retains them all. Starting
 at \(H_j\) supplies every further time through \(H_{j+1}\), and the
 monotonicity just proved bounds all earlier choices. In particular
-\[
+\begin{equation}\label{eq:witness}
        x\in W^j(S)\quad\Longleftrightarrow\quad \tau_S(x)\leq H_j(x).
-       \tag{3}\label{eq:witness}
-\]
+\end{equation}
 
 \section{Which starting numbers need a third stage modulo 9?}\label{sec:nine}
 
@@ -654,11 +653,10 @@ which a later wait can begin.
 Suppose a stage starts at \(y\), lasts \(t\leq\ell(y)\) steps and
 exits at \(z\), with \(\ell(z)\leq\ell(y)+(q-1)t\). If the remaining
 wait is at most \(B\ell(z)\), \(B\geq0\), the total satisfies
-\[
+\begin{equation}\label{eq:weighted}
  t+B\ell(z)\leq B\ell(y)+\bigl(1+(q-1)B\bigr)t
      \leq \max\{B,\,1+qB\}\,\ell(y).
- \tag{4}\label{eq:weighted}
-\]
+\end{equation}
 The maximum allows a trajectory to leave a contracting component early.
 Fixed additive errors in the time, exit size, or remaining wait give
 only a fixed additive error in \eqref{eq:weighted}.
@@ -981,9 +979,8 @@ Iterating the construction gives \(x_n\). Let \(m_n\) count the steps
 from \(x_n\) back to \(7\), so \(m_0=0\) and \(\tau_A(x_n)=m_n+1\).
 Each block satisfies \(3(x+1)=2^dy+2\leq2^d(y+1)\). Multiplying along
 the path and using \(x_0+1=8\) gives
-\begin{equation}
+\begin{equation}\label{eq:decimal-height}
            3^n(x_n+1)\leq2^{m_n+3},\qquad m_n\leq12n .
-           \tag{5}\label{eq:decimal-height}
 \end{equation}
 Taking logarithms yields \(\ell(x_n)+n\log_2 3\leq m_n+3\).
 Substituting \(n\geq m_n/12\) gives the stated lower bound.
@@ -1302,13 +1299,12 @@ Fix \(n\geq1\). Put \(\delta=1-\log_2\sqrt3\), \(p=1-\delta\) and
 \(c=p^n>0\). Write \(D=\log_2 x\) and \(K=\lfloor D/\delta\rfloor\).
 Inselmann's Theorem~1.1, in base-two logarithms, says that for every
 \(\varepsilon>0\) a set of starting values of natural density one satisfies
-\[
+\begin{equation}\label{eq:inselmann}
  (1-\varepsilon)D-\delta t
  \ \leq\ \log_2(T^t x)\
  \leq\ (1+\varepsilon)D-\delta t
        \qquad(0\leq t\leq K).
- \tag{6}\label{eq:inselmann}
-\]
+\end{equation}
 In particular we may take such \(x\) arbitrarily large. \cite{inselmann}
 
 Choose \(0<\varepsilon<c/8\) and \(D\) large enough that \(1/D<c/8\)
@@ -1328,9 +1324,8 @@ If a value had repeated by \(H_n\), the subsequent trajectory would
 cycle among values already seen by \(H_n\). The strictly smaller
 value at \(K\) rules this out. This proves the hypothesis of
 Lemma~\ref{lem:prefix} for each fixed \(n\).
-\bigskip
 
-\noindent\textit{Formal verification.}
+\subsection*{Formal verification}
 The public Lean package checks Theorem~\ref{thm:deadline} in
 \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap.lean\#L153}{\texttt{RankedGap.lean}}.
 For Theorem~\ref{thm:decimal-clock} it checks the
@@ -1374,8 +1369,8 @@ Corollaries~\ref{cor:sparse} and~\ref{cor:one-density},
 and the arbitrary-rank construction using Inselmann's theorem are proved
 in this paper.
 
-\medskip
-\noindent\textit{Acknowledgments.}
+\Needspace{15\baselineskip}
+\subsection*{Acknowledgments}
 DeepSeek V4.1 Flash and GPT-6.2 Astra assisted with the development
 of the arguments, the Lean formalization, and preparation of the manuscript.
 
