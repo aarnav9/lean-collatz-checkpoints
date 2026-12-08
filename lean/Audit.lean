@@ -63,8 +63,13 @@ run_cmd do
 
 #print axioms Collatz.CheckpointInverseTree.sharp_checkpoint_merger_theorem
 #print axioms Collatz.CheckpointInverseTree.merger_progression_at_clock
+#print axioms Collatz.CheckpointInverseTree.positive_progression_at_clock
 #print axioms Collatz.CheckpointInverseTree.prime_cofactors_at_clock
 #print axioms Collatz.CheckpointInverseTree.prime_uniform_coefficient_iff
+#print axioms Collatz.CheckpointInverseTree.depth_two_lower
+#print axioms Collatz.CheckpointInverseTree.no_depth_two_merger_below_minimum
+#print axioms Collatz.CheckpointInverseTree.prime_mergers_at_every_excess_from_depth_two
+#print axioms Collatz.CheckpointInverseTree.prime_clocks_of_depth_two_bound
 #print axioms Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline
 #print axioms Collatz.ResiduePressure.reduction_deadline_iff
 #print axioms Collatz.ResiduePressure.least_counterexample_checkpoint_sharp

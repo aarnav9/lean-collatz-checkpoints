@@ -158,12 +158,14 @@ private theorem lift_parameters {r v a L y : ℕ} (hr : 2 ≤ r) (ap : 0 < a)
 
 /-- Lift a positive path to 1 with v+1 odd steps to a merger at *any* reset
 length. The integer power comparison is the only size requirement. -/
-theorem merger_progression_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
+private theorem cofactor_class_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
     (ap : 0 < a) (unit : (y+1)%3 ≠ 0) (fw : Follows w y)
     (last : T^[w.length] y = 1) (odds : oddCount w = v+1)
-    (gain : 2^(a+w.length) < 3^(a+v)) : MergerProgression r v (r+(a+w.length)+2) := by
+    (gain : 2^(a+w.length) < 3^(a+v)) :
+    ∃ b : ℕ, b.Coprime (3^a * 2^(r+2)) ∧ ∀ q ≥ b, q ≡ b [MOD 3^a * 2^(r+2)] →
+      MergerAt r v (r+(a+w.length)+2) (3^v*q) := by
   obtain ⟨b,cop,parameters⟩ := lift_parameters (v := v) (L := w.length) hr ap unit (2^a*(y+1))
-  refine ⟨a,b,cop,?_⟩
+  refine ⟨b,cop,?_⟩
   intro q hq same
   obtain ⟨size,qunit,⟨k,hk⟩,binary,reset⟩ := parameters q hq same
   let x := 3^v*q
@@ -203,6 +205,12 @@ theorem merger_progression_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤
   rw [show r+(a+w.length)+2 = (r+1)+((a+w.length)+1) by omega]
   exact carry_to_checkpoint join
 
+theorem merger_progression_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
+    (ap : 0 < a) (unit : (y+1)%3 ≠ 0) (fw : Follows w y)
+    (last : T^[w.length] y = 1) (odds : oddCount w = v+1)
+    (gain : 2^(a+w.length) < 3^(a+v)) : MergerProgression r v (r+(a+w.length)+2) :=
+  ⟨a, cofactor_class_of_seed hr ap unit fw last odds gain⟩
+
 theorem merger_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
     (ap : 0 < a) (unit : (y+1)%3 ≠ 0) (fw : Follows w y)
     (last : T^[w.length] y = 1) (odds : oddCount w = v+1)
@@ -239,9 +247,10 @@ private theorem admissible_seed (v : ℕ) :
 
 /-- Every integer clock at or above the real threshold is attainable. The
 two starts may be chosen afresh for each clock and each pair of depths. -/
-theorem merger_progression_at_clock {r v n : ℕ} (hr : 2 ≤ r)
+theorem positive_progression_at_clock {r v n : ℕ} (hr : 2 ≤ r)
     (clock : ((inverseHalvings v+2 : ℕ) : ℝ)*depthScale ≤ n) :
-    MergerProgression r v (r+n+2) := by
+    ∃ a : ℕ, 0 < a ∧ ∃ b : ℕ, b.Coprime (3^a * 2^(r+2)) ∧
+      ∀ q ≥ b, q ≡ b [MOD 3^a * 2^(r+2)] → MergerAt r v (r+n+2) (3^v*q) := by
   obtain ⟨w,y,yp,unit,fw,last,odds,len⟩ := admissible_seed v
   let D := w.length-v
   have wl := oddCount_le_length w
@@ -280,7 +289,15 @@ theorem merger_progression_at_clock {r v n : ℕ} (hr : 2 ≤ r)
     apply Nat.lt_of_mul_lt_mul_left (a := 3^D)
     rw [total,←pow_add,show D+(a+v)=n by omega]
     exact strict
-  simpa only [total] using merger_progression_of_seed hr (show 0 < a by dsimp [a]; omega) unit fw last odds gain
+  have ap : 0 < a := by dsimp [a]; omega
+  refine ⟨a, ap, ?_⟩
+  simpa only [total] using cofactor_class_of_seed hr ap unit fw last odds gain
+
+theorem merger_progression_at_clock {r v n : ℕ} (hr : 2 ≤ r)
+    (clock : ((inverseHalvings v+2 : ℕ) : ℝ)*depthScale ≤ n) :
+    MergerProgression r v (r+n+2) := by
+  obtain ⟨a, _, family⟩ := positive_progression_at_clock hr clock
+  exact ⟨a, family⟩
 
 theorem merger_at_clock {r v n : ℕ} (hr : 2 ≤ r)
     (clock : ((inverseHalvings v+2 : ℕ) : ℝ)*depthScale ≤ n) :

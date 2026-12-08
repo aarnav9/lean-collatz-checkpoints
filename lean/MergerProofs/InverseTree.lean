@@ -68,7 +68,7 @@ theorem worstExcess_isGreatest (v : ℕ) :
   exact ⟨Nat.sSup_mem nonempty bounded, fun _ member => le_csSup bounded member⟩
 
 /-- For the lower estimate it suffices to prescribe the opening depth `r = 2`. -/
-private theorem depth_two_lower (v : ℕ) (hv : 1 ≤ v) :
+theorem depth_two_lower (v : ℕ) (hv : 1 ≤ v) :
     depthScale * ((inverseHalvings v - 4 : ℕ) : ℝ) + 2 ≤ (minExcess 2 v le_rfl : ℝ) := by
   let d := minExcess 2 v le_rfl
   obtain ⟨x, z, positive, smaller, _, ternary, reset, meet⟩ :=

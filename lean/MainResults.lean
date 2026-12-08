@@ -15,38 +15,41 @@ Each statement below is checked against its named proof. One odd input counts as
 open Collatz Filter
 open scoped Topology
 
-/-- For a nonempty collection of depth pairs, the least uniform deadline for
-descent or a checkpoint is one plus the smallest sum of a pair. -/
-example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
-    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (h : ℕ) :
-    (∀ x > 1, ∃ t ≤ h, T^[t] x < x ∨ T^[t] x % 27 = 20 ∨
-      T^[t] x ∈ ResiduePressure.depthTarget D) ↔ ResiduePressure.leastDepthSum D + 1 ≤ h :=
-  ResiduePressure.depth_target_deadline_iff nonempty depths h
+section CheckpointMergers
 
-/-- The diagonal depth pair (k,k) gives the class −1 modulo 6^k. -/
-example (k b : ℕ) (hk : 3 ≤ k) :
-    (∀ x > 1, ∃ t ≤ b,
-      T^[t] x < x ∨ T^[t] x % 27 = 20 ∨ 6 ^ k ∣ T^[t] x + 1) ↔ 2 * k + 1 ≤ b :=
-  ResiduePressure.reduction_deadline_iff k b hk
+open Collatz.CheckpointInverseTree
 
-/-- Theorem 3.1 counts inputs at times 0 through n−1. -/
-example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
-    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (n x : ℕ) :
-    2*oddCount (itinerary n x) ≤ n + ResiduePressure.depthTargetVisits D n x +
-      (ResiduePressure.leastDepthSum D-2)*ResiduePressure.visits20 n x +
-      (ResiduePressure.leastDepthSum D-1) :=
-  ResiduePressure.depth_target_pressure nonempty depths n x
+local notation "H" => inverseHalvings
+local notation "M" => worstExcess
+local notation "γ" => depthScale
 
-/-- The lower visit frequency for the entire target union on an escaping orbit
-with zero visit frequency in the exit class. -/
-example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
-    (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
-    (sparse : Tendsto (fun n : ℕ => (ResiduePressure.visits20 n x : ℝ) / n) atTop (𝓝 0)) :
-    2*(Real.log 2 / Real.log 3)-1 ≤
-      liminf (fun n : ℕ => (ResiduePressure.depthTargetVisits D n x : ℝ) / n) atTop :=
-  ResiduePressure.depth_target_liminf nonempty hx escape sparse
+/-- M is the worst over opening depths of the least merger excess at ternary
+depth v. H is the fewest even steps on a path to 1 with v odd steps. -/
+example :
+    (∀ v : ℕ, 1 ≤ v →
+      γ * ((H v - 4 : ℕ) : ℝ) + 2 ≤ (M v : ℝ) ∧
+      M v ≤ ⌈γ * ((H v + 2 : ℕ) : ℝ)⌉₊ + 2) ∧
+    sInf {c : ℝ | ∃ B : ℝ, ∀ v : ℕ, 1 ≤ v → (M v : ℝ) ≤ c * v + B} =
+      γ * limsup (fun v : ℕ => (H v : ℝ) / v) atTop :=
+  sharp_checkpoint_merger_theorem
 
-/-- The companion's ranked-gap theorem bounds the first actual visit to any
+/-- At any eligible clock an entire arithmetic progression of cofactors works. -/
+example {r v n : ℕ} (hr : 2 ≤ r) (clock : ((H v + 2 : ℕ) : ℝ) * γ ≤ n) :
+    MergerProgression r v (r + n + 2) :=
+  merger_progression_at_clock hr clock
+
+/-- Every excess at least seventeen above the depth-two minimum gives prime
+cofactors at that clock for all opening depths and admissible residue classes. -/
+example {v k r d u : ℕ} (hv : 1 ≤ v) (late : minExcess 2 v le_rfl + 17 ≤ k)
+    (hr : 2 ≤ r) (hd : 0 < d) (away : d.Coprime 6) (unit : u.Coprime d) (N : ℕ) :
+    ∃ p > N, p.Prime ∧ p ≡ u [MOD d] ∧ MergerAt r v (r + k) (3^v * p) :=
+  prime_mergers_at_every_excess_from_depth_two hv late hr hd away unit N
+
+end CheckpointMergers
+
+/-! ## Ranked first visits -/
+
+/-- The ranked-gap theorem bounds the first actual visit to any
 target S admitting a certificate of rank at most R. -/
 example {S : Set ℕ} {R : ℕ} (certificate : RankedGap.Certificate S R) (x : ℕ) (hx : 0 < x) :
     ∃ t : ℕ, T^[t] x ∈ S ∧ (∀ j < t, T^[j] x ∉ S) ∧
@@ -90,23 +93,35 @@ example (S : Set ℕ) (start clock : ℕ → ℕ) (pos : ∀ n, 0 < start n)
     ¬ Nonempty (RankedGap.Certificate S R) :=
   RankedGap.no_finite_rank_of_nested_paths S start clock pos avoid link surplus R
 
-open Collatz.CheckpointInverseTree
+/-! ## Valuation targets -/
 
-local notation "H" => inverseHalvings
-local notation "M" => worstExcess
-local notation "γ" => depthScale
+/-- For a nonempty collection of depth pairs, the least uniform deadline for
+descent or a checkpoint is one plus the smallest sum of a pair. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
+    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (h : ℕ) :
+    (∀ x > 1, ∃ t ≤ h, T^[t] x < x ∨ T^[t] x % 27 = 20 ∨
+      T^[t] x ∈ ResiduePressure.depthTarget D) ↔ ResiduePressure.leastDepthSum D + 1 ≤ h :=
+  ResiduePressure.depth_target_deadline_iff nonempty depths h
 
-/-- M is the worst over opening depths of the least merger excess at ternary
-depth v. H is the fewest even steps on a path to 1 with v odd steps. -/
-example :
-    (∀ v : ℕ, 1 ≤ v →
-      γ * ((H v - 4 : ℕ) : ℝ) + 2 ≤ (M v : ℝ) ∧
-      M v ≤ ⌈γ * ((H v + 2 : ℕ) : ℝ)⌉₊ + 2) ∧
-    sInf {c : ℝ | ∃ B : ℝ, ∀ v : ℕ, 1 ≤ v → (M v : ℝ) ≤ c * v + B} =
-      γ * limsup (fun v : ℕ => (H v : ℝ) / v) atTop :=
-  sharp_checkpoint_merger_theorem
+/-- The diagonal depth pair (k,k) gives the class −1 modulo 6^k. -/
+example (k b : ℕ) (hk : 3 ≤ k) :
+    (∀ x > 1, ∃ t ≤ b,
+      T^[t] x < x ∨ T^[t] x % 27 = 20 ∨ 6 ^ k ∣ T^[t] x + 1) ↔ 2 * k + 1 ≤ b :=
+  ResiduePressure.reduction_deadline_iff k b hk
 
-/-- At any eligible clock an entire arithmetic progression of cofactors works. -/
-example {r v n : ℕ} (hr : 2 ≤ r) (clock : ((H v + 2 : ℕ) : ℝ) * γ ≤ n) :
-    MergerProgression r v (r + n + 2) :=
-  merger_progression_at_clock hr clock
+/-- Theorem 3.1 counts inputs at times 0 through n−1. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
+    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (n x : ℕ) :
+    2*oddCount (itinerary n x) ≤ n + ResiduePressure.depthTargetVisits D n x +
+      (ResiduePressure.leastDepthSum D-2)*ResiduePressure.visits20 n x +
+      (ResiduePressure.leastDepthSum D-1) :=
+  ResiduePressure.depth_target_pressure nonempty depths n x
+
+/-- The lower visit frequency for the entire target union on an escaping orbit
+with zero visit frequency in the exit class. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
+    (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
+    (sparse : Tendsto (fun n : ℕ => (ResiduePressure.visits20 n x : ℝ) / n) atTop (𝓝 0)) :
+    2*(Real.log 2 / Real.log 3)-1 ≤
+      liminf (fun n : ℕ => (ResiduePressure.depthTargetVisits D n x : ℝ) / n) atTop :=
+  ResiduePressure.depth_target_liminf nonempty hx escape sparse
