@@ -65,8 +65,14 @@ A ranked-gap certificate with at most $R$ stages bounds the first visit
 from $x>0$ by $(\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)$.
 Every positive start reaches a number ending in 1, 3, or 9 in logarithmic
 time, yet this decimal target admits no ranked-gap certificate of any finite
-rank. The public Lean proofs cover the general deadline in Section 2 and the
-decimal example and rank obstruction in Section 8. [Verification scope for the other sections](papers/ranked-first-entry/ranked_first_entry.tex#L1170)
+rank.
+
+Among the first $n$ inputs from **every positive start** $x$, at least
+$n/4-O_x(1)$ end in 1, 3, or 9. On an orbit tending to infinity, their
+lower limiting frequency is at least $\beta=(4\log_3 2-1)/6$. If their
+frequency converges to $\beta$, then for each $\varepsilon>0$ the largest
+of the first $n$ inputs eventually exceeds $n^{2-\varepsilon}$.
+[Section 8 and its Lean proofs](papers/ranked-first-entry/README.md#theorems-in-lean)
 
 ## Dependencies
 
@@ -96,7 +102,8 @@ sh scripts/check-paper-proofs.sh
 
 The script exports the proof terms and their dependencies. Nanoda, Lean4Lean,
 and Con-Ron in verified mode check the main comparison, prime clocks,
-ranked-gap and valuation results. The separate 20,063-step calculation
+ranked-gap and valuation results, including the decimal visit counts and
+record bounds. The separate 20,063-step calculation
 exceeds stock Con-Ron's reduction budget. Nanoda and Lean4Lean check its
 original proof, with higher reduction limits for Lean4Lean. [Checker commands and exact theorem list](scripts/check-paper-proofs.sh)
 
@@ -104,7 +111,7 @@ original proof, with higher reduction limits for Lean4Lean. [Checker commands an
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The project has **5,443 lines across 33 Lean files**, including
+blank lines. The project has **6,630 lines across 36 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
@@ -117,6 +124,9 @@ the formal statements and the audit. The rows share imports.
 | First entry from a ranked-gap certificate | `RankedGap` | 2 | 358 |
 | Obstruction from nested inverse paths | `RankedGap.Obstruction` | 3 | 430 |
 | Modulo-10 bounds and impossibility of finite rank | `RankedGap.ModTen` | 4 | 819 |
+| Decimal visit counts and limiting frequencies | `RankedGap.DecimalSwitching` | 19 | 3,724 |
+| Entropy bounds on finite orbit segments | `RankedGap.ParityPacking` | 20 | 4,098 |
+| Running maxima on escaping orbits | `RankedGap.OrbitRecords` | 21 | 4,254 |
 | Valuation-target families and their visit frequencies | `ResiduePressure.Targets` | 8 | 1,460 |
 | Sharp weights on even windows of every length | `ResiduePressure.EvenRunWeights` | 15 | 2,593 |
 | Run-corrected frequencies on escaping orbits | `ResiduePressure.WindowFrequency` | 14 | 2,371 |

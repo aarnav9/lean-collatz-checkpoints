@@ -33,6 +33,10 @@ Every positive \(x\) reaches a number ending in \(1,3,9\) within
 \(4\log_2 x/\log_2(16/3)+6\) steps, yet this target admits no finite
 ranked-gap certificate. A nested family of inverse paths proves the
 obstruction and gives a lower coefficient of \(12/(12-\log_2 3)\).
+Among the first \(n\) inputs from any \(x>0\), at least \(n/4-O_x(1)\)
+visit the decimal target. If an escaping orbit visits it with limiting
+frequency \((4\log_3 2-1)/6\), its running maximum eventually exceeds
+\(n^{2-\varepsilon}\) for every \(\varepsilon>0\).
 Every \(x>0\) reaches \(2\bmod 9\) in at most
 \(\lfloor\log_2 x\rfloor+3\) steps, with equality for every \(3\cdot2^a\),
 \(a\geq0\). Exactly \(6,12,24,\ldots\) need a third stage. On this same
@@ -1023,6 +1027,165 @@ common endpoint. Since \(2^n\leq3^n\), \eqref{eq:decimal-height} gives
 \(m_n-b(x_n)\geq n-3\). Theorem~\ref{thm:nested-obstruction} applies.
 \end{proof}
 
+\subsection*{From the first visit to its frequency}
+
+Keep following the same orbit after its first visit. Put \(x_i=T^i x\)
+and let \(A_n\) and \(s_n\) count target visits and odd inputs among
+\(x_0,\ldots,x_{n-1}\). Write \(D_j(n)\) for the number of these inputs
+with last digit \(j\), and set
+\[
+ S_n=D_0(n)+4D_2(n)+3D_9(n),\qquad
+ \theta=\frac{\log 2}{\log 3},\qquad \beta=\frac{4\theta-1}{6}.
+\]
+For \(r=0,\ldots,4\) take \(P(r)=4,0,3,1,2\), respectively.
+
+\begin{theorem}[Decimal visit counts]\label{thm:decimal-frequency}
+For every \(x>0\) and \(n\ge0\),
+\[
+ A_n\ge \frac n4-\frac5{12}\log_2 x-\frac{P(x\bmod5)}6.
+\]
+Thus \(\liminf A_n/n\ge1/4\). On an escaping orbit (\(x_i\to\infty\)),
+\(\liminf A_n/n\ge\beta=0.253953\ldots\). If \(A_n/n\to\beta\), then
+\(S_n/n\to0\).
+\end{theorem}
+
+\begin{proof}
+Write \(r_i=x_i\bmod5\). The even and odd successors of \(r\) are
+\(3r\) and \(3-r\) modulo five. Checking the ten choices of remainder
+and parity, then adding over the segment, gives the identity
+\begin{equation*}
+ 4s_n+S_n+P(r_n)=n+6A_n+P(r_0).
+\end{equation*}
+For the all-input bound put \(W(y)=2^{2P(y\bmod5)}y^5\).
+For \(y\ge32\), an odd step satisfies \((3y+1)^5\le 2^8 y^5\), since
+\(97^5\le2^8\,32^5\). On an even step \(2T(y)=y\).
+The one-step identity now gives
+\(2^3 W(Ty)\le2^{12\mathbf1_A(y)}W(y)\).
+
+The small-input check can be reproduced by following each \(1\le y<32\)
+to \(1\) (at most 70 steps). Starting with \(b(1)=0\), work back along
+that path using \(b(z)=\max\{0,1-4\mathbf1_A(z)+b(Tz)\}\). From \(1\)
+each prefix of the cycle \(1,2\) satisfies \(n-4A_n\le0\), so
+\(n-4A_n\le b(y)\) at every length. On the 31 starts the largest \(b(y)\)
+is \(6\) and the largest \(2^{3b(y)}/W(y)\) is \(1\). This proves
+\(2^{3n}\le 2^{12A_n}W(x)\) for small \(x\). The one-step inequality
+extends it to every \(x>0\) by induction on \(n\). Taking logarithms
+gives the stated finite bound.
+
+On escape, multiplying the step ratios gives
+\[
+ \log x_n=\log x+s_n\log3-n\log2+
+    \sum_{\substack{0\le i<n\\x_i\ {\rm odd}}}
+       \log\!\left(1+\frac1{3x_i}\right).
+\]
+The last sum is \(o(n)\), since its summands tend to zero. Positivity
+of \(x_n\) gives \(\liminf s_n/n\ge\theta\). The ten-transition
+identity, boundedness of \(P\), and \(S_n\ge0\) give both conclusions
+about escape.
+\end{proof}
+
+\subsection*{How large must the orbit become?}
+
+Let \(M_n=\max_{0\le i<n}x_i\) for \(n\ge1\). To keep \(M_n\) small
+on a long segment without repetitions, the orbit must fit many distinct
+parity words below one power of two. The decimal identity limits how
+many such words it can use.
+
+\begin{lemma}[Counting distinct blocks on a finite segment]\label{lem:decimal-packing}
+Fix \(m,k\ge1\). Suppose the \(k\) inputs at times
+\(0,m,\ldots,(k-1)m\) are pairwise distinct and below \(2^m\).
+Write \(p=s_{mk}/(mk)\). For \(0<t,e<1\),
+\begin{align*}
+ \frac{\log_2 k}{m}
+ &\le -p\log_2 t-(1-p)\log_2(1-t),\\
+ \frac{\log_2 k}{m}
+ &\le \frac{\log_2 10}{m}+\frac12-\log_2(1-e)
+                         -\frac{S_{mk}}{mk}\log_2 e .
+\end{align*}
+The hypotheses concern only the sampled inputs of this prefix.
+\end{lemma}
+
+\begin{proof}
+Two starts \(y,z\) with the same length-\(m\) word and \(s\) odd steps
+satisfy \(2^m\mid 3^s(y-z)\) by the affine formula. The sampled starts
+therefore give \(k\) distinct words. Assign a word weight
+\(t^s(1-t)^{m-s}\). All length-\(m\) words have total weight one.
+The arithmetic--geometric mean inequality on the \(k\) sampled
+weights gives the first bound.
+
+For the second bound call remainders \(1,3\bmod5\) free, and give their
+two branches weight \(1/2\) each. At \(0,2\bmod5\) give the odd branch
+weight \(1-e\), and at \(4\bmod5\) give the even branch that weight.
+The other choice at each of these three states has weight \(e\) and
+last digit \(0,2,9\), respectively. From a fixed remainder, all
+length-\(m\) words again have total weight one. The sampled weights,
+each evaluated at its actual remainder, have sum at most five.
+
+Set \((V(0),\ldots,V(4))=(0,2,1,1,0)\). On every transition \(r\to r'\),
+\(2\mathbf1_{\{1,3\}}(r)+V(r')\le1+V(r)\), with equality on
+each free or weight-\((1-e)\) branch. A block thus has at most
+\(m/2+1\) free choices. Over the \(k\) blocks, at most \(S_{mk}\)
+choices carry weight \(e\). Applying the same mean inequality and
+taking logarithms gives the second bound.
+\end{proof}
+
+\begin{theorem}[Record growth and decimal visit frequency]\label{thm:decimal-records}
+Write \(h(t)=-t\log_2 t-(1-t)\log_2(1-t)\) for binary entropy.
+Every escaping positive orbit satisfies
+\[
+ \liminf_{n\to\infty}\frac{\log M_n}{\log n}
+       \ge \frac1{h(\theta)}=1.052680\ldots .
+\]
+If \(A_n/n\to\beta\), then this lower bound increases to \(2\).
+In particular, for every \(\varepsilon>0\) and all sufficiently
+large \(n\), some \(i<n\) satisfies \(x_i>n^{2-\varepsilon}\).
+\end{theorem}
+
+\begin{proof}
+An escaping orbit never repeats, so \(M_n\ge n\). Suppose
+\(M_n\le n^u\) along an infinite subsequence, with \(u>0\) strictly
+below the claimed exponent. There take
+\(m=\lceil\log_2(M_n+1)\rceil\) and \(k=\lfloor n/m\rfloor\).
+Then \(m\to\infty\), \(m\le u\log_2 n+O(1)\), \(mk/n\to1\), and
+\(\log_2 k=\log_2 n-O(\log\log n)\). Hence the lower limit of
+\((\log_2 k)/m\) along this subsequence is at least \(1/u\).
+All sampled starts are below \(2^m\). In the first bound of
+Lemma~\ref{lem:decimal-packing} take \(t=\theta>1/2\).
+Its right side decreases with \(p\), whose lower limit is at least
+\(\theta\), so its upper limit is at most \(h(\theta)\).
+This proves the first claim. If \(A_n/n\to\beta\), then
+\(S_{mk}/(mk)\to0\) by Theorem~\ref{thm:decimal-frequency}. The
+second bound gives an upper limit at most \(1/2-\log_2(1-e)\)
+for every \(0<e<1\). Let \(e\downarrow0\) to obtain \(1/2\).
+\end{proof}
+
+The estimates also apply near the stated frequency. If
+\(\limsup A_n/n\le q\) on escape, put \(\sigma=6(q-\beta)\).
+The balance identity gives \(\limsup S_n/n\le\sigma\).
+Minimizing the second bound in Lemma~\ref{lem:decimal-packing}
+at \(e=\sigma/(1+\sigma)\) for \(\sigma>0\) gives the record exponent
+\[
+ \bigl(\tfrac12+(1+\sigma)\log_2(1+\sigma)-\sigma\log_2\sigma\bigr)^{-1}.
+\]
+At \(\sigma=0\) use the limit. For instance \(q=0.26\) gives
+\(1.37575\ldots\).
+
+At \(A_n/n\to\beta\), the inequality for \(V\) is an equality
+outside \(o(n)\) inputs, so \(n/2+o(n)\) choices are free.
+Exactly \(A_n-D_9(n)=\beta n+o(n)\) of them are odd. Giving odd
+free choices weight \(t=2\beta\) and even free choices weight \(1-t\)
+in the same proof gives upper limit
+\(-\beta\log_2 t-(1/2-\beta)\log_2(1-t)=h(2\beta)/2\) after
+\(e\downarrow0\). This yields the written refinement \(2/h(2\beta)
+=2.0003608\ldots\). Realization of the limiting frequency \(\beta\)
+on a positive escaping orbit remains open.
+
+Lagarias used the critical odd fraction and binary entropy in studying
+infinite stopping times. Garcia and Tal proved that the set of integer
+values on each orbit has Banach density zero. Here the decimal
+frequency counts times along one orbit, and \(M_n\) measures its
+largest value by a specified time. \cite[\S2.7]{lagarias} \cite[Corollary~1]{garcia-tal}
+
 \section{Build nested targets of prescribed rank}
 
 Return to the two marked allowances from \(7\). Modulo
@@ -1177,6 +1340,17 @@ Theorem~\ref{thm:nested-obstruction} is checked in
 \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/Obstruction.lean\#L27}{\texttt{Obstruction.lean}}.
 Its application in Corollary~\ref{cor:decimal-rank} is checked in
 \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/ModTen.lean\#L356}{\texttt{ModTen.lean}}.
+The public package also checks the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/df4f2a0871f643effcff7603a2ab2863a2e8d350/lean/RankedGap/DecimalSwitching.lean\#L239}{visit counts}
+in Theorem~\ref{thm:decimal-frequency}, the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/df4f2a0871f643effcff7603a2ab2863a2e8d350/lean/RankedGap/ParityPacking.lean\#L145}{finite word bounds}
+in Lemma~\ref{lem:decimal-packing}, and the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/df4f2a0871f643effcff7603a2ab2863a2e8d350/lean/RankedGap/OrbitRecords.lean\#L93}{record bounds}
+in Theorem~\ref{thm:decimal-records}.
+Lean states each record bound for every rational exponent strictly
+below it, in integer powers. The nearby-frequency formula and the
+biased-choice refinement after Theorem~\ref{thm:decimal-records}
+are deductions in the text.
 
 The following modules belong to the larger research formalization.
 \texttt{RankedGapExamples} and \texttt{ElevenModTarget} supply the finite
@@ -1206,6 +1380,17 @@ DeepSeek V4.1 Flash and GPT-6.2 Astra assisted with the development
 of the arguments, the Lean formalization, and preparation of the manuscript.
 
 \begin{thebibliography}{9}
+\bibitem{garcia-tal}
+M. V. P. Garcia and F. A. Tal,
+\emph{A note on the generalized \(3n+1\) problem},
+Acta Arithmetica \textbf{90} (1999), 245--250.
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf}{Full text}.
+
+\bibitem{lagarias}
+J. C. Lagarias, \emph{The \(3x+1\) problem and its generalizations},
+American Mathematical Monthly \textbf{92} (1985), 3--23.
+\href{https://doi.org/10.1080/00029890.1985.11971528}{Article}.
+
 \bibitem{monks}
 K. Monks, K. G. Monks, K. M. Monks and M. Monks,
 \emph{Strongly sufficient sets and the distribution of arithmetic
