@@ -1,7 +1,7 @@
 module
 
 public import MergerProofs
-public import RankedGap.ModTen
+public import RankedGap.OrbitRecords
 public import ResiduePressure.Targets
 public import ResiduePressure.ParityThreshold
 public import ResiduePressure.EvenRunWeights
@@ -154,3 +154,50 @@ example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
   even_window_sparse_liminf nonempty hx escape sparse
 
 end ParityWindows
+
+section DecimalVisitsAndRecords
+
+open DecimalSwitching ParityPacking
+
+/-- Count visits to last digits 1, 3 or 9 among the first n inputs, including
+the starting value. The explicit initial cost is fixed for a given x. -/
+example (n x : ℕ) (hx : 0 < x) :
+    3*(n : ℝ) ≤ 12*(decimalVisits n x : ℝ) + 2*potential (x%5) + 5*Real.log x / Real.log 2 :=
+  quarter_log_bound n x hx
+
+example (x : ℕ) (hx : 0 < x) :
+    (1/4 : ℝ) ≤ liminf (fun n : ℕ => (decimalVisits n x : ℝ)/n) atTop :=
+  quarter_liminf x hx
+
+example {x : ℕ} (hx : 0 < x) (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop) :
+    ((4 * ParityFrequency.critical - 1)/6) ≤
+      liminf (fun n : ℕ => (decimalVisits n x : ℝ)/n) atTop :=
+  escaping_decimal_liminf hx escape
+
+/-- The finite entropy estimate only compares the sampled values in this
+prefix. The orbit may repeat a value later. -/
+example {m k x : ℕ} (hk : 0 < k) (distinct : DistinctBlocks x m k)
+    (small : ∀ i < k, T^[m*i] x < 2^m) (e : ℝ) (he : 0 < e) (he' : e < 1) :
+    (k : ℝ)*Real.log k ≤ k*Real.log 5 + (k : ℝ)*Real.log 2 +
+      (k : ℝ)*m*(Real.log 2/2 - Real.log (1-e)) - (lossSum (m*k) x : ℝ)*Real.log e :=
+  decimal_block_entropy hk distinct small e he he'
+
+local notation "θ" => ParityFrequency.critical
+
+/-- With no digit-frequency hypothesis every exponent a/b below the inverse
+binary entropy at θ is eventually reached by the running maximum. -/
+example {x : ℕ} (hx : 0 < x) (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
+    (a b : ℕ) (hb : 0 < b)
+    (rate : a*(-(θ*Real.log θ + (1-θ)*Real.log (1-θ))) < b*Real.log 2) :
+    ∀ᶠ n : ℕ in atTop, ∃ i < n, n^a ≤ (T^[i] x)^b :=
+  escaping_records hx escape a b hb rate
+
+/-- At the certified decimal visit rate, every rational exponent below two
+is eventually reached by the largest value among the first n inputs. -/
+example {x : ℕ} (hx : 0 < x) (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
+    (frequency : Tendsto (fun n : ℕ => (decimalVisits n x : ℝ)/n) atTop (𝓝 escapeFloor))
+    (a b : ℕ) (hb : 0 < b) (rate : a < 2*b) :
+    ∀ᶠ n : ℕ in atTop, ∃ i < n, n^a ≤ (T^[i] x)^b :=
+  records_at_decimal_floor hx escape frequency a b hb rate
+
+end DecimalVisitsAndRecords

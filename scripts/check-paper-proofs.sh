@@ -23,6 +23,15 @@ lake env leanexport MainResults -- \
   Collatz.ContractingBlocks.q10LowerFamily_strictMono \
   Collatz.ContractingBlocks.q10_lower_first_entry \
   Collatz.ContractingBlocks.q10_no_finite_rank \
+  Collatz.DecimalSwitching.decimal_balance \
+  Collatz.DecimalSwitching.quarter_log_bound \
+  Collatz.DecimalSwitching.quarter_liminf \
+  Collatz.DecimalSwitching.escaping_decimal_liminf \
+  Collatz.DecimalSwitching.loss_at_decimal_floor \
+  Collatz.ParityPacking.block_entropy \
+  Collatz.ParityPacking.decimal_block_entropy \
+  Collatz.ParityPacking.escaping_records \
+  Collatz.ParityPacking.records_at_decimal_floor \
   Collatz.ResiduePressure.depth_target_deadline_iff \
   Collatz.ResiduePressure.depth_target_equality_family \
   Collatz.ResiduePressure.depth_target_progression \

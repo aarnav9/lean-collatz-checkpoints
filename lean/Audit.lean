@@ -4,6 +4,9 @@ import all MainResults
 import all RankedGap
 import all RankedGap.Obstruction
 import all RankedGap.ModTen
+import all RankedGap.DecimalSwitching
+import all RankedGap.ParityPacking
+import all RankedGap.OrbitRecords
 import all MergerProofs
 import all ResiduePressure
 import all MergerProofs.Runs
@@ -104,3 +107,12 @@ run_cmd do
 #print axioms Collatz.ContractingBlocks.q10LowerFamily_strictMono
 #print axioms Collatz.ContractingBlocks.q10_lower_first_entry
 #print axioms Collatz.ContractingBlocks.q10_no_finite_rank
+#print axioms Collatz.DecimalSwitching.decimal_balance
+#print axioms Collatz.DecimalSwitching.quarter_log_bound
+#print axioms Collatz.DecimalSwitching.quarter_liminf
+#print axioms Collatz.DecimalSwitching.escaping_decimal_liminf
+#print axioms Collatz.DecimalSwitching.loss_at_decimal_floor
+#print axioms Collatz.ParityPacking.block_entropy
+#print axioms Collatz.ParityPacking.decimal_block_entropy
+#print axioms Collatz.ParityPacking.escaping_records
+#print axioms Collatz.ParityPacking.records_at_decimal_floor
