@@ -23,6 +23,15 @@ import all ResiduePressure.LogGrowth
 import all ResiduePressure.ParityThreshold
 import all ResiduePressure.Frequency
 import all ResiduePressure.Targets
+import all ResiduePressure.ParityWords
+import all ResiduePressure.RunCounts
+import all ResiduePressure.SharpPressure
+import all ResiduePressure.PathPotential
+import all ResiduePressure.WindowPotential
+import all ResiduePressure.EvenWindows
+import all ResiduePressure.WindowBounds
+import all ResiduePressure.EvenRunWeights
+import all ResiduePressure.WindowFrequency
 import Lean.Util.CollectAxioms
 
 /-! Check every theorem and axiom defined in a supplement module, including private ones. -/
@@ -83,6 +92,12 @@ run_cmd do
 #print axioms Collatz.ResiduePressure.depth_target_weighted_liminf
 #print axioms Collatz.ResiduePressure.least_counterexample_depth_target
 #print axioms Collatz.ResiduePressure.least_height_at_depth
+#print axioms Collatz.ParityShift.orbit_bound_iff_finite
+#print axioms Collatz.ResiduePressure.singleton_pressure_frontier
+#print axioms Collatz.ResiduePressure.window_pressure_iff
+#print axioms Collatz.ResiduePressure.EvenRunWeights.counts_iff
+#print axioms Collatz.ResiduePressure.even_window_weighted_liminf
+#print axioms Collatz.ResiduePressure.even_window_sparse_liminf
 #print axioms Collatz.RankedGap.Certificate.first_entry_geometric
 #print axioms Collatz.RankedGap.no_finite_rank_of_nested_paths
 #print axioms Collatz.ContractingBlocks.q10_sharper_first_entry

@@ -226,4 +226,26 @@ theorem reaches_one_of_avoids (x : ℕ) (positive : 0 < x)
       exact ⟨j + t, by simpa only [Function.iterate_add_apply] using atOne⟩
     · exact False.elim (entry.elim (avoid t).1 (avoid t).2)
 
+/-- Odd departures from residue 26 are the portion of the residue bound
+that must be paid for by a valuation target or an exit. -/
+abbrev odd26Visits := visits (fun x => x%2 = 1 ∧ x%27 = 26)
+
+theorem odd26_le_target_visits {a b : ℕ} (p : ℕ → Prop) [DecidablePred p]
+    (contains : ∀ y, a ≤ padicValNat 2 (y+1) → b ≤ padicValNat 3 (y+1) → p y) (n x : ℕ) :
+    odd26Visits n x ≤ visits p n x + depthLoss a b * (visits20 n x + 1) := by
+  have telescope (m y : ℕ) : odd26Visits m y + runPotential a b (T^[m] y) ≤
+      visits p m y + depthLoss a b * visits20 m y + runPotential a b y := by
+    induction m generalizing y with
+    | zero => simp [odd26Visits, visits20, visits]
+    | succ m ih =>
+      have tail := ih (T y)
+      have edge := runStep p contains y
+      simp only [odd26Visits, visits20] at tail ⊢
+      simp only [visits, Function.iterate_succ_apply, Nat.mul_add]
+      omega
+  have := telescope n x
+  have := runPotentialBound a b x
+  rw [Nat.mul_succ]
+  omega
+
 end Collatz.ResiduePressure

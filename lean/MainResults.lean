@@ -4,6 +4,9 @@ public import MergerProofs
 public import RankedGap.ModTen
 public import ResiduePressure.Targets
 public import ResiduePressure.ParityThreshold
+public import ResiduePressure.EvenRunWeights
+public import ResiduePressure.WindowFrequency
+public import ResiduePressure.WindowPotential
 
 /-!
 # Main results
@@ -125,3 +128,29 @@ example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
     2*(Real.log 2 / Real.log 3)-1 ≤
       liminf (fun n : ℕ => (ResiduePressure.depthTargetVisits D n x : ℝ) / n) atTop :=
   ResiduePressure.depth_target_liminf nonempty hx escape sparse
+
+section ParityWindows
+
+open ResiduePressure
+
+/-- Weight i counts overlapping windows of i+2 even inputs. This is the
+complete region of nonnegative window weights and real checkpoint coefficients. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty)
+    (depths : ∀ p ∈ D, 1 ≤ p.1 ∧ 3 ≤ p.2) (g : ℕ → ℝ) (nonneg : ∀ i, 0 ≤ g i) (u v C : ℝ) :
+    (∀ x > 0, ∀ n : ℕ, 2*(oddCount (itinerary n x) : ℝ) +
+        ∑ i ∈ Finset.range n, g i * EvenRunWeights.windowCount i 0 (itinerary n x) ≤
+      n + u*depthTargetVisits D n x + v*visits20 n x + C) ↔
+      (2*g 0+g 1 ≤ 1) ∧ (∀ k, EvenRunWeights.partialWeight g k ≤ 1) ∧
+      1 ≤ u ∧ ((leastDepthSum D-2 : ℕ) : ℝ) ≤ v ∧ ((leastDepthSum D-1 : ℕ) : ℝ) ≤ C :=
+  EvenRunWeights.counts_iff nonempty depths g nonneg u v C
+
+/-- On a single escaping orbit with a sparse exit class, subtract the even-run
+reward from target visits before taking the same positive lower frequency. -/
+example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
+    (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
+    (sparse : Tendsto (fun n : ℕ => (visits20 n x : ℝ)/n) atTop (𝓝 0)) :
+    2*(Real.log 2 / Real.log 3)-1 ≤ liminf (fun n : ℕ =>
+      ((depthTargetVisits D n x : ℝ)-evenReward n x)/n) atTop :=
+  even_window_sparse_liminf nonempty hx escape sparse
+
+end ParityWindows

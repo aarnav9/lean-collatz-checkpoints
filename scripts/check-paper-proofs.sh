@@ -29,6 +29,13 @@ lake env leanexport MainResults -- \
   Collatz.ResiduePressure.depth_target_pressure \
   Collatz.ResiduePressure.depth_target_liminf \
   Collatz.ResiduePressure.depth_target_weighted_liminf \
+  Collatz.ParityShift.orbit_bound_iff_finite \
+  Collatz.ResiduePressure.singleton_pressure_frontier \
+  Collatz.ResiduePressure.uniform_pressure_iff \
+  Collatz.ResiduePressure.window_pressure_iff \
+  Collatz.ResiduePressure.EvenRunWeights.counts_iff \
+  Collatz.ResiduePressure.even_window_weighted_liminf \
+  Collatz.ResiduePressure.even_window_sparse_liminf \
   Collatz.ResiduePressure.least_counterexample_depth_target > "$check_dir/papers.ndjson"
 
 lake env leanexport MainResults -- \
