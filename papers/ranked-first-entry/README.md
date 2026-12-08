@@ -1,6 +1,6 @@
 # How many stages does a Collatz first visit take?
 
-[Read the companion paper (PDF)](ranked_first_entry.pdf) · [LaTeX source](ranked_first_entry.tex)
+[Read the ranked first-entry paper (PDF)](ranked_first_entry.pdf) · [LaTeX source](ranked_first_entry.tex)
 
 The clock stops at the first visit to the chosen target, including a visit at
 time zero. Section 2 defines a ranked-gap certificate and proves a logarithmic
@@ -10,9 +10,9 @@ $(4/\log_2(16/3))\log_2 x+6$ steps. This target admits no finite
 ranked-gap certificate. An increasing family of starts first visits the
 target at the integer $11$ and gives a lower coefficient of $12/(12-\log_2 3)$.
 
-The main paper uses the same countdown along a run of odd inputs and also
+The valuation-target note uses the same countdown along a run of odd inputs and also
 allows the clock to stop when the orbit drops below its start.
-[Main paper and proofs](../parity-pressure/README.md)
+[Valuation-target note and proofs](../parity-pressure/README.md)
 
 ## Theorems in Lean
 

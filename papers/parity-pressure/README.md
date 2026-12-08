@@ -1,6 +1,6 @@
 # Sharp deadlines and visit frequencies for Collatz valuation targets
 
-[Read the main paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Worked examples for equal depths](../parity-pressure.md)
+[Read the valuation-target note (PDF)](main.pdf) · [LaTeX source](main.tex) · [Worked examples for equal depths](../parity-pressure.md)
 
 Theorem 2.1 gives the exact worst-case time to a strict descent or a checkpoint.
 The two checkpoints are $20\pmod{27}$ and the union of the chosen conditions
@@ -33,4 +33,4 @@ An odd edge has weight $+1$ and an even edge $-1$. Subtract two on leaving
 residue 20, and one on the odd edge from 26. The fifth round gives the
 printed table and the sixth leaves it fixed.
 
-Both papers use the same build and axiom audit. [Verification instructions](../../README.md#verification)
+The project build checks the results above and audits their axioms. [Verification instructions](../../README.md#verification)

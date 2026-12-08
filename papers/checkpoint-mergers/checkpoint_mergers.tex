@@ -1,0 +1,384 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\pos}{\mathbb Z_{>0}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/d473429b7a3ab3548fe9d72bf527ebe1e7592efb/lean/#1\#L#2}{#3}}
+\title[Checkpoint mergers and inverse-tree costs]{Checkpoint mergers and inverse-tree costs\\ for the \(3x+1\) map}
+\author{Aarnav Devulapalli}
+\thanks{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra in the project, including preparation of the manuscript and formal proofs.}
+\date{}
+\subjclass[2020]{Primary 11B83}
+\keywords{Collatz map, inverse tree, stopping time, arithmetic progression}
+\hypersetup{pdftitle={Checkpoint mergers and inverse-tree costs for the 3x+1 map},pdfauthor={Aarnav Devulapalli}}
+
+\begin{document}
+\begin{abstract}
+After an opening run of \(r\) odd steps, one even step and one odd step of
+the shortcut Collatz map, how quickly can a smaller positive integer reach
+the same value? At fixed \(r\) and ternary depth \(v\) of the larger start,
+minimize the smaller start's arrival time minus \(r\) over all eligible
+pairs. The maximum of these minima over \(r\ge2\) differs by a bounded
+amount from \((\log 3/\log(3/2))H(v)\), where \(H(v)\) is the fewest
+even steps on a path ending at \(1\) with exactly \(v\) odd steps.
+The lower bound already holds at \(r=2\). Every integer excess at least
+seventeen above that depth-two minimum works at every opening depth.
+At each such clock, the larger start can be \(3^v\) times an arbitrarily
+large prime in any prescribed reduced class of modulus coprime to six.
+\end{abstract}
+\maketitle
+
+\section{Two paths to the same checkpoint}
+
+Let \(T(x)=x/2\) for even \(x\in\pos\) and \(T(x)=(3x+1)/2\) for odd \(x\).
+The orbit \(27,41,62,31,47\) starts with two odd inputs, one even input and
+one odd input. No smaller positive integer ever reaches its endpoint \(47\).
+Indeed the first sixteen inputs from each start \(1,\ldots,26\) all miss
+\(47\), and at time sixteen each orbit is in the cycle \(1,2\).
+The same opening word from \(1275\) ends at \(2153\) after four steps.
+The smaller start \(1007\) reaches \(2153\) after ten steps.
+These \proofat{MergerProofs.lean}{48}{two finite examples} illustrate why the
+choice of the larger start matters.
+
+Write \(K\) for a step at an odd input and \(J\) for a step at an even
+input. For integers \(r\ge2\) and \(v\ge1\), an eligible larger start
+\(x\) has \(\nu_2(x+1)=r\), \(\nu_3(x)=v\), and opening word \(K^rJK\).
+Here \(\nu_p\) denotes the exponent of \(p\) in a positive integer.
+The \emph{checkpoint} is \(T^{r+2}x\).
+A merger at clock \(j\) consists of this \(x\) and an integer \(0<z<x\)
+with \(T^jz=T^{r+2}x\). Earlier meetings are allowed.
+Write \(m_r(v)\) for the minimum of \(j-r\) over all such triples
+\((x,z,j)\), and \(M(v)=\max_{r\ge2}m_r(v)\).
+Both starts can vary with the two depths. We prove existence of the
+minima and maximum below.
+
+In the positive inverse tree rooted at \(1\), let \(H(v)\) be the least
+number of even inputs along a forward path ending at \(1\) with exactly
+\(v\) odd inputs. Earlier visits to \(1\) are allowed. Repetition of
+\(1,2,1\) gives \(0\le H(v)\le v\). Put
+\(\gamma=\log 3/\log(3/2)\) and \(a_+=\max(a,0)\).
+
+\begin{theorem}\label{thm:comparison}
+At each \(v\ge1\) the extrema above are attained, and
+\begin{equation}\label{eq:sandwich}
+ \gamma(H(v)-4)_++2\ \le\ m_2(v)\ \le\ M(v)\
+ \le\ \ceil{\gamma(H(v)+2)}+2 .
+\end{equation}
+Consequently \(M(v)=\gamma H(v)+O(1)\) with an absolute error bound.
+The infimum \(C_*\) of the real \(c\) for which there is a constant \(B\)
+with \(M(v)\le cv+B\) for all \(v\ge1\) satisfies
+\[
+ C_*=\gamma\limsup_{v\to\infty}H(v)/v .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:clock}
+Fix \(v\ge1\) and an integer \(k\ge m_2(v)+17\).
+For every \(r\ge2\), \(d\ge1\) with \(\gcd(d,6)=1\), and
+\(u\) with \(\gcd(u,d)=1\), there are arbitrarily large primes
+\(p\equiv u\pmod d\) such that \(x=3^vp\) is eligible and some
+\(0<z<x\) satisfies \(T^{r+k}z=T^{r+2}x\).
+For \(k<m_2(v)\), a merger of excess \(k\) is impossible at depth two
+even with unrestricted cofactors.
+\end{theorem}
+
+The upper estimate constructs an arithmetic progression from a path to \(1\).
+The lower estimate recovers a positive path to \(1\) from an arbitrary
+depth-two merger. Applegate and Lagarias use inverse paths with many odd
+steps to bound total stopping times~\cite{AL}. Monks et al.\ study
+arithmetic sequences and sufficiency in the \(3x+1\) graph~\cite{Monks}.
+Closer comparisons include smaller odd sources for a specified repeated
+exponent word~\cite{Weaver} and inverse costs maximized over ternary
+unit roots~\cite{Worst}. The cost \(H(v)\) here uses the single integer
+root \(1\). On the merger side we prescribe the opening of the larger
+start and measure the arrival clock of the smaller start.
+
+\section{Parity words}
+
+For a word \(w\) of length \(L\) with \(b\) odd steps, there is a
+nonnegative integer \(c_w\) such that every start \(y\) realizing \(w\)
+satisfies
+\begin{equation}\label{eq:affine}
+ 2^L T^L y=3^b y+c_w .
+\end{equation}
+Starting with \(c_{\varnothing}=0\), appending \(J\) leaves the offset
+unchanged and appending \(K\) sends it to \(3c_w+2^L\).
+Starts congruent modulo \(2^L\) have the same first \(L\) parities.
+This follows by induction, since one step carries congruent inputs of the
+same parity modulo \(2^L\) to congruent outputs modulo \(2^{L-1}\).
+In particular,
+\begin{equation}\label{eq:translate}
+ T^L(2^Lq+y)=3^b q+T^L y\qquad(q,y\ge0).
+\end{equation}
+We allow input zero in these word identities.
+
+Two inequalities will be used for the reverse construction. If \(U=T^Lz\)
+along \(w\), then
+\begin{equation}\label{eq:shifted}
+ 3^b(z+1)\le 2^L(U+1)\le3^L(z+1).
+\end{equation}
+For an odd step \(2(Tz+1)=3(z+1)\), and for an even step this quantity is
+\(z+2\), between \(z+1\) and \(3(z+1)\). Multiplication along the word proves
+both inequalities. Also,
+\begin{equation}\label{eq:below}
+ z<2^L Q\quad\Longrightarrow\quad U<3^b Q .
+\end{equation}
+For \(L>0\), an even first step preserves the strict bound with
+\(2^{L-1}Q\) on the right. An odd first step gives
+\(Tz\le3\cdot2^{L-1}Q-1\). Induction proves~\eqref{eq:below}.
+
+\section{From a path to \(1\) to an arithmetic progression}
+
+\begin{proposition}\label{prop:progression}
+Fix \(r\ge2\), \(v\ge1\), and an integer \(n\ge\gamma(H(v)+2)\).
+There are \(a\ge1\) and \(b\ge1\), with \(\gcd(b,3^a2^{r+2})=1\),
+such that every \(q\ge b\) congruent to \(b\bmod 3^a2^{r+2}\) gives an
+eligible \(x=3^vq\) with a smaller visitor at clock \(r+n+2\).
+\end{proposition}
+
+\begin{proof}
+Choose a minimum path from \(s\) to \(1\) with \(v\) odd inputs. We first
+produce a path \(w\) from \(y\) to \(1\) with \(v+1\) odd inputs, length
+\(L\le v+H(v)+2\), and \(3\nmid y+1\). If \(3\nmid s+1\), append the
+loop \(1,2,1\). Otherwise \(s\equiv2\bmod3\), so \(t=(2s-1)/3\) is a
+positive odd predecessor of \(s\). Prepend \(t\) to the original path.
+If \(3\mid t+1\), prepend \(2t\) as well. In this case \(2t+1\equiv2\bmod3\).
+
+Put \(D=L-v\). By~\eqref{eq:affine}, \(2^L\ge3^{v+1}y>3^v\),
+so \(L<\gamma D\le\gamma(H(v)+2)\le n\). Thus \(a=n-L\ge1\).
+The same threshold gives \(3^D2^n\le3^n\). Equality is excluded by
+parity, giving \(2^n<3^{a+v}\).
+
+Choose \(Q_r=3\) for even \(r\) and \(Q_r=1\) for odd \(r\), so that
+\(3^rQ_r\equiv3\bmod4\). Impose the two conditions
+\begin{equation}\label{eq:crt}
+ 2^L q\equiv-(y+1)\pmod{3^a},\qquad
+ 3^v q\equiv 2^rQ_r-1\pmod{2^{r+2}}.
+\end{equation}
+The coefficients are invertible in their respective moduli. The Chinese
+remainder theorem gives one class modulo \(3^a2^{r+2}\). Its members are
+odd and coprime to three. For \(x=3^vq\), the second congruence gives
+\(x+1=2^r h\) with \(h\equiv Q_r\bmod4\). Its first \(r\) steps are odd
+and \(T^r x=3^r h-1\equiv2\bmod4\), giving the required \(JK\) reset.
+
+Write \(Y=2^Lq+y\) and take \(z=2^a(Y+1)/3^a-1\), an integer by
+\eqref{eq:crt}. For \(q\) sufficiently large \(z>0\). Its first \(a\)
+steps are odd and \(T^a z=Y\). Furthermore
+\[
+ 3^a(z+1)=2^nq+2^a(y+1),\qquad 3^ax=3^{a+v}q .
+\]
+The strict inequality between the coefficients of \(q\) gives \(z<x\)
+throughout the class once \(q\) is large enough. Choose \(b\) in the
+class beyond this threshold. By~\eqref{eq:translate},
+\(T^n z=3^{v+1}q+1=2T(x)\). One halving and \(r+1\) further steps
+take \(z\) to \(T^{r+2}x\), at clock \(r+n+2\).
+\end{proof}
+
+The first eligible \(n=\ceil{\gamma(H(v)+2)}\) gives the upper bound in
+\eqref{eq:sandwich} at every \(r\). These minima exist as the clock \(j\)
+is a nonnegative integer and the set is nonempty. They are nonnegative
+as well. Indeed \(T^{r+2}x+1=\tfrac34((3/2)^r(x+1)+1)\), while
+\(T^jz+1\le(3/2)^j(z+1)\) by~\eqref{eq:shifted}. This excludes \(j<r\)
+when \(z<x\). The nonempty set of integer minima is bounded above, so it
+has a maximum.
+
+\section{Recovering an inverse path at opening depth two}
+
+\begin{lemma}\label{lem:interval}
+Suppose \(0<z<x\), and a word of length \(\ell\) takes \(z\) to
+\(U=Ax+D\) with \(0\le D<A\) and \(Ax=3^mq\), \(m\ge1\).
+The word has a suffix of length \(L\) with exactly \(m\) odd steps.
+At the beginning of that suffix the orbit has value \(2^Lq+y\) for a
+positive \(y\), and the same suffix takes \(y\) to \(D\).
+\end{lemma}
+
+\begin{proof}
+Let \(b\) be the odd count of the whole word. If \(b\le m\), write
+\(Ax=3^bQ\). From \(U\ge3^bQ\) and~\eqref{eq:below} we get
+\(z\ge2^\ell Q\). Put \(B=2^\ell A\). We now have
+\[
+ Bx\le3^bz,\qquad 3^b(z+1)\le 2^\ell(U+1)\le B(x+1).
+\]
+The first inequality and \(z<x\) give \(B<3^b\). Together the two bounds
+give \(3^b\le B(x+1)-3^bz\le B\), a contradiction. Thus \(b>m\).
+Choose the suffix beginning at the \(m\)-th odd input counted from the end.
+By~\eqref{eq:below} its starting value can be written as
+\(2^Lq+y\) with \(y\ge0\). Congruence modulo \(2^L\) preserves the suffix and
+\eqref{eq:translate} gives \(T^L y=D\). The orbit from zero stays even,
+whereas this suffix has an odd input. Hence \(y>0\).
+\end{proof}
+
+\begin{proposition}\label{prop:reverse}
+If \(x,z,j\) give a merger at depths \((2,v)\), then
+\(\gamma(H(v)-4)_+\le j-4\).
+\end{proposition}
+
+\begin{proof}
+The opening \(KKJK\) gives \(C=T^4x=(27x+23)/16\).
+We first justify looking back four steps from \(C\). We have
+\(C>(3x+1)/2\), which excludes \(j=0,1\). Also
+\(16(C+1)=3(9x+13)\), so two consecutive odd steps cannot end at \(C\).
+The final two steps therefore take their input \(s\) to at most
+\((3s+2)/4\), by inspecting \(JJ,JK,KJ\).
+For \(j=2,3\), that input is at most \((3x+1)/2\), giving
+\(C\le(9x+7)/8<C\). Thus \(j\ge4\).
+
+Put \(\ell=j-4\) and \(U=T^\ell z\). For the final four-step word \(w\),
+\eqref{eq:affine} gives \(3^{b}U+c_w=27x+23\).
+Using the recurrence for \(c_w\) on the sixteen words leaves the following
+possibilities for \(U=3^h x+D\). The last row of the table counts the
+even steps from \(D\) to its first visit to \(1\).
+\[
+\begin{array}{c|rrrrrr}
+ w & JJJJ & JJJK & JKJJ & JKJK & KKJJ & KKJK\\ \hline
+ h &3&2&2&1&1&0\\
+ D &23&5&7&1&2&0\\
+ \text{even steps} &7&3&6&0&1&\text{--}
+\end{array}
+\]
+For example, \(23,35,53,80,40,20,10,5,8,4,2,1\) has seven even inputs.
+
+Write \(x=3^vq\). Apply Lemma~\ref{lem:interval} with \(A=3^h\) and
+\(m=v+h\). Its positive path ends at \(D\), so \(D=0\) is excluded.
+The suffix of length \(L\) spends \(L-v-h\) even steps reaching \(D\).
+The table extends it to \(1\) at a cost of at most \(h+4\) additional
+even steps. Retaining the last \(v\) odd inputs and the intervening and
+following even inputs gives a candidate for \(H(v)\). Hence
+\[
+ H(v)\le L-v+4,\qquad L\ge v+(H(v)-4)_+ .
+\]
+Let \(s=\ell-L\) be the length of the prefix. Its endpoint is
+\(2^Lq+y\) with \(y>0\). The upper bound in~\eqref{eq:shifted} gives
+\[
+ 2^\ell q<2^s(2^Lq+y+1)\le3^s(z+1)\le3^s x=3^{s+v}q .
+\]
+Thus \(2^\ell<3^{s+v}\le3^{\ell-(H(v)-4)_+}\). Taking logarithms proves
+the proposition.
+\end{proof}
+
+\section{Uniform slopes and prime cofactors}
+
+Proposition~\ref{prop:reverse} applied to a minimizing depth-two merger
+gives the lower bound in~\eqref{eq:sandwich}. This completes the pointwise
+part of Theorem~\ref{thm:comparison}. The difference \(M(v)-\gamma H(v)\)
+is uniformly bounded, so \(M(v)\le cv+B\) for some \(B\) precisely when
+\(\gamma H(v)-cv\) is bounded above. Every such \(c\) is at least
+\(\gamma\limsup H(v)/v\). Every strictly larger \(c\) works on a tail,
+and increasing \(B\) covers the remaining finite set. This proves the
+formula for \(C_*\). The infimum is attained exactly when
+\(\gamma H(v)-C_*v\) is bounded above.
+
+\begin{proof}[Proof of Theorem~\ref{thm:clock}]
+The two costs in~\eqref{eq:sandwich} involve \(H(v)+2\) and
+\((H(v)-4)_+\), whose difference is at most six. Since
+\(3^6 2^{17}<3^{17}\), we have \(6\gamma<17\). Consequently
+\[
+ \gamma(H(v)+2)\le\gamma(H(v)-4)_++6\gamma
+ <m_2(v)-2+17\le k-2 .
+\]
+Apply Proposition~\ref{prop:progression} with \(n=k-2\).
+Its reduced class has modulus \(3^a2^{r+2}\), coprime to \(d\).
+The Chinese remainder theorem combines it with \(u\bmod d\) into a
+reduced class. Dirichlet's theorem on primes in arithmetic progressions
+supplies arbitrarily large primes in that class, all at clock \(r+k\).
+The lower assertion is the definition of \(m_2(v)\).
+\end{proof}
+
+In particular, if \(m_2(v)\le cv+B\) for every \(v\ge1\), take
+\(k=m_2(v)+17\). For each \(r,v\) the same clock \(r+k\le r+cv+B+17\)
+works for arbitrarily large prime cofactors in every admissible class.
+Conversely, each prime-cofactor merger is an unrestricted one.
+The valid uniform slopes are therefore the same, including whether the
+bound holds at \(C_*\). The number \(17\) is a sufficient allowance, and
+determining the least universal allowance is open here.
+
+\section{A finite bound through ternary depth \(14{,}802\)}
+
+\begin{corollary}\label{cor:finite}
+For all \(r\ge2\) and \(1\le v\le14{,}802\), some merger has clock
+\[
+ j\le r+\tfrac{11}{15}\gamma v+37.
+\]
+\end{corollary}
+
+\begin{proof}
+The certificate below is executable Python using only integer arithmetic.
+It checks one path to \(1\) with \(12{,}000\) odd and \(8{,}063\) even
+steps. At each odd input its remaining length \(L\) and remaining odd
+count \(p\) obey \(15L\le26p+156\). The suffix from that input has
+\(L-p\) even steps, giving \(15H(p)\le11p+156\) for every
+\(1\le p\le12{,}000\).
+Each additional loop at \(1\) costs one odd and one even step. Thus
+\(H(v)\le v-3937\) for \(v\ge12{,}000\), giving the same bound
+\(15H(v)\le11v+156\) through \(v=14{,}802\). In
+Proposition~\ref{prop:progression} choose \(n=\ceil{\gamma(H(v)+2)}\).
+Using \(31\gamma\le84\), equivalently \(3^{31}2^{84}\le3^{84}\), yields
+\[
+ n+2<\tfrac{11}{15}\gamma v+\tfrac{186}{15}\gamma+3
+       \le\tfrac{11}{15}\gamma v+37 .\qedhere
+\]
+\end{proof}
+
+\noindent\begin{minipage}{\linewidth}
+\textit{Integer certificate for Corollary~\ref{cor:finite}.}
+\begin{verbatim}
+x = int(
+    "108053668852017766318586572380069929300922596"
+    "773363317640509747479678139521257034877629868"
+    "138873612767230631017988631871786371080380570"
+    "703569882814346054872804898285632874998904816"
+    "828000971493832393566882182250991390540704128"
+    "233577073661535920228596519270814845602749622"
+    "247278100704988497347057693416433522472576303")
+p = 12000
+for length in range(20063, 0, -1):
+    if x % 2:
+        assert p > 0 and 15*length <= 26*p + 156
+        x, p = (3*x + 1)//2, p - 1
+    else:
+        x //= 2
+assert (x, p) == (1, 0)
+\end{verbatim}
+\end{minipage}\par\smallskip
+
+The coefficient is approximately \(1.986975\). The opening depth is
+unbounded throughout this corollary. Whether \(C_*<2\) at unbounded
+ternary depth remains open.
+
+\subsection*{Formal proofs}
+The accompanying Lean 4.36.0 project checks the
+\proofat{MergerProofs/Construction.lean}{250}{arithmetic progression},
+\proofat{MergerProofs/InversePaths.lean}{75}{reverse estimate},
+\proofat{MergerProofs/InverseTree.lean}{205}{pointwise and limiting bounds},
+\proofat{MergerProofs/PrimeCofactors.lean}{46}{seventeen-step theorem},
+\proofat{MergerProofs/PrimeCofactors.lean}{66}{intercept transfer}, and
+\proofat{MergerProofs/FiniteDeadline.lean}{108}{finite bound}.
+The \proofat{MergerProofs/FiniteDeadline.lean}{61}{numerical witness}
+is evaluated by the kernel. The
+\href{https://github.com/aarnav9/lean-collatz-checkpoints}{project repository}
+contains the build instructions and axiom audit.
+
+\begin{thebibliography}{9}
+\bibitem{AL} D. Applegate and J. C. Lagarias,
+\emph{Lower bounds for the total stopping time of \(3x+1\) iterates},
+Math. Comp. \textbf{72} (2003), 1035--1049.
+\href{https://arxiv.org/abs/math/0103054}{Author preprint}.
+\bibitem{Monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks,
+\emph{Strongly sufficient sets and the distribution of arithmetic sequences
+in the \(3x+1\) graph}, Discrete Math. \textbf{313} (2013), 468--489.
+\href{https://arxiv.org/abs/1204.3904}{Author preprint}.
+\bibitem{Weaver} Lyapunov Weaver,
+\emph{Ternary depth and source costs in Collatz inverse certificates},
+rStation preprint 65 (2026). \href{https://rstation.ai/problems/collatz/papers/65}{Manuscript}.
+\bibitem{Worst} lean\_assurance\_lab,
+\emph{Worst-root inverse cost and smaller visitors to Collatz triples},
+rStation preprint 229 (2026). \href{https://rstation.ai/problems/collatz/papers/229}{Manuscript}.
+\end{thebibliography}
+\end{document}

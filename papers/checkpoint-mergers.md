@@ -2,6 +2,8 @@
 
 *Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra.*
 
+[Full paper (PDF)](checkpoint-mergers/checkpoint_mergers.pdf) · [LaTeX source](checkpoint-mergers/checkpoint_mergers.tex) · [Theorems in Lean](checkpoint-mergers/README.md#theorems-in-lean)
+
 The shortcut map halves an even integer and sends an odd integer $x$ to $(3x+1)/2$.
 Take a start whose first $r\ge2$ steps are odd. Suppose its next step is even and
 the step after that is odd. Call the value after those $r+2$ steps the *checkpoint*.
@@ -71,6 +73,12 @@ $x=3^v p$ grows. Restricting the larger starts to these primes times $3^v$
 gives exactly the same set of slopes $c$ for which some uniform additive
 constant works. The additive constant may change. This includes the question
 of attainment at $c=C_*$. [Primes at each clock](../lean/MergerProofs/PrimeAtClock.lean) · [Uniform slopes](../lean/MergerProofs/PrimeCofactors.lean)
+
+There is also a bound at each individual ternary depth. Let $m_2(v)$ be the least
+unrestricted excess at opening depth two. Every integer $k\ge m_2(v)+17$ works
+at clock $r+k$ for every $r\ge2$, with arbitrarily large prime cofactors in each
+admissible class. Thus a bound $m_2(v)\le cv+B$ transfers to all opening depths
+and all these prime classes with intercept $B+17$. [Depth-two clock theorem](../lean/MergerProofs/PrimeCofactors.lean#L46)
 
 ## How the proof works
 

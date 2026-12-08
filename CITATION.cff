@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 title: Collatz checkpoints
 type: software
+abstract: "Research papers and Lean proofs on checkpoint mergers and inverse-tree costs, ranked first visits, and valuation-target deadlines for the shortcut Collatz map."
 message: "Credit Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra."
 authors:
   - given-names: Aarnav
