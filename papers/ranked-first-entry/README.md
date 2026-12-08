@@ -28,4 +28,4 @@ For the four-step contraction, the paper separates odd inputs using their
 residues modulo five. Lean checks the four successive input parities using
 the same constraint. The manuscript's formal verification paragraph identifies
 which further results have proofs in the larger research project and which are
-proved in the text. [Verification scope](ranked_first_entry.tex#L1169) · [Shared build instructions](../../README.md#verification)
+proved in the text. [Verification scope](ranked_first_entry.tex#L1170) · [Shared build instructions](../../README.md#verification)
