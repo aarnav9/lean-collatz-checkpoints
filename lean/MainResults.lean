@@ -11,7 +11,7 @@ public import ResiduePressure.WindowPotential
 /-!
 # Main results
 
-Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra.
+Aarnav Devulapalli. AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra.
 Each statement below is checked against its named proof. One odd input counts as one shortcut step.
 -/
 

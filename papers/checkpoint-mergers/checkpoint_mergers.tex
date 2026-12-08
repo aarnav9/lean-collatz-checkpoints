@@ -12,12 +12,13 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/d473429b7a3ab3548fe9d72bf527ebe1e7592efb/lean/#1\#L#2}{#3}}
 \title[Checkpoint mergers and inverse-tree costs]{Checkpoint mergers and inverse-tree costs\\ for the \(3x+1\) map}
-\author{Aarnav Devulapalli}
-\thanks{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra in the project, including preparation of the manuscript and formal proofs.}
+\DeclareRobustCommand{\AIcredit}{AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
 \date{}
 \subjclass[2020]{Primary 11B83}
 \keywords{Collatz map, inverse tree, stopping time, arithmetic progression}
-\hypersetup{pdftitle={Checkpoint mergers and inverse-tree costs for the 3x+1 map},pdfauthor={Aarnav Devulapalli}}
+\hypersetup{pdftitle={Checkpoint mergers and inverse-tree costs for the 3x+1 map},
+  pdfauthor={Aarnav Devulapalli}, pdfsubject={\AIcredit}}
 
 \begin{document}
 \begin{abstract}
@@ -363,7 +364,8 @@ The accompanying Lean 4.36.0 project checks the
 The \proofat{MergerProofs/FiniteDeadline.lean}{61}{numerical witness}
 is evaluated by the kernel. The
 \href{https://github.com/aarnav9/lean-collatz-checkpoints}{project repository}
-contains the build instructions and axiom audit.
+contains the build instructions and axiom audit. AI assistance covered
+preparation of the manuscript and the formal proofs.
 
 \begin{thebibliography}{9}
 \bibitem{AL} D. Applegate and J. C. Lagarias,

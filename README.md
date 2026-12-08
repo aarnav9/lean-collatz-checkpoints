@@ -66,7 +66,7 @@ from $x>0$ by $(\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)$.
 Every positive start reaches a number ending in 1, 3, or 9 in logarithmic
 time, yet this decimal target admits no ranked-gap certificate of any finite
 rank. The public Lean proofs cover the general deadline in Section 2 and the
-decimal example and rank obstruction in Section 8. [Verification scope for the other sections](papers/ranked-first-entry/ranked_first_entry.tex#L1169)
+decimal example and rank obstruction in Section 8. [Verification scope for the other sections](papers/ranked-first-entry/ranked_first_entry.tex#L1170)
 
 ## Dependencies
 
@@ -130,4 +130,5 @@ the formal statements and the audit. The rows share imports.
 
 ## Credits
 
-Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra. [Citation](CITATION.cff)
+Aarnav Devulapalli\
+AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra. [Citation](CITATION.cff)
