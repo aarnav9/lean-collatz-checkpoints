@@ -9,6 +9,9 @@ halves an even input and sends an odd input $x$ to $(3x+1)/2$.
 
 ## Papers
 
+Each paper has a self-contained LaTeX source with its bibliography, a PDF,
+and a guide linking its results to the public Lean proofs.
+
 <a id="main-paper"></a>
 <a id="related-merger-results"></a>
 
@@ -28,6 +31,30 @@ $k\ge m_2(v)+17$** works at every opening depth $r$, at the exact clock $r+k$.
 The larger start can be $3^v$ times an arbitrarily large prime in any reduced
 class whose modulus is coprime to six. [Examples and proof overview](papers/checkpoint-mergers.md)
 
+<a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
+
+### Sharp parity-window bounds for visits to Collatz valuation targets
+
+[Read the PDF](papers/parity-pressure/main.pdf) · [LaTeX](papers/parity-pressure/main.tex) · [Theorems in Lean](papers/parity-pressure/README.md#theorems-in-lean)
+
+How much can consecutive even inputs add to a bound on checkpoint visits?
+At the sharp checkpoint coefficients, a nonnegative weight $w_j$ on each
+overlapping window of $j$ even inputs is admissible on every finite orbit
+segment exactly when $2w_2+w_3\le1$ and $\sum_{j=2}^L w_j\le1$ for every
+$L\ge2$. For one valuation target, arbitrarily large starts attain equality
+for every prescribed pair of target and exit visit counts.
+
+For any nonempty family of targets $2^a3^b\mid y+1$ with $a\ge1$, $b\ge3$,
+let $d$ be the least $a+b$. Every start $x>1$ drops below $x$, visits
+$20\bmod27$, or meets a target within **$d+1$ steps**. One arithmetic
+progression of starts attains this deadline for every family with the same $d$.
+
+On an orbit tending to infinity with zero visit frequency in $20\bmod27$,
+mark the second input and all inputs after the third in each even run. The lower
+limit of (target visits minus marks) per step is at least
+$2\log 2/\log 3-1\approx0.26186$ for every fixed nonempty family of
+nonnegative exponents. [Sharp weights and frequency proofs](papers/parity-pressure/README.md#theorems-in-lean)
+
 <a id="companion-paper"></a>
 
 ### How many stages does a Collatz first visit take?
@@ -38,27 +65,8 @@ A ranked-gap certificate with at most $R$ stages bounds the first visit
 from $x>0$ by $(\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)$.
 Every positive start reaches a number ending in 1, 3, or 9 in logarithmic
 time, yet this decimal target admits no ranked-gap certificate of any finite
-rank. The public project proves the general ranked deadline and the decimal
-example. [Scope of the formalization](papers/ranked-first-entry/ranked_first_entry.tex#L1169)
-
-### Sharp deadlines and visit frequencies for Collatz valuation targets
-
-**Short note** · [Read the PDF](papers/parity-pressure/main.pdf) · [LaTeX](papers/parity-pressure/main.tex) · [Theorems in Lean](papers/parity-pressure/README.md#theorems-in-lean)
-
-For any nonempty family of targets $2^a3^b\mid y+1$ with $a\ge1$, $b\ge3$,
-let $d$ be the least $a+b$. Every start $x>1$ drops below $x$, visits
-$20\bmod27$, or meets a target within **$d+1$ steps**. One arithmetic
-progression of starts attains this deadline for every family with the same $d$.
-
-The visit inequality classifies the nonnegative weights $w_j$ on overlapping
-windows of $j$ even inputs. All segment lengths and all positive starts
-obey the weighted bound exactly when $2w_2+w_3\le1$ and every partial
-sum of the weights is at most one, at the original sharp checkpoint coefficients.
-On an orbit tending to infinity with zero visit frequency in $20\bmod27$,
-mark the second input and all inputs after the third in each even run. The lower
-limit of (target visits minus marks) per step is at least
-$2\log 2/\log 3-1\approx0.26186$ for every fixed nonempty family of
-nonnegative exponents. [Sharp weights and frequency proofs](papers/parity-pressure/README.md#theorems-in-lean)
+rank. The public Lean proofs cover the general deadline in Section 2 and the
+decimal example and rank obstruction in Section 8. [Verification scope for the other sections](papers/ranked-first-entry/ranked_first_entry.tex#L1169)
 
 ## Dependencies
 

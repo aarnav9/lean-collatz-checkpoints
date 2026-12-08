@@ -1,13 +1,15 @@
-# Sharp deadlines and visit frequencies for Collatz valuation targets
+# Sharp parity-window bounds for visits to Collatz valuation targets
 
-[Read the valuation-target note (PDF)](main.pdf) · [LaTeX source](main.tex) · [Worked examples for equal depths](../parity-pressure.md)
+[Read the paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Worked examples for equal depths](../parity-pressure.md)
 
-Theorem 2.1 gives the exact worst-case time to a strict descent or a checkpoint.
-The two checkpoints are $20\pmod{27}$ and the union of the chosen conditions
-$2^a3^b\mid y+1$. The least $a+b$ determines the deadline. Theorem 3.1 counts
-visits to these checkpoints and the order of the even inputs along one trajectory.
-Theorem 3.2 classifies the weights on even windows of every length and
-gives exact equality for prescribed visit counts at a single target.
+Theorem 3.2 classifies all nonnegative weights on overlapping even windows,
+including weights of infinite support. Its two window conditions are
+$2w_2+w_3\le1$ and $\sum_{j=2}^L w_j\le1$ for every $L\ge2$.
+For a single valuation target it also gives equality for any prescribed
+numbers of target visits and visits to the exit class $20\pmod{27}$.
+Theorem 3.1 counts visits along one trajectory and gives the corresponding
+frequency bounds. Theorem 2.1 proves the exact worst-case time to a strict
+descent, an exit, or a visit to the union of conditions $2^a3^b\mid y+1$.
 Corollary 4.1 restricts the orbit of a hypothetical least counterexample.
 
 ## Theorems in Lean

@@ -12,30 +12,28 @@
 \numberwithin{equation}{section}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/73193405098211e707488727cab3f21a2fe846fc/lean/#1\#L#2}{#3}}
-\title[Deadlines and frequencies for Collatz valuation targets]
-  {Sharp deadlines and visit frequencies\\for Collatz valuation targets}
+\title[Parity-window bounds for Collatz valuation targets]
+  {Sharp parity-window bounds for visits\\to Collatz valuation targets}
 \DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
 \author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
 \hypersetup{
-  pdftitle={Sharp deadlines and visit frequencies for Collatz valuation targets},
+  pdftitle={Sharp parity-window bounds for visits to Collatz valuation targets},
   pdfauthor={Aarnav Devulapalli, with AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
 }
 
 \begin{document}
 \begin{abstract}
-An odd shortcut Collatz step exchanges one factor of two in the current
-integer plus one for a factor of three. Consider any nonempty union of
-target conditions \(2^a3^b\mid y+1\), with \(a\ge1\) and \(b\ge3\), and
-let \(d\) be the least \(a+b\) in the union. From every \(x>1\), the orbit
-drops below \(x\), enters the exit class \(20\bmod27\), or meets a target
-condition within \(d+1\) steps. This deadline is exact. One arithmetic
-progression of starts attains it for every union with the same \(d\).
-The order of even steps also bounds the frequency of target visits.
-We classify all nonnegative weights on overlapping strings of consecutive
-even inputs that can be added to the visit inequality. Two parity
-patterns give all the restrictions, including for infinitely many weights.
-On an escaping orbit the refined inequality gives a lower frequency
-bound that increases with the observed even runs.
+Fix a nonempty union of targets \(2^a3^b\mid y+1\) with \(a\ge1\), \(b\ge3\)
+for the shortcut Collatz map. In \(n\) inputs of a positive orbit let \(B_n\) count target visits
+and \(A_n\) visits to \(20\bmod27\). With \(d=\min(a+b)\), the excess of odd
+over even inputs is at most \(B_n+(d-2)A_n+d-1\). A nonnegative weight
+\(w_j\) per overlapping string of \(j\ge2\) even inputs can be added to the
+excess on every finite segment exactly when \(2w_2+w_3\le1\) and
+\(\sum_{j=2}^{L}w_j\le1\) for every \(L\ge2\). For a single target,
+arbitrarily large starts attain equality for every pair of visit counts.
+The refined count bounds visit frequencies on escaping orbits. From
+\(x>1\) the exact worst-case deadline for a strict descent or either
+checkpoint is \(d+1\), attained on one progression for each \(d\).
 \end{abstract}
 \maketitle
 
@@ -247,6 +245,7 @@ positive starts.
 
 First prescribe the repeating word odd, odd, even, even, even, starting
 in residue \(19\bmod27\). A lap traverses \(19,2,17,22,11,19\).
+Its first four edges appear in~\cite[proof of Theorem~6.4]{monks}.
 Both checkpoints are absent. Each lap contributes \(-1\) to the odd
 excess, two even pairs and one even triple. Any finite number of laps
 is realizable, forcing \(2w_2+w_3\le1\). For the partial-sum condition,

@@ -10,9 +10,9 @@ $(4/\log_2(16/3))\log_2 x+6$ steps. This target admits no finite
 ranked-gap certificate. An increasing family of starts first visits the
 target at the integer $11$ and gives a lower coefficient of $12/(12-\log_2 3)$.
 
-The valuation-target note uses the same countdown along a run of odd inputs and also
+The parity-window paper uses the same countdown along a run of odd inputs and also
 allows the clock to stop when the orbit drops below its start.
-[Valuation-target note and proofs](../parity-pressure/README.md)
+[Parity-window paper and proofs](../parity-pressure/README.md)
 
 ## Theorems in Lean
 
