@@ -49,10 +49,16 @@ For any nonempty family of targets $2^a3^b\mid y+1$ with $a\ge1$, $b\ge3$,
 let $d$ be the least $a+b$. Every start $x>1$ drops below $x$, visits
 $20\bmod27$, or meets a target within **$d+1$ steps**. One arithmetic
 progression of starts attains this deadline for every family with the same $d$.
-If an orbit tends to infinity and visits $20\bmod27$ with frequency zero,
-its lower visit frequency in each fixed target union is at least
-$2\log 2/\log 3-1\approx0.26186$. The frequency result allows nonnegative
-exponents.
+
+The visit inequality classifies the nonnegative weights $w_j$ on overlapping
+windows of $j$ even inputs. All segment lengths and all positive starts
+obey the weighted bound exactly when $2w_2+w_3\le1$ and every partial
+sum of the weights is at most one, at the original sharp checkpoint coefficients.
+On an orbit tending to infinity with zero visit frequency in $20\bmod27$,
+mark the second input and all inputs after the third in each even run. The lower
+limit of (target visits minus marks) per step is at least
+$2\log 2/\log 3-1\approx0.26186$ for every fixed nonempty family of
+nonnegative exponents. [Sharp weights and frequency proofs](papers/parity-pressure/README.md#theorems-in-lean)
 
 ## Dependencies
 
@@ -90,7 +96,7 @@ original proof, with higher reduction limits for Lean4Lean. [Checker commands an
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The project has **3,994 lines across 24 Lean files**, including
+blank lines. The project has **5,443 lines across 33 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
@@ -103,11 +109,14 @@ the formal statements and the audit. The rows share imports.
 | First entry from a ranked-gap certificate | `RankedGap` | 2 | 358 |
 | Obstruction from nested inverse paths | `RankedGap.Obstruction` | 3 | 430 |
 | Modulo-10 bounds and impossibility of finite rank | `RankedGap.ModTen` | 4 | 819 |
-| Valuation-target families and their visit frequencies | `ResiduePressure.Targets` | 8 | 1,438 |
+| Valuation-target families and their visit frequencies | `ResiduePressure.Targets` | 8 | 1,460 |
+| Sharp weights on even windows of every length | `ResiduePressure.EvenRunWeights` | 15 | 2,593 |
+| Run-corrected frequencies on escaping orbits | `ResiduePressure.WindowFrequency` | 14 | 2,371 |
+| Finite potential test for any bounded parity window and odd modulus | `ResiduePressure.WindowPotential` | 5 | 827 |
 | Equal-depth deadline and matching lower family | `ResiduePressure.Deadline` | 2 | 431 |
 | Height restriction on a least counterexample | `ResiduePressure.SmallerRoot` | 3 | 575 |
 | Exact finite descent and return tests | `ResiduePressure.ParityThreshold` | 4 | 566 |
-| Frequency restriction on an escaping orbit | `ResiduePressure.Frequency` | 7 | 1,206 |
+| Frequency restriction on an escaping orbit | `ResiduePressure.Frequency` | 7 | 1,228 |
 
 </details>
 
