@@ -29,7 +29,7 @@ is the fewest even steps on a path to 1 with exactly $v$ odd steps.
 Depth two already controls a common range of clocks. **Every integer excess
 $k\ge m_2(v)+17$** works at every opening depth $r$, at the exact clock $r+k$.
 The larger start can be $3^v$ times an arbitrarily large prime in any reduced
-class whose modulus is coprime to six. [Examples and proof overview](papers/checkpoint-mergers.md)
+class whose modulus is coprime to six. [Prime clocks in Lean](lean/MergerProofs/PrimeCofactors.lean#L46)
 
 <a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
 

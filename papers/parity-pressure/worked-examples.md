@@ -4,7 +4,7 @@
 
 Use the shortcut Collatz map. Count the input of each step. A stretch of $n$ steps has $n$ inputs and one final endpoint. The parity count uses the inputs. The deadlines below include the endpoint.
 
-The paper allows independent binary and ternary depths and unions of the resulting conditions. The examples below use the single pair $(k,k)$, so the target condition becomes $6^k\mid y+1$. The exit class appears because three consecutive odd steps put the orbit at $-1\bmod 27$. From an even input in that class the next two values have residues $13$ and $20$, whatever the parity of the intermediate value. [General theorem and proof](parity-pressure/main.pdf)
+The paper allows independent binary and ternary depths and unions of the resulting conditions. The examples below use the single pair $(k,k)$, so the target condition becomes $6^k\mid y+1$. The exit class appears because three consecutive odd steps put the orbit at $-1\bmod 27$. From an even input in that class the next two values have residues $13$ and $20$, whatever the parity of the intermediate value. [General theorem and proof](main.pdf)
 
 **Parity bound.** On any finite stretch whose inputs avoid the remainders 20 and 26 modulo 27, the odd steps can outnumber the even steps by at most three.
 
@@ -17,20 +17,20 @@ To see where three comes from, assign each remainder a value using this table.
 | 20, 26 | 3 |
 | All others | 0 |
 
-For a step whose input avoids the two remainders, the change in the table value is at least $+1$ on an odd step and at least $-1$ on an even step. Lean verifies the transitions modulo 27. Summing along a stretch cancels all the intermediate values. The final value minus the initial value is at most three, giving the bound. [Parity proof](../lean/ResiduePressure.lean)
+For a step whose input avoids the two remainders, the change in the table value is at least $+1$ on an odd step and at least $-1$ on an even step. Lean verifies the transitions modulo 27. Summing along a stretch cancels all the intermediate values. The final value minus the initial value is at most three, giving the bound. [Parity proof](../../lean/ResiduePressure.lean)
 
 ## The first four steps
 
 Every start $x>1$ has a strict drop below $x$ by time four, reaches $26\bmod27$
 at time three, or reaches $20\bmod27$ at time four. The fourth endpoint counts.
 The orbit $27,41,62,31,47$ first has one of these events at that endpoint, so
-the four-step deadline is exact. [Four-step theorem and witness](../lean/ResiduePressure/Deadline.lean)
+the four-step deadline is exact. [Four-step theorem and witness](../../lean/ResiduePressure/Deadline.lean)
 
 An even start drops in one step. An odd step followed by a halving gives
 $(3x+1)/4<x$. If the first two steps are odd, the resulting value is $8\bmod9$.
 An odd third step then gives $26\bmod27$. An even third step gives $4\bmod9$,
 from which an odd step gives $20\bmod27$ or a second halving gives
-$(9x+5)/16<x$. [Parity cases](../lean/ResiduePressure/Deadline.lean)
+$(9x+5)/16<x$. [Parity cases](../../lean/ResiduePressure/Deadline.lean)
 
 ## An exact deadline at every depth
 
@@ -46,14 +46,14 @@ has three factors of $3$. Each consecutive odd step takes away one factor of $2$
 and adds one factor of $3$. A long enough run gives $k$ factors of each at the
 same time. A shorter run ends at an even value congruent to $26$, which goes
 to $13$ and then $20$ modulo $27$. Resolving the visit to $26$ takes at most
-$2k-2$ further steps. [Upper bound](../lean/ResiduePressure/Deadline.lean)
+$2k-2$ further steps. [Upper bound](../../lean/ResiduePressure/Deadline.lean)
 
 For every $k$ the start $x=5\cdot2^{2k-1}-1$ first meets the alternative at
 exactly $2k+1$. During its initial odd run,
 $T^t(x)+1=5\cdot2^{2k-1-t}3^t$. The two exponents sum to $2k-1$, so they
 cannot both reach $k$. The orbit stays at or above $x$ and misses $20\bmod27$
 through time $2k$. Its next state is $20\bmod27$. For $k=3$ the start is $159$
-and the deadline is seven steps. [Matching family and optimality theorem](../lean/ResiduePressure/Deadline.lean)
+and the deadline is seven steps. [Matching family and optimality theorem](../../lean/ResiduePressure/Deadline.lean)
 
 ## What a least counterexample would have to do
 
@@ -68,9 +68,9 @@ steps the orbit of $m$ must reach either
 - a state with $6^k\mid y+1$ and $2^k(y+1)\ge3^k(m+1)$.
 
 The first possibility is available at every depth $k$. The theorem leaves open
-whether an orbit can satisfy these alternatives indefinitely. [Smaller roots and the conditional theorem](../lean/ResiduePressure/SmallerRoot.lean)
+whether an orbit can satisfy these alternatives indefinitely. [Smaller roots and the conditional theorem](../../lean/ResiduePressure/SmallerRoot.lean)
 
-**Persistent avoidance.** If every iterate avoids both $20$ and $26$ modulo $27$, the four-step lemma gives a smaller positive value at each start above one. Strong induction gives a visit to $1$. Applied to each tail, this shows that an orbit never reaching $1$ visits $\{20,26\}\bmod 27$ infinitely often. [Formal statement](../lean/ResiduePressure.lean)
+**Persistent avoidance.** If every iterate avoids both $20$ and $26$ modulo $27$, the four-step lemma gives a smaller positive value at each start above one. Strong induction gives a visit to $1$. Applied to each tail, this shows that an orbit never reaching $1$ visits $\{20,26\}\bmod 27$ infinitely often. [Formal statement](../../lean/ResiduePressure.lean)
 
 ## From exact halvings to checkpoint frequency
 
@@ -92,7 +92,7 @@ $$
 The endpoint returns to $x$ exactly when $e_n=B_n$. It falls strictly below $x$
 exactly when $e_n\ge\lfloor B_n\rfloor+1$. For example, the two odd multipliers
 in $3\to5\to8\to4\to2$ have product $8/3$. One additional halving leaves $4$,
-and two leave $2$. [Rozier, Lemma 2.5](https://www.ipgp.fr/~rozier/pub/LBHv4.pdf#page=5) · [Exact log identity](../lean/ResiduePressure/LogGrowth.lean#L55) · [Descent and return tests](../lean/ResiduePressure/ParityThreshold.lean#L42)
+and two leave $2$. [Rozier, Lemma 2.5](https://www.ipgp.fr/~rozier/pub/LBHv4.pdf#page=5) · [Exact log identity](../../lean/ResiduePressure/LogGrowth.lean#L55) · [Descent and return tests](../../lean/ResiduePressure/ParityThreshold.lean#L42)
 
 **Frequency theorem.** Suppose $x_i\to\infty$ and the fraction of inputs equal
 to $20\bmod 27$ tends to zero. Then, for every fixed integer $k\ge3$,
@@ -116,4 +116,4 @@ On an escaping orbit the correction $\log(1+1/(3x_i))$ at each odd input
 tends to zero, so its average over the segment tends to zero. The exact
 product and $x_n\ge1$ then give $\liminf s_n/n\ge\log 2/\log 3$.
 Divide the finite inequality by $n$ and use $A(n)/n\to0$. This gives the
-claimed lower bound at each fixed depth. [Finite counting inequality](../lean/ResiduePressure.lean) · [Lean proof of the frequency theorem](../lean/ResiduePressure/Frequency.lean)
+claimed lower bound at each fixed depth. [Finite counting inequality](../../lean/ResiduePressure.lean) · [Lean proof of the frequency theorem](../../lean/ResiduePressure/Frequency.lean)

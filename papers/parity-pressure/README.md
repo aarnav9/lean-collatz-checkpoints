@@ -1,6 +1,6 @@
 # Sharp parity-window bounds for visits to Collatz valuation targets
 
-[Read the paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Worked examples for equal depths](../parity-pressure.md)
+[Read the paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Worked examples for equal depths](worked-examples.md)
 
 Theorem 3.2 classifies all nonnegative weights on overlapping even windows,
 including weights of infinite support. Its two window conditions are
