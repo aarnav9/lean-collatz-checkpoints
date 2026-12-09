@@ -7,6 +7,8 @@ public import ResiduePressure.ParityThreshold
 public import ResiduePressure.EvenRunWeights
 public import ResiduePressure.WindowFrequency
 public import ResiduePressure.WindowPotential
+public import ResiduePressure.GrowingDepths
+public import ResiduePressure.RecordDepth
 
 /-!
 # Main results
@@ -154,6 +156,61 @@ example {D : Set (ℕ × ℕ)} (nonempty : D.Nonempty) {x : ℕ} (hx : 0 < x)
   even_window_sparse_liminf nonempty hx escape sparse
 
 end ParityWindows
+
+section GrowingValuationTargets
+
+open ResiduePressure GrowingValuationDepths ValuationWindowPacking
+
+local notation "p" => ParityFrequency.critical
+
+/-- The exit count chooses a single depth at each time. At least one eighth of
+the inputs meet that depth, and their distinct values bound the running record. -/
+example {x : ℕ} (hx : 0 < x) (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
+    (sparse : Tendsto (fun n : ℕ => (visits20 n x : ℝ) / n) atTop (𝓝 0)) :
+    Tendsto (fun n => adaptiveDepth n x) atTop atTop ∧
+      ∀ᶠ n : ℕ in atTop, let d := adaptiveDepth n x
+        n ≤ 8 * hits d d n x ∧ n * 6^d ≤ 8 * (record n x + 1) :=
+  adaptive_frequency hx escape sparse
+
+example {x : ℕ} (hx : 0 < x) (escape : Tendsto (fun n : ℕ => T^[n] x) atTop atTop)
+    (sparse : Tendsto (fun n : ℕ =>
+      (((Nat.log 2 n + 1) * (visits20 n x + 1) : ℕ) : ℝ) / n) atTop (𝓝 0)) (A : ℕ) :
+    ∀ᶠ n : ℕ in atTop, n^A < record n x :=
+  superpolynomial_of_sparse_exits hx escape sparse A
+
+/-- The finite information inequality holds for every split and every positive
+prefix satisfying the distinctness and height conditions. -/
+example {a b l k x R : ℕ} (ha : 0 < a) (hl : 0 < l) (hk : 0 < k) (hx : 0 < x) :
+    let m := 2 * (a+b) * l
+    let N := m * k
+    Set.InjOn (fun i : ℕ => T^[i] x) ↑(Finset.range N) →
+    (∀ i < N, T^[i] x ≤ R) → R < 2^m →
+    (N : ℝ) * (1-p) * p^(a+b) / 4 ≤
+      (k : ℝ) * (m * entropy p - Real.log k) +
+      (Real.log p - Real.log (1-p)) / Real.log 3 * (Real.log x + Real.log (R+1)) +
+      (hits a b N x : ℝ) * Real.log 2 :=
+  record_or_moving_visits ha hl hk hx
+
+/-- A height sequence at the entropy reference gives a growing range of splits.
+The quantifiers allow the positive start to vary with the observation. -/
+example {time R : ℕ → ℕ} (late : Tendsto time atTop atTop)
+    (heightRatio : Tendsto (fun j => entropy p / Real.log 2 * Real.log ((R j : ℝ)+1) /
+      Real.log (time j)) atTop (𝓝 1)) :
+    Tendsto (fun j => measuredDepth (time j) (R j)) atTop atTop ∧
+    ∀ᶠ j : ℕ in atTop, ∀ {x a b : ℕ}, 0 < x → 0 < a → a+b ≤ measuredDepth (time j) (R j) →
+      Set.InjOn (fun i : ℕ => T^[i] x) ↑(Finset.range (time j)) → (∀ i < time j, T^[i] x ≤ R j) →
+      (time j : ℝ) * (1-p) * p^(a+b) ≤ 16 * (hits a b (time j) x : ℝ) * Real.log 2 :=
+  growing_depth_at_entropy_floor late heightRatio
+
+/-- The logarithmic-depth visit count is an explicit hypothesis on the prefix. -/
+example {x n : ℕ} (hn : 0 < n) (distinct : Set.InjOn (fun i : ℕ => T^[i] x) ↑(Finset.range n))
+    {c : ℝ} (hc : 0 ≤ c) :
+    let d := Nat.log 2 n / 23
+    c * n * p^(2*d) ≤ hits d d n x →
+      c / (6*p^2) * (n : ℝ)^(1 + Real.log (6*p^2)/(23*Real.log 2)) ≤ (record n x : ℝ) + 1 :=
+  balanced_record_of_visits hn distinct hc
+
+end GrowingValuationTargets
 
 section DecimalVisitsAndRecords
 

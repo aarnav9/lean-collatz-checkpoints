@@ -35,6 +35,9 @@ import all ResiduePressure.EvenWindows
 import all ResiduePressure.WindowBounds
 import all ResiduePressure.EvenRunWeights
 import all ResiduePressure.WindowFrequency
+import all ResiduePressure.GrowingDepths
+import all ResiduePressure.ValuationWindows
+import all ResiduePressure.RecordDepth
 import Lean.Util.CollectAxioms
 
 /-! Check every theorem and axiom defined in a supplement module, including private ones. -/
@@ -116,3 +119,16 @@ run_cmd do
 #print axioms Collatz.ParityPacking.decimal_block_entropy
 #print axioms Collatz.ParityPacking.escaping_records
 #print axioms Collatz.ParityPacking.records_at_decimal_floor
+#print axioms Collatz.GrowingValuationDepths.pack_multiple
+#print axioms Collatz.GrowingValuationDepths.moving_frequency
+#print axioms Collatz.GrowingValuationDepths.adaptive_prefix
+#print axioms Collatz.GrowingValuationDepths.adaptive_frequency
+#print axioms Collatz.GrowingValuationDepths.superpolynomial_of_sparse_exits
+#print axioms Collatz.GrowingValuationDepths.logarithmic_depth_record
+#print axioms Collatz.GrowingValuationDepths.balanced_record_of_visits
+#print axioms Collatz.ValuationWindowPacking.finite_odd_lower
+#print axioms Collatz.ValuationWindowPacking.record_or_moving_visits
+#print axioms Collatz.ValuationWindowPacking.depth_visits_with_deficit
+#print axioms Collatz.ValuationWindowPacking.loglog_depth_visits
+#print axioms Collatz.ValuationWindowPacking.growing_depth_at_entropy_floor
+#print axioms Collatz.ValuationWindowPacking.balanced_benchmark_improves

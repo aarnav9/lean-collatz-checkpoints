@@ -48,9 +48,24 @@ lake env leanexport MainResults -- \
   Collatz.ResiduePressure.least_counterexample_depth_target > "$check_dir/papers.ndjson"
 
 lake env leanexport MainResults -- \
+  Collatz.GrowingValuationDepths.pack_multiple \
+  Collatz.GrowingValuationDepths.moving_frequency \
+  Collatz.GrowingValuationDepths.adaptive_prefix \
+  Collatz.GrowingValuationDepths.adaptive_frequency \
+  Collatz.GrowingValuationDepths.superpolynomial_of_sparse_exits \
+  Collatz.GrowingValuationDepths.logarithmic_depth_record \
+  Collatz.GrowingValuationDepths.balanced_record_of_visits \
+  Collatz.ValuationWindowPacking.finite_odd_lower \
+  Collatz.ValuationWindowPacking.record_or_moving_visits \
+  Collatz.ValuationWindowPacking.depth_visits_with_deficit \
+  Collatz.ValuationWindowPacking.loglog_depth_visits \
+  Collatz.ValuationWindowPacking.growing_depth_at_entropy_floor \
+  Collatz.ValuationWindowPacking.balanced_benchmark_improves > "$check_dir/growing.ndjson"
+
+lake env leanexport MainResults -- \
   Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline > "$check_dir/finite.ndjson"
 
-for group in papers finite; do
+for group in papers growing finite; do
   cat > "$check_dir/$group.json" <<EOF
 {
   "export_file_path": "$check_dir/$group.ndjson",
@@ -63,8 +78,10 @@ EOF
   lake env nanoda_bin "$check_dir/$group.json"
 done
 
-lake env con-ron --verified --jobs=2 "$check_dir/papers.ndjson"
-lake env lean4lean --import "$check_dir/papers.ndjson"
+for group in papers growing; do
+  lake env con-ron --verified --jobs=2 "$check_dir/$group.ndjson"
+  lake env lean4lean --import "$check_dir/$group.ndjson"
+done
 # The original 20,063-step proof uses one large definitional reduction.
 lake env lean4lean --config:recDepth=300000 --config:whnf=2000000 \
   --config:whnfEager=2000000 --config:lazyDelta=2000000 --import "$check_dir/finite.ndjson"
