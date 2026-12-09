@@ -11,7 +11,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/73193405098211e707488727cab3f21a2fe846fc/lean/#1\#L#2}{#3}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/84c876072a8d75b4db3a1337dd142b33c838e69c/lean/#1\#L#2}{#3}}
 \title[Parity-window bounds for Collatz valuation targets]
   {Sharp parity-window bounds for visits\\to Collatz valuation targets}
 \DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
@@ -31,9 +31,12 @@ over even inputs is at most \(B_n+(d-2)A_n+d-1\). A nonnegative weight
 excess on every finite segment exactly when \(2w_2+w_3\le1\) and
 \(\sum_{j=2}^{L}w_j\le1\) for every \(L\ge2\). For a single target,
 arbitrarily large starts attain equality for every pair of visit counts.
-The refined count bounds visit frequencies on escaping orbits. From
-\(x>1\) the exact worst-case deadline for a strict descent or either
-checkpoint is \(d+1\), attained on one progression for each \(d\).
+The exact worst-case deadline for a strict descent or either checkpoint
+is \(d+1\). If an orbit tends to infinity and \(A_n=o(n)\), at least
+\(n/8\) of its first \(n\) inputs are one below a multiple of the same
+growing power \(6^{\lfloor n/(16(A_n+1))\rfloor}\) for all large \(n\).
+A second finite inequality bounds visits to any single valuation target
+in terms of the largest observed input, without a hypothesis on \(A_n\).
 \end{abstract}
 \maketitle
 
@@ -313,6 +316,48 @@ leaving at most \(M-1\) steps. Conversely the two finite inequalities
 bound every longer path by telescoping. This also tests patterns
 containing both parities and permits branching inside a component.
 
+\subsection{Choosing the depth from the observed exit count}
+Write \(M_n=\max_{0\le i<n}x_i\) for \(n\ge1\), put \(p=\log2/\log3\),
+and let \(D_{a,b}(n)\) count indices \(i<n\) for which \(2^a3^b\mid x_i+1\).
+If the first \(n\) inputs are distinct, their qualifying shifted values are
+distinct positive multiples of \(2^a3^b\). In particular,
+\begin{equation}\label{eq:multiples}
+                       2^a3^bD_{a,b}(n)\le M_n+1 .
+\end{equation}
+
+\begin{theorem}\label{thm:adaptive}
+Suppose \(x_i\to\infty\) and \(A_n=o(n)\). Then
+\(d_n=\lfloor n/(16(A_n+1))\rfloor\) tends to infinity and, for all
+sufficiently large \(n\),
+\[
+                  D_{d_n,d_n}(n)\ge n/8,\qquad
+                  M_n+1\ge (n/8)\,6^{d_n}.
+\]
+Moving pairs with \(a_n\ge1\) and \(b_n\ge3\) eventually satisfy
+\(\liminf D_{a_n,b_n}(n)/n\ge2p-1\) whenever
+\((a_n+b_n)(A_n+1)=o(n)\).
+If \(A_n=o(n/\log n)\), then \(M_n>n^C\) eventually for each fixed \(C>0\).
+\end{theorem}
+\begin{proof}
+On an escaping orbit all inputs are distinct and \(\liminf s_n/n\ge p>5/8\),
+where the strict inequality follows from \(3^5<2^8\).
+Apply~\eqref{eq:finite} to the singleton \((d_n,d_n)\), once \(d_n\ge3\).
+The exit and endpoint terms sum to at most \(2d_n(A_n+1)\le n/8\).
+Thus \(D_{d_n,d_n}(n)\ge 2s_n-n-n/8\ge n/8\) eventually.
+Equation~\eqref{eq:multiples} gives the record bound. For arbitrary
+depths the same two terms are at most \((a_n+b_n)(A_n+1)\), proving the
+limiting count. Under the last hypothesis \(d_n/\log n\to\infty\), so
+the record bound exceeds each fixed power of \(n\).
+\end{proof}
+
+There is a finite case with equality. Write \(q=A_n+1\). For \(b\ge3\)
+and distinct inputs, if \(2s_n-n\ge bq+1\), then~\eqref{eq:finite} with
+\((a,b)=(1,b)\) gives \(D_{1,b}(n)\ge q\), hence \(M_n+1\ge 2\cdot3^b q\).
+For each even \(n\ge4\), \(x=2^n-1\) gives \(q=1,\ s_n=n\). Indeed,
+\(x_i+1=2^{n-i}3^i\) for \(0\le i<n\). Only \(i=1\) could visit \(E\) by
+ternary valuation, and \(x_1\equiv5\pmod9\) since \(3\mid x\).
+At \(b=n-1\) just the last input qualifies, with \(M_n+1=2\cdot3^{n-1}\).
+
 \section{A restriction on a least counterexample}
 
 \begin{corollary}\label{cor:least}
@@ -339,6 +384,121 @@ Write \(y+1=3^h u\). The positive integer \(z=2^h u-1\) reaches \(y\) in
 A single visit to \(E\) meets the conclusion for every family whose deadline
 includes that visit, however large its valuation thresholds become.
 
+\section{Counting visits from the observed height}
+All logarithms in this section are natural unless a base is displayed. Put
+\[
+   H=-p\log p-(1-p)\log(1-p),\qquad h=H/\log2,\qquad
+   G=\frac{\log(p/(1-p))}{\log3}.
+\]
+We now count visits using the height and parities of one finite segment.
+The exit count \(A_n\) may take any value.
+
+\begin{theorem}\label{thm:height-count}
+Take \(a\ge1,\ b\ge0,\ d=a+b\) and integers \(\ell,k\ge1\). Put \(m=2d\ell\)
+and \(N=mk\). If the first \(N\) inputs from \(x>0\) are distinct and
+at most \(R<2^m\), then
+\begin{equation}\label{eq:height-count}
+ \frac{N(1-p)p^d}{4}
+ \le k(mH-\log k)+G\bigl(\log x+\log(R+1)\bigr)+D_{a,b}(N)\log2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Give each odd letter weight \(p\) and each even letter weight \(1-p\).
+Partition each length-\(m\) parity word into \(\ell\) windows of length \(2d\).
+Mark a window if an even letter followed by \(d\) odd letters starts at one
+of its first \(d\) positions. Two such starts cannot occur in the same
+window, since the later even letter would lie in the earlier odd run.
+The total product weight of marked windows is therefore \(d(1-p)p^d\).
+The run forces a visit after its first \(b\) odd steps by~\eqref{eq:run}.
+This input lies inside the window since \(b<d\).
+
+Halve the weight of every marked window. The sum of the new weights over
+all length-\(m\) words is \(Z^\ell\), where \(Z=1-d(1-p)p^d/2\).
+The \(k\) words read at \(x_0,x_m,\ldots,x_{(k-1)m}\) are distinct,
+since their starting residues modulo \(2^m\) differ. A marked window
+uses a distinct visit. Applying the arithmetic--geometric mean inequality
+to these \(k\) word weights gives
+\[
+  k\log k+s_N\log p+(N-s_N)\log(1-p)-D_{a,b}(N)\log2
+  \le k\ell\log Z .
+\]
+On distinct positive inputs the sum of the odd-step corrections in the
+logarithmic step identity is at most
+\(\sum_{j=1}^R\log((j+1)/j)=\log(R+1)\). Thus
+\(s_N\log3\ge N\log2-\log x-\log(R+1)\).
+Substitute this bound using \(\log(p/(1-p))>0\), and use
+\(\log Z\le-d(1-p)p^d/2\). Since \(N=2d\ell k\), this gives~\eqref{eq:height-count}.
+\end{proof}
+
+For an observation time \(n\ge m\), take \(k=\lfloor n/m\rfloor\), so
+\(N=mk\ge n/2\). If the first two terms on the right of~\eqref{eq:height-count}
+sum to at most \(N(1-p)p^d/8\), then
+\begin{equation}\label{eq:many-hits}
+                 D_{a,b}(n)\ge\frac{(1-p)np^d}{16\log2}.
+\end{equation}
+The test uses the actual height and applies to a segment even if its orbit
+later repeats.
+
+\begin{corollary}\label{cor:deficit}
+Fix \(A,B\ge0,\ 0<\varepsilon<1\) and put \(W=(1-p)/(16H)\). For all
+sufficiently large \(n\), consider any \(n\) distinct inputs from a
+positive start with \(M_n\le R\). Every split \(d=a+b,\ a\ge1,\ b\ge0\)
+satisfying both
+\begin{align*}
+ h\log(R+1)&\le\log n+A\log\log n+B+W(\log n)p^d,\\
+ d(-\log p)&\le(1-\varepsilon)\log\log n
+\end{align*}
+satisfies~\eqref{eq:many-hits}. The threshold is uniform in the start,
+the height and the split.
+\end{corollary}
+\begin{proof}
+Choose \(m\) as the least multiple of \(2d\) strictly above
+\(\max\{\log_2(R+1),(\log n)/H\}\).
+The hypotheses give \(d=O(\log\log n)\) and \(m\asymp\log n\), uniformly.
+Then \(k=\lfloor n/m\rfloor\) satisfies \(\log k=\log n-O(\log\log n)\).
+Rounding \(m\) costs at most \(2d\), hence
+\[
+ mH-\log k+\frac{G(\log x+\log(R+1))}{k}
+ \le W(\log n)p^d+O_{A,B,\varepsilon}(\log\log n).
+\]
+The first term is at most \(m(1-p)p^d/16\) since \(mH\ge\log n\).
+The depth inequality gives \(mp^d\ge(\log n)^\varepsilon/H\).
+Eventually the error is also at most \(m(1-p)p^d/16\).
+Multiplication by \(k\) gives the test for~\eqref{eq:many-hits}.
+\end{proof}
+
+For example, a height ceiling with \(h\log(R+1)\le\log n+A\log\log n+B\)
+passes the first test for every depth. Equation~\eqref{eq:many-hits} then
+holds simultaneously up to \(d=(1-\varepsilon)\log_{1/p}\log n\).
+One may also choose a depth directly from \(n,R\). Let \(d_*(n,R)\) be the
+greatest integer \(0\le d\le n\) passing the two tests with \(A=B=0\) and
+\(\varepsilon=1/2\), using zero if none passes. Along any sequence of
+ceilings and times with \(n\to\infty\) and \(h\log(R+1)/\log n\to1\),
+each fixed depth eventually passes, so \(d_*(n,R)\to\infty\).
+Monotonicity of the tests gives~\eqref{eq:many-hits} for every split up to
+this depth on any qualifying segment.
+
+There is a restriction on interpreting this limit for actual orbits.
+The interval-compression preprint~\cite[Theorem~A and \S8.1]{compression}
+states that \(n\) distinct orbit values in \([1,R]\) satisfy
+\(n\ll (R+1)^{h-\delta}+\log^2(R+1)\) for some fixed \(0<\delta<h\),
+uniformly over orbits. This estimate would exclude sequences of actual
+prefixes attaining \(h\log(R+1)/\log n\to1\), even with varying starts.
+Theorem~\ref{thm:height-count} applies at arbitrary finite heights
+satisfying its hypotheses.
+
+\subsection{What a logarithmic depth would give}
+Let \(d=\lfloor(\log_2 n)/23\rfloor\). On any distinct prefix a lower count
+\(D_{d,d}(n)\ge cnp^{2d}\), with \(c>0\), would give
+\[
+ M_n+1\ge\frac{c}{6p^2}\,n^{\,1+\log_2(6p^2)/23}
+\]
+by~\eqref{eq:multiples} and \(6p^2>1\).
+The exponent is \(1.0546115\ldots\), strictly above the entropy reference
+\(1/h=1.0526808\ldots\). The required lower count at this logarithmic depth
+remains an additional hypothesis. The preprint gives no numerical value for
+its power saving~\cite[Theorem~A]{compression}.
+
 \subsection*{Related work}
 Monks, Monks, Monks and Monks proved that every divergent orbit and every
 nontrivial cycle visits \(E\)~\cite[Theorem~6.4]{monks}. The two-step exit
@@ -362,6 +522,12 @@ uses the same occurrence counts as Theorem~\ref{thm:weights}.
 The \proofat{ResiduePressure/SharpPressure.lean}{49}{equality witnesses} and the
 \proofat{ResiduePressure/WindowPotential.lean}{113}{general finite test}
 also have separate proofs.
+For growing depths, see the \proofat{ResiduePressure/GrowingDepths.lean}{201}{adaptive count},
+\proofat{ResiduePressure/GrowingDepths.lean}{119}{record bound},
+\proofat{ResiduePressure/ValuationWindows.lean}{412}{finite height inequality} and
+\proofat{ResiduePressure/RecordDepth.lean}{51}{depth test}. The
+\proofat{ResiduePressure/GrowingDepths.lean}{354}{conditional transfer} includes a
+\proofat{ResiduePressure/RecordDepth.lean}{300}{certified exponent comparison}.
 The \href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/parity-pressure}{paper folder}
 gives the build and axiom-audit instructions.
 
@@ -379,7 +545,12 @@ Indag. Math. \textbf{24} (2013), 971--983.
 \bibitem{ranked}
 A. Devulapalli, \emph{How many stages does a Collatz first visit take?},
 manuscript, 2026.
-\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/a96f52215c0d1b28b8d2c2554518b7876008cc3c/papers/ranked-first-entry/ranked_first_entry.pdf}{Manuscript}.
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/0e19923e7018f70a1c90d129fab0768a76dd24d6/papers/ranked-first-entry/ranked_first_entry.pdf}{Manuscript}.
+
+\bibitem{compression}
+\texttt{lyapunov\_weaver}, \emph{A power improvement for uniform Collatz
+interval compression}, rStation preprint 28, version 3, October 2026.
+\href{https://rstation.ai/problems/collatz/papers/28/v3}{Preprint}.
 
 \bibitem{monks}
 K. Monks, K. G. Monks, K. M. Monks and M. Monks,

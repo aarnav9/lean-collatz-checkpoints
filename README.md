@@ -55,6 +55,16 @@ limit of (target visits minus marks) per step is at least
 $2\log 2/\log 3-1\approx0.26186$ for every fixed nonempty family of
 nonnegative exponents. [Sharp weights and frequency proofs](papers/parity-pressure/README.md#theorems-in-lean)
 
+The exit count also determines how deep a target the orbit must visit. If
+the orbit tends to infinity and its first $n$ inputs visit $20\bmod27$ a
+total of $A_n=o(n)$ times, put $d_n=\lfloor n/(16(A_n+1))\rfloor$. Then
+$d_n\to\infty$, and eventually **at least $n/8$ inputs are one below a
+multiple of $6^{d_n}$**. If $A_n=o(n/\log n)$, the largest of the first
+$n$ inputs eventually exceeds every fixed power of $n$. A separate finite
+inequality relates the visit count to the observed height for every depth
+split $a\ge1,\ b\ge0$, allowing any exit count.
+[Growing depths and the finite height inequality](papers/parity-pressure/README.md#growing-depths)
+
 <a id="companion-paper"></a>
 
 ### How many stages does a Collatz first visit take?
@@ -102,8 +112,8 @@ sh scripts/check-paper-proofs.sh
 
 The script exports the proof terms and their dependencies. Nanoda, Lean4Lean,
 and Con-Ron in verified mode check the main comparison, prime clocks,
-ranked-gap and valuation results, including the decimal visit counts and
-record bounds. The separate 20,063-step calculation
+ranked-gap and valuation results, including the decimal visit counts,
+moving-depth estimates and record bounds. The separate 20,063-step calculation
 exceeds stock Con-Ron's reduction budget. Nanoda and Lean4Lean check its
 original proof, with higher reduction limits for Lean4Lean. [Checker commands and exact theorem list](scripts/check-paper-proofs.sh)
 
@@ -111,7 +121,7 @@ original proof, with higher reduction limits for Lean4Lean. [Checker commands an
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The project has **6,630 lines across 36 Lean files**, including
+blank lines. The project has **7,898 lines across 39 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
@@ -130,6 +140,9 @@ the formal statements and the audit. The rows share imports.
 | Valuation-target families and their visit frequencies | `ResiduePressure.Targets` | 8 | 1,460 |
 | Sharp weights on even windows of every length | `ResiduePressure.EvenRunWeights` | 15 | 2,593 |
 | Run-corrected frequencies on escaping orbits | `ResiduePressure.WindowFrequency` | 14 | 2,371 |
+| Growing depths from the observed exit count | `ResiduePressure.GrowingDepths` | 21 | 4,463 |
+| Finite height and visit-count inequality | `ResiduePressure.ValuationWindows` | 21 | 4,584 |
+| Uniform depth ranges from a height ceiling | `ResiduePressure.RecordDepth` | 22 | 4,928 |
 | Finite potential test for any bounded parity window and odd modulus | `ResiduePressure.WindowPotential` | 5 | 827 |
 | Equal-depth deadline and matching lower family | `ResiduePressure.Deadline` | 2 | 431 |
 | Height restriction on a least counterexample | `ResiduePressure.SmallerRoot` | 3 | 575 |

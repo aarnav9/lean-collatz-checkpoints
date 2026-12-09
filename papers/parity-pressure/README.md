@@ -12,6 +12,26 @@ frequency bounds. Theorem 2.1 proves the exact worst-case time to a strict
 descent, an exit, or a visit to the union of conditions $2^a3^b\mid y+1$.
 Corollary 4.1 restricts the orbit of a hypothetical least counterexample.
 
+## Growing depths
+
+For an orbit tending to infinity, let $A_n$ count visits to $20\bmod27$ in
+the first $n$ inputs. If $A_n=o(n)$, Theorem 3.3 puts at least $n/8$ of
+those inputs one below a multiple of the **same** power $6^{d_n}$, where
+$d_n=\lfloor n/(16(A_n+1))\rfloor\to\infty$. Their distinctness gives
+$M_n+1\ge (n/8)6^{d_n}$ for the running maximum $M_n$. The proof also
+gives a superpolynomial record when $A_n=o(n/\log n)$.
+
+Theorem 5.1 works directly on a finite segment of distinct inputs. It
+bounds the number of visits to $2^a3^b\mid y+1$ using the start, the
+observed height and the length of the segment. Corollary 5.2 gives an
+explicit test for the depth at that observation. The final numerical
+example yields a record exponent of $1.0546115\ldots$ **if** a prescribed
+visit count holds at logarithmic depth. Establishing that count remains
+open. In interpreting the entropy reference $1.0526808\ldots$, the paper
+also discusses a preprint whose uniform power saving would exclude
+distinct prefixes attaining that reference asymptotically.
+[Interval-compression preprint, Theorem A and §8.1](https://rstation.ai/problems/collatz/papers/28/v3)
+
 ## Theorems in Lean
 
 | Paper | Public Lean proof |
@@ -24,7 +44,12 @@ Corollary 4.1 restricts the orbit of a hypothetical least counterexample.
 | Theorem 3.2, all even-window weights | [Exact feasible region in occurrence-count form](../../lean/ResiduePressure/EvenRunWeights.lean#L175) · [The five-step obstruction](../../lean/ResiduePressure/WindowBounds.lean#L72) · [All-even obstruction](../../lean/ResiduePressure/WindowBounds.lean#L97) |
 | Theorem 3.2, prescribed counts | [Equality for a single depth pair](../../lean/ResiduePressure/SharpPressure.lean#L49) · [Whole families with zero target visits](../../lean/ResiduePressure/SharpPressure.lean#L34) |
 | Section 3.2, finite test for other patterns | [Exact criterion on integer orbits](../../lean/ResiduePressure/WindowPotential.lean#L113) · [Tabulated potential recurrence](../../lean/ResiduePressure/PathPotential.lean#L57) · [Parity words in a residue progression](../../lean/ResiduePressure/ParityWords.lean#L47) |
+| Theorem 3.3, sparse exits and growing depths | [Finite count and record](../../lean/ResiduePressure/GrowingDepths.lean#L172) · [Diverging depth and eventual one-eighth count](../../lean/ResiduePressure/GrowingDepths.lean#L201) · [General moving frequency](../../lean/ResiduePressure/GrowingDepths.lean#L84) · [Superpolynomial record](../../lean/ResiduePressure/GrowingDepths.lean#L119) |
+| Finite equality example after Theorem 3.3 | [Distinct multiples](../../lean/ResiduePressure/GrowingDepths.lean#L33) · [Unbalanced depth bound](../../lean/ResiduePressure/GrowingDepths.lean#L72) · [Equality family](../../lean/ResiduePressure/GrowingDepths.lean#L229) |
 | Corollary 4.1, least counterexample | [Height at any visit](../../lean/ResiduePressure/SmallerRoot.lean#L98) · [Checkpoint by the deadline](../../lean/ResiduePressure/Targets.lean#L151) |
+| Theorem 5.1, finite height and visit counts | [Finite odd-step correction](../../lean/ResiduePressure/ValuationWindows.lean#L177) · [Finite inequality](../../lean/ResiduePressure/ValuationWindows.lean#L412) · [Test at any observation time](../../lean/ResiduePressure/ValuationWindows.lean#L450) |
+| Corollary 5.2, uniform depth test | [Allowed record excess](../../lean/ResiduePressure/RecordDepth.lean#L51) · [Explicit log-log range](../../lean/ResiduePressure/RecordDepth.lean#L206) · [Depth selected from time and height](../../lean/ResiduePressure/RecordDepth.lean#L241) |
+| Section 5.1, conditional record exponent | [Transfer along an arbitrary integer direction](../../lean/ResiduePressure/GrowingDepths.lean#L286) · [Diagonal case](../../lean/ResiduePressure/GrowingDepths.lean#L354) · [Strict comparison with the entropy reference](../../lean/ResiduePressure/RecordDepth.lean#L300) |
 
 Lean states Theorem 2.1 as an equivalence for an integer deadline $h$.
 If $d$ is the least depth sum, every start $x>1$ has a stopping event by $h$
