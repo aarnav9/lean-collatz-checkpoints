@@ -17,7 +17,7 @@ prescribed together.
 
 namespace Collatz.CheckpointInverseTree
 
-private theorem halve_to_target (e u : ℕ) : T^[e] (2^e*u) = u := by
+theorem halve_to_target (e u : ℕ) : T^[e] (2^e*u) = u := by
   rw [← mul_left_iterate_apply (n := e) 2 u]
   exact Function.LeftInverse.iterate (f := eta) T_eta e u
 

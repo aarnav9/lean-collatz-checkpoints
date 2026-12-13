@@ -68,3 +68,11 @@ next round leaves it fixed. Lean checks the edge inequality at each of
 the 108 states for both parities.
 
 The project build checks the results above and audits their axioms. [Verification instructions](../../README.md#verification)
+
+## A height bound from the frequency of visits to 20 modulo 27
+
+Write $M_n=\max_{0\le i<n}T^i x$ and let $A_n$ count visits to $20\bmod27$ in the same inputs. For an orbit tending to infinity with $A_n=o(n)$, the finite-state calculation gives $\liminf \log M_n/\log n\ge 2.834709\ldots$. If $\limsup \log M_n/\log n\le2$ on an escaping orbit, then $\liminf A_n/n>0.0121$. Lean checks the finite information inequality and the rational modulo-27 row certificate. These limiting corollaries also use the following passage from finite blocks to a subsequence. [Finite transfer inequality and modulo-27 certificate](../../lean/ResiduePressure/TransferPacking.lean)
+
+Along any subsequence with finite record exponent $u$ and limiting visit fraction $q$, take $m=\lceil\log_2(M_n+1)\rceil$ and $k=\lfloor n/m\rfloor$. The $k$ block starts are distinct and below $2^m$. The odd fraction over $mk$ steps tends to $p=\log_3 2$ by the exact growth identity, because the endpoint has logarithm $o(n)$ and the mean odd-step correction tends to zero. For odd-step weight $a$, visit penalty $B$ and row bound $L$, dividing the finite inequality by $mk$ yields $1/u\le\log_2 L-p\log_2 a+q\log_2 B$. At $u\le2$ the rational certificate uses $(a,B,L)=(19/10,512,116/59)$. At $q=0$, let $B$ tend to infinity to suppress departures from state 20. The remaining cyclic components have spectral radii $a$ and the positive root of $1=a\sum_{j\in\{2,3,4,5,8,11\}}L^{-j}$. Equating those radii selects $a=s$, where $s^{-1}+s^{-2}+s^{-3}+s^{-4}+s^{-7}+s^{-10}=1$. The bound is $1/((1-p)\log_2 s)$. The Python replay verifies the rational inequalities and the cycle polynomial with exact arithmetic. [Certificate replay](../../computations/orbit_transfer_certificates.py)
+
+Earlier work derived sharp visit inequalities for other residues, including two neighborhoods of the negative cycle through −5. The estimates here concern visits to the single residue 20 modulo 27 and growth of a positive escaping orbit. [Prior occupation theorem and finite potential certificate](https://rstation.ai/problems/collatz/papers/188/v1)

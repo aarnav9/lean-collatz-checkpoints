@@ -16,6 +16,20 @@ import all MergerProofs.ProgressionCriterion
 import all MergerProofs.Coverage
 import all MergerProofs.ExactClocks
 import all MergerProofs.ClockSufficiency
+import all MergerProofs.ClockEmbedding
+import all MergerProofs.ClockCounts
+import all MergerProofs.OddFibres
+import all MergerProofs.FlatSources
+import all MergerProofs.InverseCapacity
+import all MergerProofs.TernaryPruning
+import all MergerProofs.SignedFrontier
+import all MergerProofs.OpeningStabilization
+import all MergerProofs.ClockLowerEnvelope
+import all MergerProofs.CriticalClockDensity
+import all MergerProofs.DyadicOrbitCount
+import all MergerProofs.InverseDepthEntropy
+import all MergerProofs.InverseHeightScales
+import all MergerProofs.InverseWindowImprovement
 import all MergerProofs.InverseCostPacking
 import all MergerProofs.FiniteDeadline
 import all MergerProofs.FlatDepths
@@ -45,6 +59,11 @@ import all ResiduePressure.WindowFrequency
 import all ResiduePressure.GrowingDepths
 import all ResiduePressure.ValuationWindows
 import all ResiduePressure.RecordDepth
+import all AffineMeetings.InverseGenerators
+import all AffineMeetings.AffineMeetingClocks
+import all AffineMeetings.AffineClockClassification
+import all AffineMeetings.CheckpointMeetingClocks
+import all ResiduePressure.TransferPacking
 import Lean.Util.CollectAxioms
 
 /-! Check every theorem and axiom defined in a supplement module, including private ones. -/
@@ -61,7 +80,7 @@ run_cmd do
     let some idx := env.getModuleIdxFor? name | continue
     let owner := env.header.moduleNames[idx.toNat]!
     unless owner == `MainResults || (`RankedGap |>.isPrefixOf owner) || (`MergerProofs |>.isPrefixOf owner) ||
-        (`ResiduePressure |>.isPrefixOf owner) do continue
+        (`ResiduePressure |>.isPrefixOf owner) || (`AffineMeetings |>.isPrefixOf owner) do continue
     match info with
     | .thmInfo _ | .axiomInfo _ =>
       let axioms ← Lean.collectAxioms name
@@ -168,3 +187,12 @@ run_cmd do
 #print axioms Collatz.ValuationWindowPacking.loglog_depth_visits
 #print axioms Collatz.ValuationWindowPacking.growing_depth_at_entropy_floor
 #print axioms Collatz.ValuationWindowPacking.balanced_benchmark_improves
+
+#print axioms Collatz.CheckpointInverseTree.OpeningStabilization.minimum_constant_from_six_mul
+#print axioms Collatz.CheckpointInverseTree.CriticalClockDensity.minimum_gap_upper_banach_density_zero
+#print axioms Collatz.CheckpointInverseTree.CriticalClockDensity.bounded_openings_eventually
+#print axioms Collatz.CheckpointInverseTree.checkpoint_itineraries_iff_feasible
+#print axioms Collatz.CheckpointInverseTree.convergence_iff_on_checkpoint_itineraries
+#print axioms Collatz.InverseDepthEntropy.first_failure_sqrt
+#print axioms Collatz.TransferPacking.checkpoint_visit_bound
+#print axioms Collatz.AffineMeetings.CheckpointMeetingClocks.collatz_iff_test_starts

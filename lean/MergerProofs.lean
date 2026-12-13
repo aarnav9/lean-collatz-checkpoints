@@ -1,6 +1,10 @@
 module
 
-public import MergerProofs.ClockSufficiency
+public import MergerProofs.ClockCounts
+public import MergerProofs.CriticalClockDensity
+public import MergerProofs.InverseDepthEntropy
+public import MergerProofs.InverseHeightScales
+public import MergerProofs.InverseWindowImprovement
 public import MergerProofs.FiniteDeadline
 public import MergerProofs.FlatDepths
 public import MergerProofs.InverseCostPacking

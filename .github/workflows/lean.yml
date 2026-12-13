@@ -19,3 +19,7 @@ jobs:
         with:
           build: 'true'
           use-mathlib-cache: 'true'
+      - name: Rebuild the affine density proof with the pinned coalescence source
+        run: lake env python3 lean/AffineMeetings/GaoReplay/verify.py
+      - name: Verify the record-growth certificates
+        run: python3 computations/orbit_transfer_certificates.py

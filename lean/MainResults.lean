@@ -1,6 +1,7 @@
 module
 
 public import MergerProofs
+public import AffineMeetings.CheckpointMeetingClocks
 public import RankedGap.OrbitRecords
 public import ResiduePressure.Targets
 public import ResiduePressure.ParityThreshold
@@ -9,6 +10,7 @@ public import ResiduePressure.WindowFrequency
 public import ResiduePressure.WindowPotential
 public import ResiduePressure.GrowingDepths
 public import ResiduePressure.RecordDepth
+public import ResiduePressure.TransferPacking
 public import RankedGap.ModNine
 /-!
 # Main results
@@ -49,6 +51,26 @@ example {v k r d u : ℕ} (hv : 1 ≤ v) (late : minExcess 2 v le_rfl ≤ k)
     (hr : 2 ≤ r) (hd : 0 < d) (away : d.Coprime 6) (unit : u.Coprime d) (N : ℕ) :
     ∃ p > N, p.Prime ∧ p ≡ u [MOD d] ∧ MergerAt r v (r + k) (3^v * p) :=
   (prime_clocks_iff_depth_two hv hd away unit).2 late r hr N
+
+/-- The least excess stabilizes at a known opening for each ternary depth. -/
+example {v r : ℕ} (hv : 1 ≤ v) (hr : 6*v+12 ≤ r) :
+    minExcess r v (by omega) = minExcess (6*v+12) v (by omega) :=
+  OpeningStabilization.minimum_constant_from_six_mul hv hr
+
+/-- Count depths in any interval where at least one opening admits an excess
+within the fixed allowance above the line of slope log₂ 3. -/
+example (B : ℝ) (D : ℕ) :
+    ∃ W > 0, ∀ a m : ℕ, W ≤ m → D*(CriticalClockDensity.smallExcessDepths B a m).card < m :=
+  CriticalClockDensity.minimum_gap_upper_banach_density_zero B D
+
+/-- One spacing works for each finite word in the given feasible family. -/
+example {m : ℕ} (r v k : Fin m → ℕ) (hr : ∀ i, 2 ≤ r i) (hv : ∀ i, 1 ≤ v i)
+    (feasible : ∀ i, minExcess (r i) (v i) (hr i) ≤ k i) :
+    ∃ S : ℕ, (∀ i, r i+k i < S) ∧ ∀ L ≥ S, ∃ A > 0,
+      ∀ (d : ℕ) (w : Fin d → Fin m) (a : ℕ), ¬3 ∣ a → ∃ z, ¬3 ∣ z ∧ z ≤ A^d*a ∧
+        T^[L*d] z = a ∧ ∀ i : Fin d, let c := w i
+          SmallerVisitor (r c) (v c) (r c+k c) (T^[L*i.val] z) :=
+  (checkpoint_itineraries_iff_feasible r v k hr hv).mp feasible
 
 end CheckpointMergers
 

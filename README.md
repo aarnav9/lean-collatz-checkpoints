@@ -25,6 +25,8 @@ How quickly can a smaller start reach the checkpoint after a larger start takes 
 
 Let $H(v)$ be the fewest even steps on a path ending at 1 with exactly $v$ odd steps, and let $\gamma=\log 3/\log(3/2)$. Then $m_2(v)=\gamma H(v)+O(1)$, and $m_2(v)-v\log_2 3$ tends to $+\infty$. The optimal uniform slope falls below two exactly when the lower density of depths with $H(v)=H(v-1)$ exceeds $1-2/\gamma$. Whether this holds at unbounded depth is open. [Inverse-cost lower bound](lean/MergerProofs/InverseCostPacking.lean#L173) · [Density criterion](lean/MergerProofs/FlatDepths.lean#L68)
 
+The supplementary proofs give an explicit stabilizing opening, a zero upper Banach density bound for near-critical depths with all openings allowed, and a common spacing for prescribed sequences of feasible mergers. [Statements and proof links](papers/checkpoint-mergers/README.md#optimizing-the-opening-depth) · [Affine meeting pairs and their replay](lean/AffineMeetings/GaoReplay/README.md)
+
 <a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
 
 ### Sharp parity-window bounds for visits to Collatz valuation targets
@@ -112,11 +114,15 @@ The script exports the proof terms and their dependencies. Nanoda, Lean4Lean and
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The project has **9,925 lines across 46 Lean files**, including
+blank lines. The default build covers **15,619 lines across 65 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
 | --- | --- | ---: | ---: |
+| Stabilization and sparsity over every opening | `MergerProofs.CriticalClockDensity` | 29 | 5,620 |
+| Scheduled mergers and inverse counts | `MergerProofs.ClockCounts` | 24 | 5,005 |
+| Entropy bound on inverse depths | `MergerProofs.InverseDepthEntropy` | 31 | 6,888 |
+| Finite information bound with checkpoint visits | `ResiduePressure.TransferPacking` | 22 | 4,563 |
 | Two-sided merger bound and limiting coefficient | `MergerProofs.InverseTree` | 8 | 1,790 |
 | Flat-depth density and a uniform bound from repeated halving budgets | `MergerProofs.FlatDepths` | 9 | 1,909 |
 | Exact threshold at every opening depth | `MergerProofs.ExactClocks` | 11 | 2,184 |

@@ -79,6 +79,19 @@ lake env leanexport MainResults -- \
   Collatz.InverseCostPacking.near_critical_depth_count \
   Collatz.InverseCostPacking.eventual_depth_two_merger_overhead \
   Collatz.InverseCostPacking.optimal_coefficient_eq_first_crossings \
+  Collatz.CheckpointInverseTree.OpeningStabilization.exact_clock_iff_at_shorter_opening \
+  Collatz.CheckpointInverseTree.OpeningStabilization.minimum_constant_from_six_mul \
+  Collatz.CheckpointInverseTree.CriticalClockDensity.minimum_gap_upper_banach_density_zero \
+  Collatz.CheckpointInverseTree.CriticalClockDensity.bounded_openings_eventually \
+  Collatz.CheckpointInverseTree.checkpoint_itineraries_iff_feasible \
+  Collatz.CheckpointInverseTree.convergence_iff_on_checkpoint_itineraries \
+  Collatz.InverseDepthEntropy.first_failure_sqrt \
+  Collatz.InverseHeightScales.coefficient_eq_exact_first_start_rate \
+  Collatz.InverseWindowImprovement.shortcut_saving \
+  Collatz.InverseWindowImprovement.larger_window_gain \
+  Collatz.InverseWindowImprovement.strict_coefficient_of_transferred_means \
+  Collatz.AffineMeetings.CheckpointMeetingClocks.checkpoint_clock_bounds \
+  Collatz.AffineMeetings.CheckpointMeetingClocks.collatz_iff_test_starts \
   Collatz.CheckpointInverseTree.merger_1275_power_family > "$check_dir/coverage.ndjson"
 
 lake env leanexport MainResults -- \
@@ -94,6 +107,7 @@ lake env leanexport MainResults -- \
   Collatz.ValuationWindowPacking.depth_visits_with_deficit \
   Collatz.ValuationWindowPacking.loglog_depth_visits \
   Collatz.ValuationWindowPacking.growing_depth_at_entropy_floor \
+  Collatz.TransferPacking.checkpoint_visit_bound \
   Collatz.ValuationWindowPacking.balanced_benchmark_improves > "$check_dir/growing.ndjson"
 
 lake env leanexport MergerProofs.FiniteDeadline -- \
