@@ -9,6 +9,11 @@ trap 'exit 1' HUP INT TERM
 
 lake env leanexport MainResults -- \
   Collatz.CheckpointInverseTree.sharp_checkpoint_merger_theorem \
+  Collatz.CheckpointInverseTree.optimal_coefficient_eq_flat_density \
+  Collatz.CheckpointInverseTree.coefficient_lt_two_iff_flat_density \
+  Collatz.CheckpointInverseTree.uniform_margin_of_coefficient_lt_two \
+  Collatz.CheckpointInverseTree.uniform_coefficient_of_depth_multiples \
+  Collatz.CheckpointInverseTree.sub_two_of_block_budget \
   Collatz.CheckpointInverseTree.positive_progression_at_clock \
   Collatz.CheckpointInverseTree.prime_cofactors_at_clock \
   Collatz.CheckpointInverseTree.no_depth_two_merger_below_minimum \
@@ -17,6 +22,9 @@ lake env leanexport MainResults -- \
   Collatz.CheckpointInverseTree.prime_uniform_coefficient_iff \
   Collatz.CheckpointInverseTree.merger_1275_1007 \
   Collatz.CheckpointInverseTree.no_smaller_merger_for_27 \
+  Collatz.odd_step_growing_prefix \
+  Collatz.RankedGap.ModNine.sharp_first_entry \
+  Collatz.RankedGap.ModNine.sharp_family \
   Collatz.RankedGap.Certificate.first_entry_geometric \
   Collatz.RankedGap.no_finite_rank_of_nested_paths \
   Collatz.ContractingBlocks.q10_sharper_first_entry \
@@ -48,6 +56,32 @@ lake env leanexport MainResults -- \
   Collatz.ResiduePressure.least_counterexample_depth_target > "$check_dir/papers.ndjson"
 
 lake env leanexport MainResults -- \
+  Collatz.CheckpointInverseTree.merger_starts_periodic \
+  Collatz.CheckpointInverseTree.finite_window_iff_targets \
+  Collatz.CheckpointInverseTree.MergerProgression.common_tails \
+  Collatz.CheckpointInverseTree.MergerProgression.uniform_halving_window \
+  Collatz.CheckpointInverseTree.MergerProgression.smaller_roots_sufficient \
+  Collatz.CheckpointInverseTree.convergence_iff_outside_merger_starts \
+  Collatz.CheckpointInverseTree.targets_at_every_excess_from_depth_two \
+  Collatz.CheckpointInverseTree.target_uniform_coefficient_iff \
+  Collatz.CheckpointInverseTree.least_common_target_excess \
+  Collatz.CheckpointInverseTree.paired_progression_of_merger \
+  Collatz.CheckpointInverseTree.progression_iff_minExcess_le \
+  Collatz.CheckpointInverseTree.minExcess_antitone \
+  Collatz.CheckpointInverseTree.worstExcess_eq_depth_two \
+  Collatz.CheckpointInverseTree.prime_clocks_iff_depth_two \
+  Collatz.CheckpointInverseTree.sufficient_visitors_at_clock \
+  Collatz.CheckpointInverseTree.minExcess_two_one \
+  Collatz.CheckpointInverseTree.merger_1275_1007_progression \
+  Collatz.CheckpointInverseTree.convergence_iff_on_1007 \
+  Collatz.CheckpointInverseTree.target_clock_iff_minExcess_le \
+  Collatz.CheckpointInverseTree.target_clocks_iff_depth_two \
+  Collatz.InverseCostPacking.near_critical_depth_count \
+  Collatz.InverseCostPacking.eventual_depth_two_merger_overhead \
+  Collatz.InverseCostPacking.optimal_coefficient_eq_first_crossings \
+  Collatz.CheckpointInverseTree.merger_1275_power_family > "$check_dir/coverage.ndjson"
+
+lake env leanexport MainResults -- \
   Collatz.GrowingValuationDepths.pack_multiple \
   Collatz.GrowingValuationDepths.moving_frequency \
   Collatz.GrowingValuationDepths.adaptive_prefix \
@@ -63,9 +97,10 @@ lake env leanexport MainResults -- \
   Collatz.ValuationWindowPacking.balanced_benchmark_improves > "$check_dir/growing.ndjson"
 
 lake env leanexport MainResults -- \
-  Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline > "$check_dir/finite.ndjson"
+  Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline \
+  Collatz.CheckpointSubtwo.checkpoint_deadline_24309 > "$check_dir/finite.ndjson"
 
-for group in papers growing finite; do
+for group in papers coverage growing finite; do
   cat > "$check_dir/$group.json" <<EOF
 {
   "export_file_path": "$check_dir/$group.ndjson",
@@ -78,10 +113,10 @@ EOF
   lake env nanoda_bin "$check_dir/$group.json"
 done
 
-for group in papers growing; do
+for group in papers coverage growing; do
   lake env con-ron --verified --jobs=2 "$check_dir/$group.ndjson"
   lake env lean4lean --import "$check_dir/$group.ndjson"
 done
-# The original 20,063-step proof uses one large definitional reduction.
+# The two finite witnesses use large definitional reductions.
 lake env lean4lean --config:recDepth=300000 --config:whnf=2000000 \
   --config:whnfEager=2000000 --config:lazyDelta=2000000 --import "$check_dir/finite.ndjson"

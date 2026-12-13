@@ -187,4 +187,12 @@ theorem maximal_run_closed_formula (x t : ℕ) (ht : t ≤ padicValNat 2 (x+1)) 
   rw [gamma_iter_add_one, Nat.mul_div_right _ (by positivity)]
   exact run_formula_add_one r t a ht
 
+/-- If an odd shortcut crosses the next binary width, its leading two bits are 10. -/
+theorem odd_step_growing_prefix {x n : ℕ} (odd : x % 2 = 1)
+    (width : x < 2^(n+1)) (grows : 2^(n+1) ≤ T x) :
+    2^(n+1) ≤ T x ∧ T x < 2^(n+1) + 2^n := by
+  have step := two_mul_T_odd odd
+  rw [pow_succ] at width grows ⊢
+  omega
+
 end Collatz

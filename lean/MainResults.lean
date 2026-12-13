@@ -9,7 +9,7 @@ public import ResiduePressure.WindowFrequency
 public import ResiduePressure.WindowPotential
 public import ResiduePressure.GrowingDepths
 public import ResiduePressure.RecordDepth
-
+public import RankedGap.ModNine
 /-!
 # Main results
 
@@ -258,3 +258,73 @@ example {x : ℕ} (hx : 0 < x) (escape : Tendsto (fun n : ℕ => T^[n] x) atTop 
   records_at_decimal_floor hx escape frequency a b hb rate
 
 end DecimalVisitsAndRecords
+
+section AdditionalMergerResults
+
+open Collatz.CheckpointInverseTree
+
+local notation "H" => inverseHalvings
+local notation "γ" => depthScale
+
+/-- Fix the clock first. Every target prime to three can then be reached by
+successive halvings from a common checkpoint, with both starts above N. -/
+example {v k r : ℕ} (hv : 1 ≤ v) (late : minExcess 2 v le_rfl + 17 ≤ k)
+    (hr : 2 ≤ r) (u : ℕ) (unit : ¬ 3 ∣ u) (N : ℕ) : MergerTo r v (r+k) u N :=
+  targets_at_every_excess_from_depth_two hv late hr u unit N
+
+/-- One finite block of larger starts tests the existence of such pairs
+at any fixed clock, including clocks earlier than the sufficient bound. -/
+example {r v j : ℕ} (hr : 1 ≤ r) :
+    (∃ x, mergerCutoff r j ≤ x ∧ x < mergerCutoff r j + mergerPeriod r v j ∧ MergerAt r v j x) ↔
+      ∀ u : ℕ, ¬ 3 ∣ u → ∀ N : ℕ, MergerTo r v j u N :=
+  finite_window_iff_targets hr
+
+/-- Count depths at which the minimum even-step cost stays flat. -/
+example : sInf {c : ℝ | UniformCoefficient c} < 2 ↔
+    1 - 2 / γ < liminf (fun v : ℕ => (flatDepthCount v : ℝ) / v) atTop :=
+  coefficient_lt_two_iff_flat_density
+
+example {p h D : ℕ} (hp : 0 < p) (budget : ∀ k : ℕ, 1 ≤ k → H (p * k) ≤ h * k + D) :
+    UniformCoefficient ((h : ℝ) / p * γ) :=
+  uniform_coefficient_of_depth_multiples hp budget
+
+/-- The longer finite certificate covers this entire interval of ternary depths. -/
+example {r v : ℕ} (hr : 2 ≤ r) (hv : v ≤ 24309) :
+    ∃ j : ℕ, Merger r v j ∧ (j : ℝ) ≤ r + (11 / 15 * γ) * v + 37 :=
+  Collatz.CheckpointSubtwo.checkpoint_deadline_24309 hr hv
+
+/-- The full range of prime-cofactor clocks at every opening depth starts
+exactly at the depth-two minimum. -/
+example {v k d u : ℕ} (hv : 1 ≤ v) (hd : 0 < d) (away : d.Coprime 6) (unit : u.Coprime d) :
+    (∀ r ≥ 2, ∀ N : ℕ, ∃ p > N, p.Prime ∧ p ≡ u [MOD d] ∧ MergerAt r v (r+k) (3^v*p)) ↔
+      minExcess 2 v le_rfl ≤ k :=
+  prime_clocks_iff_depth_two hv hd away unit
+
+/-- At any feasible clock, one parity class of smaller visitors is a
+sufficient set for convergence, even after discarding any finite prefix. -/
+example {r v k : ℕ} (hr : 2 ≤ r) (hv : 1 ≤ v) (late : minExcess r v hr ≤ k) :
+    ∃ b : ℕ, (∀ t : ℕ, let z := b + 2^(r+k)*t
+      ∃ x, 0 < z ∧ z < x ∧ MergerAt r v (r+k) x ∧ T^[r+k] z = T^[r+2] x) ∧
+    ∀ N : ℕ, (∀ m > 0, Converges m) ↔
+      ∀ t : ℕ, N < b + 2^(r+k)*t → Converges (b + 2^(r+k)*t) :=
+  sufficient_visitors_at_clock hr hv late
+
+/-- The same sharp uniform clock applies to pairs whose common checkpoint
+halves to any prescribed positive target coprime to three. -/
+example {v k : ℕ} (hv : 1 ≤ v) :
+    (∀ r ≥ 2, ∀ u : ℕ, ¬ 3 ∣ u → ∀ N : ℕ, MergerTo r v (r+k) u N) ↔
+      minExcess 2 v le_rfl ≤ k :=
+  target_clocks_iff_depth_two hv
+
+end AdditionalMergerResults
+
+/-- The sharp all-input deadline for the first visit to 2 modulo 9. -/
+example (x : ℕ) (hx : 0 < x) :
+    ∃ t : ℕ, (T^[t] x) % 9 = 2 ∧ (∀ j < t, (T^[j] x) % 9 ≠ 2) ∧ t ≤ Nat.log 2 x + 3 :=
+  RankedGap.ModNine.sharp_first_entry x hx
+
+/-- Each positive start 3·2^a attains the deadline. -/
+example (a : ℕ) :
+    Nat.log 2 (3*2^a)+3 = a+4 ∧ (T^[a+4] (3*2^a)) % 9 = 2 ∧
+      ∀ j < a+4, (T^[j] (3*2^a)) % 9 ≠ 2 :=
+  RankedGap.ModNine.sharp_family a

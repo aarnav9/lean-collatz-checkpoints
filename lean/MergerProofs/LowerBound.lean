@@ -302,18 +302,25 @@ namespace Collatz.CheckpointDepthBarrier
 
 open CheckpointRate
 
-/-- Remove the ternary multiple at the endpoint. The same suffix then gives
-an actual positive orbit to the interval remainder D. -/
-theorem interval_inverse_suffix {x z A D m q : ℕ} {u : List Branch}
+/-- Cut the incoming path just after an odd step and remove the ternary multiple.
+The cut state is 2 modulo 3, and the translated suffix ends at the remainder D. -/
+theorem interval_inverse_suffix_after_odd {x z A D m q : ℕ} {u : List Branch}
     (small : z < x) (positive : 0 < m) (path : Follows u z)
     (meet : T^[u.length] z = A*x+D) (width : D < A) (eqn : A*x = 3^m*q) :
-    ∃ p w : List Branch, ∃ y : ℕ, u = p++w ∧ p ≠ [] ∧ oddCount w = m ∧
+    ∃ p w : List Branch, ∃ y : ℕ, u = p++w ∧ p ≠ [] ∧ (T^[p.length] z)%3 = 2 ∧ oddCount w = m ∧
       0 < y ∧ T^[p.length] z = 2^w.length*q+y ∧ Follows w y ∧ T^[w.length] y = D := by
   let U := A*x+D
   have lo : A*x ≤ U := Nat.le_add_right _ _
   have hi : U < A*(x+1) := by dsimp [U]; rw [Nat.mul_add, Nat.mul_one]; omega
   have count : m < oddCount u := interval_requires_more_odds small path meet lo hi ⟨q,eqn⟩
-  obtain ⟨p,w,rfl,proper,odd⟩ := proper_suffix_count count
+  obtain ⟨a,w,rfl,odd⟩ := split_at_excess_odd count
+  let p := a ++ [Branch.K]
+  have lastOdd : Follows p z := ((follows_append p w z).mp path).1
+  have cutOdd := two_mul_T_odd ((follows_append a [Branch.K] z).mp lastOdd).2.1
+  have residue : (T^[p.length] z)%3 = 2 := by
+    simp only [p, List.length_append, List.length_cons, List.length_nil,
+      Function.iterate_succ_apply']
+    omega
   let P := T^[p.length] z
   have follows : Follows w P := ((follows_append p w z).1 path).2
   have ends : T^[w.length] P = U := by
@@ -330,7 +337,18 @@ theorem interval_inverse_suffix {x z A D m q : ℕ} {u : List Branch}
   obtain ⟨actual, last⟩ := (residue_lift_iff w q y D).mp
     ⟨splitP ▸ follows, splitP ▸ translatedEnd⟩
   have yPositive := positive_of_follows_odd actual (odd ▸ positive)
-  exact ⟨p, w, y, rfl, proper, odd, yPositive, splitP, actual, last⟩
+  exact ⟨p, w, y, rfl, by simp [p], residue, odd, yPositive, splitP, actual, last⟩
+
+/-- Remove the ternary multiple at the endpoint. The same suffix then gives
+an actual positive orbit to the interval remainder D. -/
+theorem interval_inverse_suffix {x z A D m q : ℕ} {u : List Branch}
+    (small : z < x) (positive : 0 < m) (path : Follows u z)
+    (meet : T^[u.length] z = A*x+D) (width : D < A) (eqn : A*x = 3^m*q) :
+    ∃ p w : List Branch, ∃ y : ℕ, u = p++w ∧ p ≠ [] ∧ oddCount w = m ∧
+      0 < y ∧ T^[p.length] z = 2^w.length*q+y ∧ Follows w y ∧ T^[w.length] y = D := by
+  obtain ⟨p, w, y, split, proper, _, odds, tail⟩ :=
+    interval_inverse_suffix_after_odd small positive path meet width eqn
+  exact ⟨p, w, y, split, proper, odds, tail⟩
 
 /-- A positive ternary power dividing the left endpoint of [A*x,A*(x+1))
 forces a lower bound on the length of every word entering it from below x. -/

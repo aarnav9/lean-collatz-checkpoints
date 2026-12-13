@@ -3,6 +3,7 @@ module
 import all MainResults
 import all RankedGap
 import all RankedGap.Obstruction
+import all RankedGap.ModNine
 import all RankedGap.ModTen
 import all RankedGap.DecimalSwitching
 import all RankedGap.ParityPacking
@@ -11,7 +12,13 @@ import all MergerProofs
 import all ResiduePressure
 import all MergerProofs.Runs
 import all MergerProofs.Construction
+import all MergerProofs.ProgressionCriterion
+import all MergerProofs.Coverage
+import all MergerProofs.ExactClocks
+import all MergerProofs.ClockSufficiency
+import all MergerProofs.InverseCostPacking
 import all MergerProofs.FiniteDeadline
+import all MergerProofs.FlatDepths
 import all MergerProofs.PrimeAtClock
 import all MergerProofs.PrimeCofactors
 import all ResiduePressure.Deadline
@@ -67,6 +74,9 @@ run_cmd do
   if count == 0 then throwError "No supplement theorems found."
   logInfo m!"Audited {count} local declarations. Axiom union: {used}"
 
+#print axioms Collatz.odd_step_growing_prefix
+#print axioms Collatz.RankedGap.ModNine.sharp_first_entry
+#print axioms Collatz.RankedGap.ModNine.sharp_family
 #print axioms Collatz.CheckpointInverseTree.checkpoint_merger_theorem
 #print axioms Collatz.CheckpointInverseTree.merger_error_bound
 #print axioms Collatz.CheckpointInverseTree.uniform_coefficient_iff
@@ -77,6 +87,27 @@ run_cmd do
 #print axioms Collatz.ResiduePressure.reaches_one_of_avoids
 
 #print axioms Collatz.CheckpointInverseTree.sharp_checkpoint_merger_theorem
+#print axioms Collatz.CheckpointInverseTree.paired_progression_of_merger
+#print axioms Collatz.CheckpointInverseTree.progression_iff_minExcess_le
+#print axioms Collatz.CheckpointInverseTree.minExcess_antitone
+#print axioms Collatz.CheckpointInverseTree.worstExcess_eq_depth_two
+#print axioms Collatz.CheckpointInverseTree.prime_clocks_iff_depth_two
+#print axioms Collatz.CheckpointInverseTree.sufficient_visitors_at_clock
+#print axioms Collatz.CheckpointInverseTree.minExcess_two_one
+#print axioms Collatz.CheckpointInverseTree.merger_1275_1007_progression
+#print axioms Collatz.CheckpointInverseTree.convergence_iff_on_1007
+#print axioms Collatz.CheckpointInverseTree.target_clock_iff_minExcess_le
+#print axioms Collatz.CheckpointInverseTree.target_clocks_iff_depth_two
+#print axioms Collatz.InverseCostPacking.near_critical_depth_count
+#print axioms Collatz.InverseCostPacking.eventual_depth_two_merger_overhead
+#print axioms Collatz.InverseCostPacking.optimal_coefficient_eq_first_crossings
+#print axioms Collatz.CheckpointInverseTree.merger_starts_periodic
+#print axioms Collatz.CheckpointInverseTree.finite_window_iff_targets
+#print axioms Collatz.CheckpointInverseTree.targets_at_every_excess_from_depth_two
+#print axioms Collatz.CheckpointInverseTree.MergerProgression.smaller_roots_sufficient
+#print axioms Collatz.CheckpointInverseTree.target_uniform_coefficient_iff
+#print axioms Collatz.CheckpointInverseTree.least_common_target_excess
+#print axioms Collatz.CheckpointInverseTree.merger_1275_power_family
 #print axioms Collatz.CheckpointInverseTree.merger_progression_at_clock
 #print axioms Collatz.CheckpointInverseTree.positive_progression_at_clock
 #print axioms Collatz.CheckpointInverseTree.prime_cofactors_at_clock
@@ -86,6 +117,11 @@ run_cmd do
 #print axioms Collatz.CheckpointInverseTree.prime_mergers_at_every_excess_from_depth_two
 #print axioms Collatz.CheckpointInverseTree.prime_clocks_of_depth_two_bound
 #print axioms Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline
+#print axioms Collatz.CheckpointSubtwo.checkpoint_deadline_24309
+#print axioms Collatz.CheckpointInverseTree.optimal_coefficient_eq_flat_density
+#print axioms Collatz.CheckpointInverseTree.coefficient_lt_two_iff_flat_density
+#print axioms Collatz.CheckpointInverseTree.uniform_margin_of_coefficient_lt_two
+#print axioms Collatz.CheckpointInverseTree.sub_two_of_block_budget
 #print axioms Collatz.ResiduePressure.reduction_deadline_iff
 #print axioms Collatz.ResiduePressure.least_counterexample_checkpoint_sharp
 #print axioms Collatz.ParityFrequency.drop_iff

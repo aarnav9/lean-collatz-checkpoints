@@ -156,14 +156,16 @@ private theorem lift_parameters {r v a L y : ℕ} (hr : 2 ≤ r) (ap : 0 < a)
   intro q hq same
   exact ⟨by omega,compatible q (same.trans congr) (large q hq)⟩
 
-/-- Lift a positive path to 1 with v+1 odd steps to a merger at *any* reset
-length. The integer power comparison is the only size requirement. -/
-private theorem cofactor_class_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
+/-- A translated suffix with an all-odd prefix supplies smaller visitors on a
+reduced cofactor progression. Its endpoint can be any value on the suffix. -/
+theorem smaller_visitors_of_suffix {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
     (ap : 0 < a) (unit : (y+1)%3 ≠ 0) (fw : Follows w y)
-    (last : T^[w.length] y = 1) (odds : oddCount w = v+1)
     (gain : 2^(a+w.length) < 3^(a+v)) :
     ∃ b : ℕ, b.Coprime (3^a * 2^(r+2)) ∧ ∀ q ≥ b, q ≡ b [MOD 3^a * 2^(r+2)] →
-      MergerAt r v (r+(a+w.length)+2) (3^v*q) := by
+      padicValNat 2 (3^v*q+1) = r ∧ padicValNat 3 (3^v*q) = v ∧
+      Follows (List.replicate r .K ++ [.J,.K]) (3^v*q) ∧
+      ∃ z, 0 < z ∧ z < 3^v*q ∧ T^[a+w.length] z = 3^oddCount w*q + T^[w.length] y ∧
+        3^a*(z+1) = 2^(a+w.length)*q+2^a*(y+1) := by
   obtain ⟨b,cop,parameters⟩ := lift_parameters (v := v) (L := w.length) hr ap unit (2^a*(y+1))
   refine ⟨b,cop,?_⟩
   intro q hq same
@@ -193,15 +195,28 @@ private theorem cofactor_class_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2
       rw [Nat.add_mul,Nat.one_mul] at slack
       omega
     exact (Nat.lt_of_mul_lt_mul_left bound).le
-  have middle : T^[a+w.length] z = 3^v*q*3+1 := by
-    rw [Nat.add_comm,Function.iterate_add_apply,first,(residue_lift w y q fw).2,last,odds,pow_succ]
-    ring
+  refine ⟨binary, padicValNat_three_of_three_pow_mul_unit qunit rfl, reset, z, zp, small, ?_, balance⟩
+  rw [Nat.add_comm, Function.iterate_add_apply, first, (residue_lift w y q fw).2]
+
+/-- Lift a positive path to 1 with v+1 odd steps to a merger at *any* reset
+length. The integer power comparison is the only size requirement. -/
+private theorem cofactor_class_of_seed {r v a y : ℕ} {w : List Branch} (hr : 2 ≤ r)
+    (ap : 0 < a) (unit : (y+1)%3 ≠ 0) (fw : Follows w y)
+    (last : T^[w.length] y = 1) (odds : oddCount w = v+1)
+    (gain : 2^(a+w.length) < 3^(a+v)) :
+    ∃ b : ℕ, b.Coprime (3^a * 2^(r+2)) ∧ ∀ q ≥ b, q ≡ b [MOD 3^a * 2^(r+2)] →
+      MergerAt r v (r+(a+w.length)+2) (3^v*q) := by
+  obtain ⟨b, cop, family⟩ := smaller_visitors_of_suffix hr ap unit fw gain
+  refine ⟨b, cop, fun q hq same => ?_⟩
+  obtain ⟨binary, ternary, reset, z, zp, small, middle, _⟩ := family q hq same
+  let x := 3^v*q
+  rw [last, odds, pow_succ] at middle
   have odd : x%2 = 1 := (follows_replicate_K r x).mp ((follows_append _ _ x).mp reset).1 0 (by omega)
   have image := two_mul_T_odd odd
   have join : T^[(a+w.length)+1] z = T x := by
-    rw [Function.iterate_succ_apply',middle,show 3^v*q*3+1=2*T x by rw [image]; dsimp [x]; ring]
+    rw [Function.iterate_succ_apply',middle,show 3^v*3*q+1=2*T x by rw [image]; dsimp [x]; ring]
     exact T_eta _
-  refine ⟨z,zp,small,binary,padicValNat_three_of_three_pow_mul_unit qunit rfl,reset,?_⟩
+  refine ⟨z,zp,small,binary,ternary,reset,?_⟩
   rw [show r+(a+w.length)+2 = (r+1)+((a+w.length)+1) by omega]
   exact carry_to_checkpoint join
 

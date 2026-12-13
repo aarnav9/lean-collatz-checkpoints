@@ -218,17 +218,25 @@ namespace Collatz.CheckpointDepthBarrier
 
 open Branch
 
-/-- Count odd steps from the end of a word until exactly m have been
-included. At least one step remains before the suffix. -/
-theorem proper_suffix_count {m : ℕ} {u : List Branch} (h : m < oddCount u) :
-    ∃ p w : List Branch, u = p++w ∧ p ≠ [] ∧ oddCount w = m := by
+/-- Cut immediately after the last odd step in excess of the requested suffix count. -/
+theorem split_at_excess_odd {m : ℕ} {u : List Branch} (h : m < oddCount u) :
+    ∃ p w : List Branch, u = (p ++ [K]) ++ w ∧ oddCount w = m := by
   induction u with
   | nil => simp [oddCount] at h
   | cons b u ih =>
     by_cases atTail : oddCount u = m
-    · exact ⟨[b],u,rfl,by simp,atTail⟩
+    · cases b with
+      | J => exact False.elim ((show m < oddCount u from h).ne atTail.symm)
+      | K => exact ⟨[], u, rfl, atTail⟩
     · have rest : m < oddCount u := by cases b <;> simp only [oddCount] at h <;> omega
-      obtain ⟨p,w,eqn,_,count⟩ := ih rest
-      exact ⟨b::p,w,by rw [eqn]; rfl,by simp,count⟩
+      obtain ⟨p, w, split, count⟩ := ih rest
+      exact ⟨b :: p, w, congrArg (b :: ·) split, count⟩
+
+/-- Count odd steps from the end of a word until exactly m have been
+included. At least one step remains before the suffix. -/
+theorem proper_suffix_count {m : ℕ} {u : List Branch} (h : m < oddCount u) :
+    ∃ p w : List Branch, u = p++w ∧ p ≠ [] ∧ oddCount w = m := by
+  obtain ⟨p, w, split, odds⟩ := split_at_excess_odd h
+  exact ⟨p ++ [K], w, split, by simp, odds⟩
 
 end Collatz.CheckpointDepthBarrier

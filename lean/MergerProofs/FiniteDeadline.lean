@@ -109,4 +109,30 @@ theorem sharp_extended_checkpoint_deadline {r v : ℕ} (hr : 2 ≤ r) (hv : v �
     ∃ j : ℕ, Merger r v j ∧ (j : ℝ) ≤ r+((11:ℝ)/15*depthScale)*v+37 :=
   deadline_of_halving_bound hr (extended_halving_bound hv)
 
+/-- The starting integer for the longer deadline certificate in the appendix. -/
+def witness21512 : ℕ :=
+  22303419552402017061412602913528361126466062413117435511936069591082862171505838326431325293379005219746171412786633109375516829087042085385857631473621845285947288752782633082754914948195086926730997110181184593041268504513647749853286024229096738533827638563324700697334200382979084817609027413482470697144700100395771710391347862634484204223593941896255638893561923665744527573161775179847378651677571727070000416903791639238541727217750893933165032008144681288305893787906950662096127354689161890391355059966886164705400478760457063046040766543022770251445604992709422911810275408655856089878331174950387276263361981712847826173486049185892165147495399877872453450841637580218013916304685864171670622438053573779653378624072628974933495
+
+set_option maxRecDepth 300000 in
+set_option maxHeartbeats 20000000 in
+private theorem witness21512_checked : checkPath 36552 21512 witness21512 = true := by decide
+
+/-- The path saves 6,472 halvings at depth 21,512. Padding it covers the remaining depths. -/
+theorem halving_bound_24309 {v : ℕ} (hv : v ≤ 24309) :
+    15 * inverseHalvings v ≤ 11 * v + 156 := by
+  have positive : 0 < witness21512 := by decide
+  obtain ⟨count, last, early⟩ := checkPath_sound positive witness21512_checked
+  by_cases before : v ≤ 21512
+  · exact early v before
+  · have cost := inverseHalvings_le_of_path positive (follows_itinerary 36552 witness21512)
+        (by simpa only [itinerary_length] using last) count.ge
+    rw [itinerary_length, count] at cost
+    have padded := extend_cost (show 21512 ≤ v by omega)
+    omega
+
+/-- The paper's finite deadline with the same slope and intercept at all opening depths. -/
+theorem checkpoint_deadline_24309 {r v : ℕ} (hr : 2 ≤ r) (hv : v ≤ 24309) :
+    ∃ j : ℕ, Merger r v j ∧ (j : ℝ) ≤ r + ((11 : ℝ) / 15 * depthScale) * v + 37 :=
+  deadline_of_halving_bound hr (halving_bound_24309 hv)
+
 end Collatz.CheckpointSubtwo
