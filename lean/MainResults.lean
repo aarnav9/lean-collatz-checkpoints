@@ -43,12 +43,12 @@ example {r v n : ℕ} (hr : 2 ≤ r) (clock : ((H v + 2 : ℕ) : ℝ) * γ ≤ n
     MergerProgression r v (r + n + 2) :=
   merger_progression_at_clock hr clock
 
-/-- Every excess at least seventeen above the depth-two minimum gives prime
-cofactors at that clock for all opening depths and admissible residue classes. -/
-example {v k r d u : ℕ} (hv : 1 ≤ v) (late : minExcess 2 v le_rfl + 17 ≤ k)
+/-- Every excess from the depth-two minimum onward gives prime cofactors
+at that clock for all opening depths and admissible residue classes. -/
+example {v k r d u : ℕ} (hv : 1 ≤ v) (late : minExcess 2 v le_rfl ≤ k)
     (hr : 2 ≤ r) (hd : 0 < d) (away : d.Coprime 6) (unit : u.Coprime d) (N : ℕ) :
     ∃ p > N, p.Prime ∧ p ≡ u [MOD d] ∧ MergerAt r v (r + k) (3^v * p) :=
-  prime_mergers_at_every_excess_from_depth_two hv late hr hd away unit N
+  (prime_clocks_iff_depth_two hv hd away unit).2 late r hr N
 
 end CheckpointMergers
 

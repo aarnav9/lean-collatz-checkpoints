@@ -1333,6 +1333,9 @@ Lemma~\ref{lem:prefix} for each fixed \(n\).
 \subsection*{Formal verification}
 The public Lean package checks Theorem~\ref{thm:deadline} in
 \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap.lean\#L153}{\texttt{RankedGap.lean}}.
+For Theorem~\ref{thm:nine-time}, the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/23cae63e7a51f1013adeba18a36e51ef8329400d/lean/RankedGap/ModNine.lean\#L98}{first-visit bound modulo nine}
+and the \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/23cae63e7a51f1013adeba18a36e51ef8329400d/lean/RankedGap/ModNine.lean\#L107}{equality family \(3\cdot2^a\)} are both checked.
 For Theorem~\ref{thm:decimal-clock} it checks the
 \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/ModTen.lean\#L147}{all-input deadline}
 and the \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/4a96db9dd493f0fab1392c7bf437c975145a858c/lean/RankedGap/ModTen.lean\#L337}{first visits along the inverse family}.
@@ -1358,7 +1361,7 @@ certificates. \texttt{TwoLoopRankSeparation} verifies both bounds in
 Theorem~\ref{thm:two} and the lower bound inherited by \(S\).
 \texttt{RankWindows} proves the exact rank criterion, the compression
 formula, \eqref{eq:witness}, and the modulo-64 example.
-Theorems~\ref{thm:nine-time} and~\ref{thm:nine-rank} and
+Theorem~\ref{thm:nine-rank} and
 Lemma~\ref{lem:small-end} are verified in \texttt{CompressedModNine}
 and \texttt{ModNineRanks}. The logarithmic form of the return-height
 bound and the exact values along the sharpness family in

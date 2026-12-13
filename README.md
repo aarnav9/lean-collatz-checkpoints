@@ -19,17 +19,11 @@ and a guide linking its results to the public Lean proofs.
 
 **Lead paper** · [Read the PDF](papers/checkpoint-mergers/checkpoint_mergers.pdf) · [LaTeX](papers/checkpoint-mergers/checkpoint_mergers.tex) · [Theorems in Lean](papers/checkpoint-mergers/README.md#theorems-in-lean)
 
-How quickly can a smaller start reach the checkpoint that follows a larger
-start’s opening run of odd steps, one even step and one odd step? Choose both
-starts at each opening depth $r\ge2$ and ternary depth $v\ge1$. Write $m_r(v)$
-for the least arrival time of the smaller start minus $r$. The worst of these
-minima differs from $(\log 3/\log(3/2))H(v)$ by a bounded amount, where $H(v)$
-is the fewest even steps on a path to 1 with exactly $v$ odd steps.
+How quickly can a smaller start reach the checkpoint after a larger start takes $r$ odd steps, one halving and one odd step? Fix $r\ge2$ and the ternary valuation $v\ge1$ of the larger start. Let $m_r(v)$ be the least arrival time of the smaller visitor minus $r$, minimizing over both starts.
 
-Depth two already controls a common range of clocks. **Every integer excess
-$k\ge m_2(v)+17$** works at every opening depth $r$, at the exact clock $r+k$.
-The larger start can be $3^v$ times an arbitrarily large prime in any reduced
-class whose modulus is coprime to six. [Prime clocks in Lean](lean/MergerProofs/PrimeCofactors.lean#L46)
+**The feasible excesses are exactly the integers $k\ge m_r(v)$, and the worst opening depth is two.** Every $k\ge m_2(v)$ works after exactly $r+k$ visitor steps for every opening depth. At each feasible clock the larger start can have an arbitrarily large prime cofactor in any prescribed reduced class of modulus coprime to six. A separate choice of pairs lets the common checkpoint halve to any prescribed positive integer coprime to three. The first uniform excess at $v=1$ is eight. [Exact clocks and inverse costs](papers/checkpoint-mergers/README.md#exact-clocks-and-inverse-costs) · [Finite clock test and convergent families](papers/checkpoint-mergers/README.md#coverage-by-checkpoint-mergers)
+
+Let $H(v)$ be the fewest even steps on a path ending at 1 with exactly $v$ odd steps, and let $\gamma=\log 3/\log(3/2)$. Then $m_2(v)=\gamma H(v)+O(1)$, and $m_2(v)-v\log_2 3$ tends to $+\infty$. The optimal uniform slope falls below two exactly when the lower density of depths with $H(v)=H(v-1)$ exceeds $1-2/\gamma$. Whether this holds at unbounded depth is open. Appendix A certifies $j\le r+(11/15)\gamma v+37$ through $v=24{,}309$. [Inverse-cost lower bound](lean/MergerProofs/InverseCostPacking.lean#L173) · [Density criterion](lean/MergerProofs/FlatDepths.lean#L68) · [Finite certificate and replay](papers/checkpoint-mergers/README.md#replaying-appendix-a)
 
 <a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
 
@@ -73,6 +67,8 @@ split $a\ge1,\ b\ge0$, allowing any exit count.
 
 A ranked-gap certificate with at most $R$ stages bounds the first visit
 from $x>0$ by $(\sum_{j=0}^{R-1}(\log_2 3)^j)\log_2(x+1)$.
+For the single residue $2\bmod9$, the first visit takes at most $\lfloor\log_2 x\rfloor+3$ steps. Every $x=3\cdot2^a$ attains equality. [Sharp deadline and equality family](lean/RankedGap/ModNine.lean#L98)
+
 Every positive start reaches a number ending in 1, 3, or 9 in logarithmic
 time, yet this decimal target admits no ranked-gap certificate of any finite
 rank.
@@ -110,44 +106,46 @@ kernels, run this command from the repository root.
 sh scripts/check-paper-proofs.sh
 ```
 
-The script exports the proof terms and their dependencies. Nanoda, Lean4Lean,
-and Con-Ron in verified mode check the main comparison, prime clocks,
-ranked-gap and valuation results, including the decimal visit counts,
-moving-depth estimates and record bounds. The separate 20,063-step calculation
-exceeds stock Con-Ron's reduction budget. Nanoda and Lean4Lean check its
-original proof, with higher reduction limits for Lean4Lean. [Checker commands and exact theorem list](scripts/check-paper-proofs.sh)
+The script exports the proof terms and their dependencies. Nanoda, Lean4Lean and Con-Ron in verified mode check the main merger, inverse-cost, ranked first-entry and valuation results. Nanoda and Lean4Lean also check the separate 20,063- and 36,552-step finite certificates. [Checker commands and theorem list](scripts/check-paper-proofs.sh)
 
 <details>
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The project has **7,898 lines across 39 Lean files**, including
+blank lines. The project has **9,930 lines across 46 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
 | --- | --- | ---: | ---: |
-| Two-sided merger bound and limiting coefficient | `MergerProofs.InverseTree` | 8 | 1,741 |
-| Seventeen-step prime clocks and uniform slopes | `MergerProofs.PrimeCofactors` | 10 | 1,863 |
-| Merger progression at every eligible clock | `MergerProofs.Construction` | 4 | 915 |
-| Prime cofactors in a prescribed class | `MergerProofs.PrimeAtClock` | 5 | 960 |
-| Finite merger deadline through depth 14,802 | `MergerProofs.FiniteDeadline` | 5 | 1,027 |
-| First entry from a ranked-gap certificate | `RankedGap` | 2 | 358 |
-| Obstruction from nested inverse paths | `RankedGap.Obstruction` | 3 | 430 |
-| Modulo-10 bounds and impossibility of finite rank | `RankedGap.ModTen` | 4 | 819 |
-| Decimal visit counts and limiting frequencies | `RankedGap.DecimalSwitching` | 19 | 3,724 |
-| Entropy bounds on finite orbit segments | `RankedGap.ParityPacking` | 20 | 4,098 |
-| Running maxima on escaping orbits | `RankedGap.OrbitRecords` | 21 | 4,254 |
-| Valuation-target families and their visit frequencies | `ResiduePressure.Targets` | 8 | 1,460 |
-| Sharp weights on even windows of every length | `ResiduePressure.EvenRunWeights` | 15 | 2,593 |
-| Run-corrected frequencies on escaping orbits | `ResiduePressure.WindowFrequency` | 14 | 2,371 |
-| Growing depths from the observed exit count | `ResiduePressure.GrowingDepths` | 21 | 4,463 |
-| Finite height and visit-count inequality | `ResiduePressure.ValuationWindows` | 21 | 4,584 |
-| Uniform depth ranges from a height ceiling | `ResiduePressure.RecordDepth` | 22 | 4,928 |
-| Finite potential test for any bounded parity window and odd modulus | `ResiduePressure.WindowPotential` | 5 | 827 |
-| Equal-depth deadline and matching lower family | `ResiduePressure.Deadline` | 2 | 431 |
-| Height restriction on a least counterexample | `ResiduePressure.SmallerRoot` | 3 | 575 |
-| Exact finite descent and return tests | `ResiduePressure.ParityThreshold` | 4 | 566 |
-| Frequency restriction on an escaping orbit | `ResiduePressure.Frequency` | 7 | 1,228 |
+| Two-sided merger bound and limiting coefficient | `MergerProofs.InverseTree` | 8 | 1,790 |
+| Flat-depth density and a uniform bound from repeated halving budgets | `MergerProofs.FlatDepths` | 9 | 1,909 |
+| Exact threshold at every opening depth | `MergerProofs.ExactClocks` | 11 | 2,184 |
+| Threshold for prescribed halving targets | `MergerProofs.ClockSufficiency` | 22 | 4,304 |
+| Counts and lower bounds for inverse costs | `MergerProofs.InverseCostPacking` | 10 | 2,350 |
+| Prime-clock slope equivalence | `MergerProofs.PrimeCofactors` | 10 | 1,912 |
+| Merger progression at every eligible clock | `MergerProofs.Construction` | 4 | 946 |
+| Period and cutoff for fixed-clock merger starts | `MergerProofs.ProgressionCriterion` | 13 | 2,547 |
+| Common tails, convergent families and the finite clock test | `MergerProofs.Coverage` | 20 | 3,918 |
+| Prime cofactors in a prescribed class | `MergerProofs.PrimeAtClock` | 5 | 991 |
+| Finite merger deadline through depth 24,309 | `MergerProofs.FiniteDeadline` | 5 | 1,084 |
+| First entry from a ranked-gap certificate | `RankedGap` | 2 | 366 |
+| Obstruction from nested inverse paths | `RankedGap.Obstruction` | 3 | 438 |
+| Sharp first entry to 2 modulo 9 | `RankedGap.ModNine` | 2 | 326 |
+| Modulo-10 bounds and impossibility of finite rank | `RankedGap.ModTen` | 4 | 827 |
+| Decimal visit counts and limiting frequencies | `RankedGap.DecimalSwitching` | 19 | 3,740 |
+| Entropy bounds on finite orbit segments | `RankedGap.ParityPacking` | 20 | 4,114 |
+| Running maxima on escaping orbits | `RankedGap.OrbitRecords` | 21 | 4,270 |
+| Valuation-target families and their visit frequencies | `ResiduePressure.Targets` | 8 | 1,476 |
+| Sharp weights on even windows of every length | `ResiduePressure.EvenRunWeights` | 15 | 2,609 |
+| Run-corrected frequencies on escaping orbits | `ResiduePressure.WindowFrequency` | 14 | 2,387 |
+| Growing depths from the observed exit count | `ResiduePressure.GrowingDepths` | 21 | 4,479 |
+| Finite height and visit-count inequality | `ResiduePressure.ValuationWindows` | 21 | 4,600 |
+| Uniform depth ranges from a height ceiling | `ResiduePressure.RecordDepth` | 22 | 4,944 |
+| Finite potential test for any bounded parity window and odd modulus | `ResiduePressure.WindowPotential` | 5 | 843 |
+| Equal-depth deadline and matching lower family | `ResiduePressure.Deadline` | 2 | 439 |
+| Height restriction on a least counterexample | `ResiduePressure.SmallerRoot` | 3 | 583 |
+| Exact finite descent and return tests | `ResiduePressure.ParityThreshold` | 4 | 582 |
+| Frequency restriction on an escaping orbit | `ResiduePressure.Frequency` | 7 | 1,244 |
 
 </details>
 

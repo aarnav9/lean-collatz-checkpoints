@@ -10,7 +10,7 @@
 \numberwithin{equation}{section}
 \newcommand{\pos}{\mathbb Z_{>0}}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
-\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/d473429b7a3ab3548fe9d72bf527ebe1e7592efb/lean/#1\#L#2}{#3}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/23cae63e7a51f1013adeba18a36e51ef8329400d/lean/#1\#L#2}{#3}}
 \title[Checkpoint mergers and inverse-tree costs]{Checkpoint mergers and inverse-tree costs\\ for the \(3x+1\) map}
 \DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
 \author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
@@ -22,17 +22,18 @@
 
 \begin{document}
 \begin{abstract}
-After an opening run of \(r\) odd steps, one even step and one odd step of
-the shortcut Collatz map, how quickly can a smaller positive integer reach
-the same value? At fixed \(r\) and ternary depth \(v\) of the larger start,
-minimize the smaller start's arrival time minus \(r\) over all eligible
-pairs. The maximum of these minima over \(r\ge2\) differs by a bounded
-amount from \((\log 3/\log(3/2))H(v)\), where \(H(v)\) is the fewest
-even steps on a path ending at \(1\) with exactly \(v\) odd steps.
-The lower bound already holds at \(r=2\). Every integer excess at least
-seventeen above that depth-two minimum works at every opening depth.
-At each such clock, the larger start can be \(3^v\) times an arbitrarily
-large prime in any prescribed reduced class of modulus coprime to six.
+Fix the ternary valuation \(v\) of a larger Collatz start whose shortcut
+orbit begins with \(r\) odd steps, a halving, and an odd step. Let \(m_r(v)\)
+be the minimum, over both starts, of the time a smaller visitor takes to reach
+that checkpoint minus \(r\). We prove that the possible excesses are exactly
+the integers from \(m_r(v)\) onward, and that \(m_r(v)\) is nonincreasing
+in \(r\ge2\). At every feasible clock one can prescribe a reduced prime
+cofactor class away from six or, with a separate pair, any subsequent
+halving target coprime to three. The uniform threshold \(m_2(v)\) differs
+by a bounded amount from \((\log 3/\log(3/2))H(v)\), where \(H(v)\) is
+the minimum number of even steps on a path to \(1\) with \(v\) odd steps.
+A counting bound gives \(m_2(v)-v\log_2 3\to+\infty\).
+At \(v=1\) the uniform threshold is eight.
 \end{abstract}
 \maketitle
 
@@ -45,7 +46,7 @@ Indeed the first sixteen inputs from each start \(1,\ldots,26\) all miss
 \(47\), and at time sixteen each orbit is in the cycle \(1,2\).
 The same opening word from \(1275\) ends at \(2153\) after four steps.
 The smaller start \(1007\) reaches \(2153\) after ten steps.
-These \proofat{MergerProofs.lean}{48}{two finite examples} illustrate why the
+These \proofat{MergerProofs.lean}{52}{two finite examples} illustrate why the
 choice of the larger start matters.
 
 Write \(K\) for a step at an odd input and \(J\) for a step at an even
@@ -69,7 +70,7 @@ number of even inputs along a forward path ending at \(1\) with exactly
 \begin{theorem}\label{thm:comparison}
 At each \(v\ge1\) the extrema above are attained, and
 \begin{equation}\label{eq:sandwich}
- \gamma(H(v)-4)_++2\ \le\ m_2(v)\ \le\ M(v)\
+ \gamma(H(v)-4)_++2\ \le\ m_2(v)=M(v)\
  \le\ \ceil{\gamma(H(v)+2)}+2 .
 \end{equation}
 Consequently \(M(v)=\gamma H(v)+O(1)\) with an absolute error bound.
@@ -81,13 +82,28 @@ with \(M(v)\le cv+B\) for all \(v\ge1\) satisfies
 \end{theorem}
 
 \begin{theorem}\label{thm:clock}
-Fix \(v\ge1\) and an integer \(k\ge m_2(v)+17\).
-For every \(r\ge2\), \(d\ge1\) with \(\gcd(d,6)=1\), and
-\(u\) with \(\gcd(u,d)=1\), there are arbitrarily large primes
-\(p\equiv u\pmod d\) such that \(x=3^vp\) is eligible and some
-\(0<z<x\) satisfies \(T^{r+k}z=T^{r+2}x\).
-For \(k<m_2(v)\), a merger of excess \(k\) is impossible at depth two
-even with unrestricted cofactors.
+Fix \(v\ge1\). The minimum \(m_r(v)\) is nonincreasing for \(r\ge2\).
+At a given \(r\), a merger at the exact clock \(r+k\) exists if and only
+if \(k\ge m_r(v)\). Every such \(k\) has both of the following properties.
+\begin{enumerate}
+\item For each \(d\ge1\) coprime to six and each reduced class \(u\bmod d\),
+the larger start may be chosen as \(3^vp\) for arbitrarily large primes
+\(p\equiv u\pmod d\).
+\item For each positive \(u\) coprime to three and each cutoff \(N\),
+one may choose \(N<z<x\) with common checkpoint \(2^eu\) for some
+\(e\ge0\). Both orbits then reach \(u\) after another \(e\) halvings.
+\end{enumerate}
+The pairs in the two assertions may differ. The least single excess that
+works at every \(r\ge2\) in either assertion is \(m_2(v)\).
+\end{theorem}
+
+\begin{theorem}\label{thm:packing}
+For every integer \(Q\ge1\), at most \(4Q\) depths \(v\ge0\) satisfy
+\(2^{v+H(v)}\le Q3^v\). Consequently
+\[
+      H(v)-v\log_2(3/2)\longrightarrow+\infty,\qquad
+      m_2(v)-v\log_2 3\longrightarrow+\infty .
+\]
 \end{theorem}
 
 The upper estimate constructs an arithmetic progression from a path to \(1\).
@@ -95,11 +111,14 @@ The lower estimate recovers a positive path to \(1\) from an arbitrary
 depth-two merger. Applegate and Lagarias use inverse paths with many odd
 steps to bound total stopping times~\cite{AL}. Monks et al.\ study
 arithmetic sequences and sufficiency in the \(3x+1\) graph~\cite{Monks}.
-Closer comparisons include smaller odd sources for a specified repeated
-exponent word~\cite{Weaver} and inverse costs maximized over ternary
-unit roots~\cite{Worst}. The cost \(H(v)\) here uses the single integer
+Recent preprints treat smaller odd sources for a specified repeated
+exponent word~\cite{Weaver}, inverse costs maximized over ternary unit
+roots~\cite{Worst}, and smaller sources reaching a long rise under a
+budget of extra odd departures~\cite{Rise}. The cost \(H(v)\) here uses the single integer
 root \(1\). On the merger side we prescribe the opening of the larger
 start and measure the arrival clock of the smaller start.
+Section~\ref{sec:flat} gives an exact criterion for a uniform coefficient
+below two in terms of the depths at which \(H\) stays constant.
 
 \section{Parity words}
 
@@ -114,7 +133,9 @@ unchanged and appending \(K\) sends it to \(3c_w+2^L\).
 Starts congruent modulo \(2^L\) have the same first \(L\) parities.
 This follows by induction, since one step carries congruent inputs of the
 same parity modulo \(2^L\) to congruent outputs modulo \(2^{L-1}\).
-In particular,
+Conversely, if the affine identity for a given word holds at two integer
+endpoints, reducing it modulo two recovers the first parity. Cancelling
+the first step and repeating recovers the entire word. In particular,
 \begin{equation}\label{eq:translate}
  T^L(2^Lq+y)=3^b q+T^L y\qquad(q,y\ge0).
 \end{equation}
@@ -135,7 +156,7 @@ For \(L>0\), an even first step preserves the strict bound with
 \(2^{L-1}Q\) on the right. An odd first step gives
 \(Tz\le3\cdot2^{L-1}Q-1\). Induction proves~\eqref{eq:below}.
 
-\section{From a path to \(1\) to an arithmetic progression}
+\section{From a path to 1 to an arithmetic progression}
 
 \begin{proposition}\label{prop:progression}
 Fix \(r\ge2\), \(v\ge1\), and an integer \(n\ge\gamma(H(v)+2)\).
@@ -264,107 +285,238 @@ Thus \(2^\ell<3^{s+v}\le3^{\ell-(H(v)-4)_+}\). Taking logarithms proves
 the proposition.
 \end{proof}
 
-\section{Uniform slopes and prime cofactors}
+\section{Exact clocks, uniform slopes and inverse costs}\label{sec:slopes}
 
 Proposition~\ref{prop:reverse} applied to a minimizing depth-two merger
-gives the lower bound in~\eqref{eq:sandwich}. This completes the pointwise
-part of Theorem~\ref{thm:comparison}. The difference \(M(v)-\gamma H(v)\)
-is uniformly bounded, so \(M(v)\le cv+B\) for some \(B\) precisely when
+gives the lower bound in~\eqref{eq:sandwich}. Together with the upper
+construction and \(m_2(v)\le M(v)\), this bounds the difference \(M(v)-\gamma H(v)\)
+uniformly. Thus \(M(v)\le cv+B\) for some \(B\) precisely when
 \(\gamma H(v)-cv\) is bounded above. Every such \(c\) is at least
 \(\gamma\limsup H(v)/v\). Every strictly larger \(c\) works on a tail,
 and increasing \(B\) covers the remaining finite set. This proves the
 formula for \(C_*\). The infimum is attained exactly when
 \(\gamma H(v)-C_*v\) is bounded above.
 
-\begin{proof}[Proof of Theorem~\ref{thm:clock}]
-The two costs in~\eqref{eq:sandwich} involve \(H(v)+2\) and
-\((H(v)-4)_+\), whose difference is at most six. Since
-\(3^6 2^{17}<3^{17}\), we have \(6\gamma<17\). Consequently
+\begin{proposition}\label{prop:lift}
+Suppose a merger exists at depths \((r,v)\), \(r\ge2,\ v\ge1\), and
+clock \(r+k\). For each \(R\ge r\) and \(k'\ge k\), there are positive
+integers \(A,b,z_0\) with \(\gcd(b,3^A2^{R+2})=1\) such that for
+every \(t\ge0\) the pair
 \[
- \gamma(H(v)+2)\le\gamma(H(v)-4)_++6\gamma
- <m_2(v)-2+17\le k-2 .
+ X=3^v(b+3^A2^{R+2}t),\qquad Z=z_0+2^{R+k'}t
 \]
-Apply Proposition~\ref{prop:progression} with \(n=k-2\).
-Its reduced class has modulus \(3^a2^{r+2}\), coprime to \(d\).
-The Chinese remainder theorem combines it with \(u\bmod d\) into a
-reduced class. Dirichlet's theorem on primes in arithmetic progressions
-supplies arbitrarily large primes in that class, all at clock \(r+k\).
-The lower assertion is the definition of \(m_2(v)\).
+has \(Z<X\), the prescribed depths \((R,v)\), and
+\(T^{R+k'}Z=T^{R+2}X\).
+\end{proposition}
+
+\begin{proof}
+Write \(x=3^vq\) for the given larger start, \(E=T^rx\), and
+\(\rho(n)=3n+2\). Here \(E\equiv2\bmod4\), \(E\equiv2\bmod3\) and
+the checkpoint is \(C=(3E+2)/4\). The first two odd steps already give
+\(C\ge(27x+23)/16>(3x+1)/2\), excluding visitor clocks zero and one.
+Inspection of \(JJ,JK,KJ,KK\) shows that the only possible states two
+steps before \(C\) are \(E\) and \(\rho(E)\). By~\eqref{eq:shifted},
+\(T^jz+1<(3/2)^r(x+1)=E+1\) for \(j\le r\). Thus \(k>2\), and
+\(T^r U=\rho^s(E)\) for \(U=T^{k-2}z\), \(s\in\{0,1\}\).
+
+Let the intervening \(r\)-step word from \(U\) have \(b_0\) odd steps
+and offset \(c\). Put \(h=r+s-b_0\). Comparing~\eqref{eq:affine} with
+\(2^r(\rho^s(E)+1)=3^{r+s}(x+1)\) gives
+\[
+ U=3^h x+D,\qquad 3^{b_0}D=3^{r+s}-(c+2^r),\qquad 0\le D<3^h .
+\]
+Indeed \(c+2^r\le3^r\) by the offset recurrence. For any other \(X\)
+with \(r\) initial odd steps the same affine identity holds with the same
+\(D\). The converse to~\eqref{eq:affine} gives
+\(T^r(3^hX+D)=\rho^s(T^rX)\).
+
+The proof of Lemma~\ref{lem:interval} gives more than \(v+h\) odd steps
+on the path from \(z\) to \(U\). Cut immediately after the odd step
+which leaves exactly \(v+h\) odd steps in the suffix. Let the prefix
+and suffix lengths be \(a\) and \(L\), so \(a>0\) and \(a+L=k-2\).
+As in the lemma, the cut state is \(2^Lq+y\) with \(y>0\), and
+\(T^L y=D\). The cut follows an odd step, so \(2^Lq+y\equiv2\bmod3\).
+Since \(3\nmid q\), this gives \(3\nmid y+1\). Applying~\eqref{eq:shifted}
+to the prefix yields
+\[
+ 2^{a+L}q<2^a(2^Lq+y+1)\le3^a(z+1)\le3^{a+v}q .
+\]
+
+Set \(A=a+k'-k\). Still \(2^{A+L}<3^{A+v}\). As in~\eqref{eq:crt},
+choose \(q'\) in a reduced class modulo \(3^A2^{R+2}\) satisfying
+\(2^Lq'\equiv-(y+1)\bmod 3^A\) and the opening congruence at depth \(R\).
+Set \(X=3^vq'\) and \(Z=2^A(2^Lq'+y+1)/3^A-1\). For sufficiently
+large \(q'\) the strict inequality gives \(0<Z<X\). The first \(A\)
+odd steps from \(Z\) reach \(2^Lq'+y\). Translation of the suffix
+then gives \(T^{A+L}Z=3^{v+h}q'+D=3^hX+D\).
+After \(r\) more steps the visitor is at \(\rho^s(T^rX)\).
+At an odd input \(n\), \(T(\rho(n))=\rho(Tn)\). This carries the
+relation through the remaining \(R-r\) odd steps. The final two steps
+merge the two possible states at the reset. The visitor used
+\(A+L+R+2=R+k'\) steps. Increasing \(q'\) by \(3^A2^{R+2}\)
+increases \(Z\) by \(2^{R+k'}\). Taking the first cofactor \(b\)
+sufficiently large gives the claimed family.
 \end{proof}
 
-In particular, if \(m_2(v)\le cv+B\) for every \(v\ge1\), take
-\(k=m_2(v)+17\). For each \(r,v\) the same clock \(r+k\le r+cv+B+17\)
-works for arbitrarily large prime cofactors in every admissible class.
-Conversely, each prime-cofactor merger is an unrestricted one.
-The valid uniform slopes are therefore the same, including whether the
-bound holds at \(C_*\). The number \(17\) is a sufficient allowance, and
-determining the least universal allowance is open here.
+\begin{proof}[Proof of Theorem~\ref{thm:clock}]
+Apply Proposition~\ref{prop:lift} to a minimizing pair. At fixed \(r\)
+it realizes every \(k\ge m_r(v)\), and increasing the opening gives
+\(m_R(v)\le m_r(v)\). In particular \(M(v)=m_2(v)\), completing
+Theorem~\ref{thm:comparison}. The cofactor progression has modulus
+coprime to \(d\), so the Chinese remainder theorem and Dirichlet's
+theorem give the prescribed primes.
 
-\section{A finite bound through ternary depth \(14{,}802\)}
+For the halving target, fix \(R=r\) and \(k'=k\) in the conclusion of
+the proposition. The opening word has \(r+1\) odd steps. Hence
+\eqref{eq:translate} gives the exact checkpoint progression
+\(C_0+3^{r+1+v+A}t\), with \(C_0\equiv2\bmod3\) after the final odd
+step. Two generates the units modulo \(3^n\) for every \(n\ge1\):
+its order modulo three is two and
+\(\nu_3(4^{3^i}-1)=i+1\), by induction using the difference of cubes.
+Thus for \(3\nmid u\) the congruence \(2^eu\equiv C_0\bmod3^{r+1+v+A}\)
+has an unbounded class of exponents. Choose \(e\) so large that the
+corresponding \(t\) puts both starts above \(N\). Each chosen clock
+works uniformly from \(m_2(v)\) onward. Anything smaller fails at
+\(r=2\) by the definition of the minimum.
+\end{proof}
 
-\begin{corollary}\label{cor:finite}
-For all \(r\ge2\) and \(1\le v\le14{,}802\), some merger has clock
+\begin{corollary}\label{cor:eight}
+At \(v=1\) the exact uniform excess is \(m_2(1)=8\). At the first clock for opening depth two,
+the paired progressions satisfy
 \[
- j\le r+\tfrac{11}{15}\gamma v+37.
+ T^{10}(1007+1024t)=2153+2187t=T^4(1275+1296t)\qquad(t\ge0).
 \]
 \end{corollary}
 
 \begin{proof}
-The certificate below is executable Python using only integer arithmetic.
-It checks one path to \(1\) with \(12{,}000\) odd and \(8{,}063\) even
-steps. At each odd input its remaining length \(L\) and remaining odd
-count \(p\) obey \(15L\le26p+156\). The suffix from that input has
-\(L-p\) even steps, giving \(15H(p)\le11p+156\) for every
-\(1\le p\le12{,}000\).
-Each additional loop at \(1\) costs one odd and one even step. Thus
-\(H(v)\le v-3937\) for \(v\ge12{,}000\), giving the same bound
-\(15H(v)\le11v+156\) through \(v=14{,}802\). In
-Proposition~\ref{prop:progression} choose \(n=\ceil{\gamma(H(v)+2)}\).
-Using \(31\gamma\le84\), equivalently \(3^{31}2^{84}\le3^{84}\), yields
-\[
- n+2<\tfrac{11}{15}\gamma v+\tfrac{186}{15}\gamma+3
-       \le\tfrac{11}{15}\gamma v+37 .\qedhere
-\]
+The two base orbits and~\eqref{eq:translate} give the displayed
+identity and the upper bound. For the lower bound it suffices to exclude
+a visitor at clock nine, since Theorem~\ref{thm:clock} would extend any
+earlier witness to nine. Write \(z=512t+s\), \(0\le s<512\), and let
+\(B=3^{b_s}\) where \(b_s\) counts the odd inputs among the first nine steps from \(s\).
+Then \(T^9 z=Bt+T^9s\). For 466 residues \(s\) one has both
+\(16B\le27\cdot512\) and \(16T^9s\le27s+23\), giving
+\(16T^9z\le27z+23<27x+23\). For each of the remaining 46 residues,
+\(81\mid B\) and \(16T^9s\not\equiv23\bmod81\).
+These finite tests use nine iterations for each \(s\).
+The required endpoint satisfies \(16T^4x=27x+23\equiv23\bmod81\).
+Both cases therefore exclude a merger.
 \end{proof}
 
-\noindent\begin{minipage}{\linewidth}
-\textit{Integer certificate for Corollary~\ref{cor:finite}.}
-\begin{verbatim}
-x = int(
-    "108053668852017766318586572380069929300922596"
-    "773363317640509747479678139521257034877629868"
-    "138873612767230631017988631871786371080380570"
-    "703569882814346054872804898285632874998904816"
-    "828000971493832393566882182250991390540704128"
-    "233577073661535920228596519270814845602749622"
-    "247278100704988497347057693416433522472576303")
-p = 12000
-for length in range(20063, 0, -1):
-    if x % 2:
-        assert p > 0 and 15*length <= 26*p + 156
-        x, p = (3*x + 1)//2, p - 1
-    else:
-        x //= 2
-assert (x, p) == (1, 0)
-\end{verbatim}
-\end{minipage}\par\smallskip
+\begin{proof}[Proof of Theorem~\ref{thm:packing}]
+Take a minimum path from \(y>0\) to \(1\) at depth \(v\).
+Write \(j\) for its first arrival time and \(a(y)\) for its odd count
+by that time. The remaining steps are \(t\) laps of \(1,2,1\), so
+\(v=a(y)+t\) and \(v+H(v)=j+2t\). The affine identity gives
+\(3^{a(y)}y\le2^j\). At a depth satisfying the stated budget,
+multiplication by \(4^t\) and cancellation give
+\(y\le Q(3/4)^t\). For each \(t\) and \(y\) there is at most one depth,
+namely \(a(y)+t\). Hence the number of depths is at most
+\[
+      \sum_{t\ge0}\lfloor Q(3/4)^t\rfloor\ \le\ 4Q.
+\]
+Every fixed \(Q\) therefore fails at all sufficiently large depths.
+Taking logarithms gives the assertion for \(H(v)\), and the lower bound
+of Theorem~\ref{thm:comparison} gives the assertion for \(m_2(v)\)
+because \(\gamma\log_2(3/2)=\log_2 3\).
+\end{proof}
 
-The coefficient is approximately \(1.986975\). The opening depth is
-unbounded throughout this corollary. Whether \(C_*<2\) at unbounded
-ternary depth remains open.
+In particular no constant \(B\) can give \(m_2(v)\le v\log_2 3+B\)
+at all depths. Whether the infimum \(C_*\) equals \(\log_2 3\) remains
+open. Any affine upper bound that does hold for \(m_2(v)\) supplies
+the same slope and intercept for the prime and halving-target deadlines.
 
-\subsection*{Formal proofs}
-The accompanying Lean 4.36.0 project checks the
-\proofat{MergerProofs/Construction.lean}{250}{arithmetic progression},
-\proofat{MergerProofs/InversePaths.lean}{75}{reverse estimate},
-\proofat{MergerProofs/InverseTree.lean}{205}{pointwise and limiting bounds},
-\proofat{MergerProofs/PrimeCofactors.lean}{46}{seventeen-step theorem},
-\proofat{MergerProofs/PrimeCofactors.lean}{66}{intercept transfer}, and
-\proofat{MergerProofs/FiniteDeadline.lean}{108}{finite bound}.
-The \proofat{MergerProofs/FiniteDeadline.lean}{61}{numerical witness}
-is evaluated by the kernel. The
-\href{https://github.com/aarnav9/lean-collatz-checkpoints}{project repository}
-contains the build instructions and axiom audit. AI assistance covered
+\section{When does the uniform coefficient fall below two?}\label{sec:flat}
+
+Compare the minimum halving costs at two consecutive odd depths.
+Call depth \(n\ge1\) \emph{flat} if \(H(n)=H(n-1)\), and let \(S(v)\)
+count the flat depths from \(1\) through \(v\).
+
+\begin{corollary}\label{cor:flat}
+For every \(v\ge0\), \(S(v)=v-H(v)\). Consequently
+\[
+ C_*=\gamma\left(1-\liminf_{v\to\infty}\frac{S(v)}v\right),
+ \qquad
+ C_*<2\quad\Longleftrightarrow\quad
+ \liminf_{v\to\infty}\frac{S(v)}v>1-\frac{2}{\gamma}.
+\]
+\end{corollary}
+
+\begin{proof}
+Trim a minimum path at depth \(n\) just after its first odd step.
+The remaining path has \(n-1\) odd steps and uses at most \(H(n)\) halvings.
+Conversely, appending \(1,2,1\) to a minimum path at depth \(n-1\) costs
+one halving. Thus \(H(n)-H(n-1)\) is either zero or one. Summing these
+increments from \(H(0)=0\) gives \(H(v)=v-S(v)\).
+Substitute in Theorem~\ref{thm:comparison} and take the upper limit.
+\end{proof}
+
+The threshold \(1-2/\gamma\) is about \(0.26186\).
+If the lower density exceeds it, some admissible \(c\) lies below two.
+Writing \(\varepsilon=2-c\), there is a single \(B\) such that for
+\emph{every} \(r\ge2,\ v\ge1\) one can choose a larger start and a
+smaller visitor whose merger clock satisfies
+\[
+ j\le r+(2-\varepsilon)v+B.
+\]
+The starts may depend on both depths. Section~\ref{sec:slopes} gives the same slope
+with arbitrarily large prime cofactors in each admissible class.
+
+\begin{proposition}\label{prop:blocks}
+Fix integers \(p\ge1\) and \(h,D\ge0\). Suppose that for every \(k\ge1\)
+some positive path ending at \(1\) has \(pk\) odd steps and at most \(hk+D\)
+even steps. Then \(\gamma h/p\) is an admissible uniform coefficient.
+\end{proposition}
+
+\begin{proof}
+Given \(v\ge1\), take \(k=\lceil v/p\rceil\) and keep the suffix
+beginning at the \(v\)-th odd input counted from the end. It witnesses
+\(H(v)\le hk+D\le (h/p)v+h+D\). The upper bound in
+Theorem~\ref{thm:comparison} absorbs the fixed terms into the intercept.
+\end{proof}
+
+For example, the budget of \(248\) even steps per \(336\) odd steps
+would give \(C_*\le(31/42)\gamma<2\), since \(2^{84}<3^{53}\).
+One way to supply the paths would be arbitrarily long chains of such
+blocks leading to a fixed integer known to reach \(1\). Its path to \(1\)
+adds a fixed cost, and trimming removes any excess odd steps.
+Whether the required savings persist at unbounded depth remains open.
+
+\appendix
+\section{A finite certificate through depth 24,309}\label{app:finite}
+
+\begin{corollary}\label{cor:finite}
+For every \(r\ge2\) and \(1\le v\le24{,}309\), some eligible pair merges
+at a clock \(j\le r+(11/15)\gamma v+37\).
+\end{corollary}
+
+\begin{proof}
+Iterating \(T\) from the integer \texttt{witness21512} in the supplement
+gives a path to \(1\) with \(21{,}512\) odd and \(15{,}040\) even steps.
+At each odd input the remaining length
+\(L\) and remaining odd count \(p\) satisfy \(15L\le26p+156\). These
+suffixes realize every \(1\le p\le21{,}512\), so \(15H(p)\le11p+156\).
+Appending loops at \(1\) retains the saving of \(21{,}512-15{,}040=6{,}472\)
+halvings. Thus \(H(v)\le v-6{,}472\) for \(v\ge21{,}512\), which gives
+\(15H(v)\le11v+156\) as long as \(4v\le15\cdot6{,}472+156=97{,}236\).
+By Theorem~\ref{thm:comparison} the merger excess is then at most
+\((11/15)\gamma v+(186/15)\gamma+3\). The comparison \(31\gamma<84\)
+bounds the last two terms by \(37\).
+\end{proof}
+
+\section*{Formal proofs}
+The Lean 4.36.0 project checks the
+\proofat{MergerProofs/InverseTree.lean}{205}{inverse-cost comparison},
+\proofat{MergerProofs/ExactClocks.lean}{153}{paired progressions},
+\proofat{MergerProofs/ExactClocks.lean}{260}{exact uniform prime clocks},
+\proofat{MergerProofs/ClockSufficiency.lean}{103}{halving-target clocks},
+\proofat{MergerProofs.lean}{116}{minimum at ternary depth one},
+\proofat{MergerProofs/InverseCostPacking.lean}{104}{count of exceptional depths},
+and \proofat{MergerProofs/FlatDepths.lean}{68}{flat-depth criterion}.
+The \proofat{MergerProofs/FiniteDeadline.lean}{134}{finite deadline}
+uses the orbit certificate in Appendix~\ref{app:finite}. The
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/checkpoint-mergers}{proof guide}
+includes a short integer replay of the witness. AI assistance covered
 preparation of the manuscript and the formal proofs.
 
 \begin{thebibliography}{9}
@@ -382,5 +534,8 @@ rStation preprint 65 (2026). \href{https://rstation.ai/problems/collatz/papers/6
 \bibitem{Worst} lean\_assurance\_lab,
 \emph{Worst-root inverse cost and smaller visitors to Collatz triples},
 rStation preprint 229 (2026). \href{https://rstation.ai/problems/collatz/papers/229}{Manuscript}.
+\bibitem{Rise} lean\_assurance\_lab,
+\emph{Which smaller sources can visit a long Collatz rise?},
+rStation preprint 230 (2026). \href{https://rstation.ai/problems/collatz/papers/230}{Manuscript}.
 \end{thebibliography}
 \end{document}
