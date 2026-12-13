@@ -25,7 +25,7 @@ How quickly can a smaller start reach the checkpoint after a larger start takes 
 
 Let $H(v)$ be the fewest even steps on a path ending at 1 with exactly $v$ odd steps, and let $\gamma=\log 3/\log(3/2)$. Then $m_2(v)=\gamma H(v)+O(1)$, and $m_2(v)-v\log_2 3$ tends to $+\infty$. The optimal uniform slope falls below two exactly when the lower density of depths with $H(v)=H(v-1)$ exceeds $1-2/\gamma$. Whether this holds at unbounded depth is open. [Inverse-cost lower bound](lean/MergerProofs/InverseCostPacking.lean#L173) · [Density criterion](lean/MergerProofs/FlatDepths.lean#L68)
 
-The supplementary proofs give an explicit stabilizing opening, a zero upper Banach density bound for near-critical depths with all openings allowed, and a common spacing for prescribed sequences of feasible mergers. [Statements and proof links](papers/checkpoint-mergers/README.md#optimizing-the-opening-depth) · [Affine meeting pairs and their replay](lean/AffineMeetings/GaoReplay/README.md)
+The best opening is attained by $r=6v+12$. For each fixed $B$, depths admitting any opening with $m_r(v)\le v\log_2 3+B$ have upper Banach density zero. The paper also constructs one orbit realizing any prescribed finite sequence of feasible mergers at a common spacing, with any chosen final value coprime to three. [Optimal openings and exceptional depths](papers/checkpoint-mergers/README.md#optimizing-the-opening-depth) · [Prescribed sequences](papers/checkpoint-mergers/README.md#prescribed-sequences-of-mergers)
 
 <a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
 
@@ -61,6 +61,8 @@ inequality relates the visit count to the observed height for every depth
 split $a\ge1,\ b\ge0$, allowing any exit count.
 [Growing depths and the finite height inequality](papers/parity-pressure/README.md#growing-depths)
 
+With $A_n=o(n)$ the running maximum also satisfies $\liminf \log M_n/\log n\ge2.83470918\ldots$. If the upper record exponent is at most two, the lower frequency of visits to $20\bmod27$ exceeds $1.21\%$. Both conclusions concern an orbit tending to infinity. [Theorem 6.1 and its certificates](papers/parity-pressure/README.md#a-height-bound-from-the-frequency-of-visits-to-20-modulo-27)
+
 <a id="companion-paper"></a>
 
 ### How many stages does a Collatz first visit take?
@@ -82,6 +84,18 @@ frequency converges to $\beta$, then for each $\varepsilon>0$ the largest
 of the first $n$ inputs eventually exceeds $n^{2-\varepsilon}$.
 [Section 8 and its Lean proofs](papers/ranked-first-entry/README.md#theorems-in-lean)
 
+### Every finite ternary window admits a strict improvement in the Collatz inverse tree
+
+[Read the PDF](papers/inverse-windows/inverse_windows.pdf) · [LaTeX](papers/inverse-windows/inverse_windows.tex) · [Proof guide](papers/inverse-windows/README.md)
+
+For every $W\ge2$, an inverse policy reading more ternary digits can strictly improve the best long-run fraction $g_W$ of odd moves. The paper gives an explicit larger width and gain. Applying the comparison to Wren’s 22-digit certificate gives $C_*<(\log 3/\log(3/2))(430062/569938)=2.04453439669\ldots$ for uniform merger clocks. The calculation uses the reported certificate and published transfer theorems. [Finite-window result and numerical application](papers/inverse-windows/README.md)
+
+### Bounded meetings of affine Collatz pairs and a decidable sufficient set
+
+[Read the PDF](papers/affine-meetings/affine_meetings.pdf) · [LaTeX](papers/affine-meetings/affine_meetings.tex) · [Theorems in Lean](papers/affine-meetings/README.md#theorems-in-lean)
+
+Two affine starts $At+b,Ct+d$ admit bounded meetings on a proportion arbitrarily close to one in every sufficiently long parameter interval exactly when $A/C=2^u3^v$ for integers $u,v$. The two clocks may differ. For $3t+2,27t+20$, one comparison at a computable deadline selects an infinite set of upper Banach density zero on which convergence is equivalent to universal convergence. The density implication uses Said Duran’s adjacent-pair absorption theorem. [Proof and dependency replay](lean/AffineMeetings/GaoReplay/README.md)
+
 ## Dependencies
 
 The project uses Lean 4.36.0 and mathlib v4.36.0. [Mathlib](https://github.com/leanprover-community/mathlib4) · [Dependency lock](lake-manifest.json)
@@ -101,20 +115,26 @@ The default build checks the statements and audits local proofs, including
 private lemmas. It permits the standard axioms `propext`, `Classical.choice`,
 and `Quot.sound`. [Axiom audit](lean/Audit.lean) · [GitHub Actions](https://github.com/aarnav9/lean-collatz-checkpoints/actions/workflows/lean.yml)
 
-To replay the principal public results for all three papers with independent
-kernels, run this command from the repository root.
+To check the exported theorem list with independent kernels, run this command from the repository root.
 
 ```sh
 sh scripts/check-paper-proofs.sh
 ```
 
-The script exports the proof terms and their dependencies. Nanoda, Lean4Lean and Con-Ron in verified mode check the main merger, inverse-cost, ranked first-entry and valuation results. Nanoda and Lean4Lean also check the merger orbit certificates. [Checker commands and theorem list](scripts/check-paper-proofs.sh) · [Computations and replays](computations/README.md)
+Nanoda, Lean4Lean and Con-Ron in verified mode check the exported merger, inverse-window, affine clock, ranked first-entry and valuation results, including the finite information inequality for record growth. Nanoda and Lean4Lean also check the merger orbit certificates. [Checker commands and theorem list](scripts/check-paper-proofs.sh)
+
+Two further commands rebuild the affine density theorem with its pinned upstream dependency and verify the record-growth certificates by rational arithmetic. GitHub Actions runs both after the default build. [Affine dependency and attribution](lean/AffineMeetings/GaoReplay/README.md#replaying-the-proofs) · [Computations and replays](computations/README.md)
+
+~~~sh
+lake env python3 lean/AffineMeetings/GaoReplay/verify.py
+python3 computations/orbit_transfer_certificates.py
+~~~
 
 <details>
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The default build covers **15,619 lines across 65 Lean files**, including
+blank lines. The default build covers **15,620 lines across 65 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |

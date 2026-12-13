@@ -49,6 +49,7 @@ distinct prefixes attaining that reference asymptotically.
 | Corollary 4.1, least counterexample | [Height at any visit](../../lean/ResiduePressure/SmallerRoot.lean#L98) · [Checkpoint by the deadline](../../lean/ResiduePressure/Targets.lean#L151) |
 | Theorem 5.1, finite height and visit counts | [Finite odd-step correction](../../lean/ResiduePressure/ValuationWindows.lean#L177) · [Finite inequality](../../lean/ResiduePressure/ValuationWindows.lean#L412) · [Test at any observation time](../../lean/ResiduePressure/ValuationWindows.lean#L450) |
 | Corollary 5.2, uniform depth test | [Allowed record excess](../../lean/ResiduePressure/RecordDepth.lean#L51) · [Explicit log-log range](../../lean/ResiduePressure/RecordDepth.lean#L206) · [Depth selected from time and height](../../lean/ResiduePressure/RecordDepth.lean#L241) |
+| Theorem 6.1, record growth from visits to 20 modulo 27 | [Lean finite inequality](../../lean/ResiduePressure/TransferPacking.lean#L271) · [Lean row certificate](../../lean/ResiduePressure/TransferPacking.lean#L230) · [Written limit argument](main.pdf#page=7) · [Exact numerical and spectral checks](../../computations/orbit_transfer_certificates.py) |
 | Section 5.1, conditional record exponent | [Transfer along an arbitrary integer direction](../../lean/ResiduePressure/GrowingDepths.lean#L286) · [Diagonal case](../../lean/ResiduePressure/GrowingDepths.lean#L354) · [Strict comparison with the entropy reference](../../lean/ResiduePressure/RecordDepth.lean#L300) |
 
 Lean states Theorem 2.1 as an equivalence for an integer deadline $h$.

@@ -1,5 +1,15 @@
 # Finite computations
 
+## Record growth and visits to 20 modulo 27
+
+Theorem 6.1 of the parity-window paper uses an 18-state matrix on the units modulo 27. For an orbit tending to infinity, zero visit frequency at 20 forces a lower record exponent of at least $2.83470918\ldots$. An upper record exponent of at most two forces a lower visit frequency above $0.0121$. [Manuscript and proof](../papers/parity-pressure/main.pdf#page=7) · [Lean finite inequality](../lean/ResiduePressure/TransferPacking.lean#L271)
+
+Run the following command from the repository root. It checks the rational matrix rows, enumerates the simple cycles for the determinant, isolates the positive root and bounds logarithms using rational intervals. It also checks three finite row certificates for decimal visits and computes the stationary mass at 20 under independent parity with odd probability $\log_3 2$. [Exact arithmetic script](orbit_transfer_certificates.py)
+
+~~~sh
+python3 computations/orbit_transfer_certificates.py
+~~~
+
 ## Merger deadlines
 
 For a larger start of opening depth $r$ and ternary depth $v$, let $j$ be the smaller visitor's arrival time. Each orbit below certifies a pair with $j\le r+(11/15)\gamma v+37$ for every $r\ge2$ and every $1\le v\le V$, where $\gamma=\log 3/\log(3/2)$. [Shorter certificate](../lean/MergerProofs/FiniteDeadline.lean#L108) · [Longer certificate](../lean/MergerProofs/FiniteDeadline.lean#L134)

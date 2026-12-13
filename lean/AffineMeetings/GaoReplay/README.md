@@ -1,5 +1,7 @@
 # Which checkpoint pairs still require a Collatz proof?
 
+[Affine-meetings paper (PDF)](../../../papers/affine-meetings/affine_meetings.pdf) · [Manuscript and theorem guide](../../../papers/affine-meetings/README.md)
+
 Write $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. One tick is one application of $T$. For each $t\ge0$, put $x_t=3t+2$ and $y_t=27t+20$. The repo's inverse-tree theorem says that all positive integers reach 1 if and only if convergence of $x_t$ implies convergence of $y_t$ for every $t$. [Inverse-tree criterion](../InverseGenerators.lean)
 
 ## A decidable set of upper Banach density zero

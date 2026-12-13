@@ -11,7 +11,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/84c876072a8d75b4db3a1337dd142b33c838e69c/lean/#1\#L#2}{#3}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/lean/#1\#L#2}{#3}}
 \title[Parity-window bounds for Collatz valuation targets]
   {Sharp parity-window bounds for visits\\to Collatz valuation targets}
 \DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
@@ -37,6 +37,9 @@ is \(d+1\). If an orbit tends to infinity and \(A_n=o(n)\), at least
 growing power \(6^{\lfloor n/(16(A_n+1))\rfloor}\) for all large \(n\).
 A second finite inequality bounds visits to any single valuation target
 in terms of the largest observed input, without a hypothesis on \(A_n\).
+On an escaping orbit with \(A_n=o(n)\), the lower record-growth exponent
+is at least \(2.834709\ldots\). If the upper record-growth exponent
+is at most two, the lower frequency of \(20\bmod27\) exceeds \(0.0121\).
 \end{abstract}
 \maketitle
 
@@ -499,6 +502,87 @@ The exponent is \(1.0546115\ldots\), strictly above the entropy reference
 remains an additional hypothesis. The preprint gives no numerical value for
 its power saving~\cite[Theorem~A]{compression}.
 
+\section{Record growth and the frequency of the exit class}\label{sec:transfer}
+
+\begin{theorem}\label{thm:record-exits}
+Suppose \(x_n\to\infty\). Let \(A_n\) count the inputs \(x_i\equiv20\bmod27\)
+for \(0\le i<n\), and let \(M_n=\max_{i<n}x_i\). Let \(s>1\) be the unique
+root of \(s^{-1}+s^{-2}+s^{-3}+s^{-4}+s^{-7}+s^{-10}=1\).
+With \(p=\log_3 2\) one has
+\begin{align*}
+ A_n=o(n)&\quad\Longrightarrow\quad
+   \liminf_{n\to\infty}\frac{\log M_n}{\log n}
+       \ge\frac{1}{(1-p)\log_2s}=2.83470918\ldots,\\
+ \limsup_{n\to\infty}\frac{\log M_n}{\log n}\le2
+   &\quad\Longrightarrow\quad \liminf_{n\to\infty} A_n/n>0.0121 .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+After the first odd input, all residues belong to the 18 units modulo 27.
+Removing this fixed initial segment preserves both exponents and frequencies.
+The even and odd transitions are \(r_E=14r\) and \(r_O=14(3r+1)\) modulo 27.
+Give the even edge weight 1 and the odd edge weight \(a\ge1\), dividing
+both by \(B\ge1\) when \(r=20\). Write \(W_B\) for the weighted matrix
+and choose \(z>0\), \(L>0\) with \(W_Bz\le Lz\) coordinatewise.
+Multiplying each edge weight from \(r\) to \(r'\) by \(z(r')/(Lz(r))\)
+gives row sums at most one. Thus the sum of all length-\(m\) word
+weights in this normalization is at most one from each state.
+
+For \(k\) successive blocks of length \(m\) starting at distinct
+integers below \(2^m\), the observed parity words are distinct.
+Their normalized weights sum to at most 18. Applying the
+arithmetic--geometric mean inequality and cancelling consecutive
+\(z\)-factors gives, for \(N=mk\) and \(s_N\) odd inputs,
+\[
+ k\log_2(k/18)+s_N\log_2 a-A_N\log_2 B
+ \le N\log_2 L+\log_2\!\bigl(z(r_0)/z(r_N)\bigr).
+\]
+Take a subsequence on which \(\log M_n/\log n\to u<\infty\) and
+\(A_n/n\to q\). Escape implies that the inputs are distinct, hence
+\(M_n\ge n\). With \(m=\lceil\log_2(M_n+1)\rceil\) and
+\(k=\lfloor n/m\rfloor\), we have \(N/n\to1\) and \((\log_2 k)/m\to1/u\).
+In the log-growth identity the mean odd-step correction
+\(\log(1+1/(3x_i))\) tends to zero, and
+\(\log x_N\le\log(2M_n)=o(n)\). Thus \(s_N/N\to p\). Division by \(N\)
+gives
+\begin{equation}\label{eq:transfer-rate}
+          1/u\le\log_2 L-p\log_2 a+q\log_2 B .
+\end{equation}
+
+For \(a=19/10\), \(B=512\), a positive vector satisfying
+\(W_B z\le(116/59)z\), indexed by the units in increasing order, is
+\[
+\begin{array}{rrrrrr}
+716662&511849&261348&436861&563828&154629\\
+716958&503147&1475&436278&564974&152377\\
+699555&1000&256921&402651&497723&22430
+\end{array}
+\]
+Each row inequality follows by substituting \(r_E,r_O\).
+If the upper exponent is at most two, choose a subsequence realizing the
+lower visit frequency and then one on which the exponent converges.
+Equation~\eqref{eq:transfer-rate} bounds that frequency below by
+\(\bigl(1/2-\log_2(116/59)+p\log_2(19/10)\bigr)/9>0.0121\).
+
+Now suppose \(A_n=o(n)\), so \(q=0\). For every \(L>\rho(W_B)\) a
+positive vector is furnished by \(z=(LI-W_B)^{-1}\mathbf 1\).
+Let \(L\downarrow\rho(W_B)\) and then \(B\to\infty\) in
+\eqref{eq:transfer-rate}. The spectral radius is continuous and the
+outgoing row of 20 vanishes in the limit. The surviving cyclic
+components are the odd self-loop at 26 and the component on
+\(\{1,2,4,7,8,11,14,17,19,22,23,25\}\). On the latter,
+expansion of the determinant over disjoint directed cycles gives
+\[
+ \det(\lambda I-W_\infty|_{\rm component})=
+ \lambda^{12}-a\sum_{j\in\{2,3,4,5,8,11\}}\lambda^{12-j}.
+\]
+The spectral radius of this component is its unique positive root.
+Taking \(a=s\) makes both component radii equal \(s\).
+Equation~\eqref{eq:transfer-rate} now gives the first bound on every
+subsequence with finite limiting exponent.
+\end{proof}
+
 \subsection*{Related work}
 Monks, Monks, Monks and Monks proved that every divergent orbit and every
 nontrivial cycle visits \(E\)~\cite[Theorem~6.4]{monks}. The two-step exit
@@ -512,6 +596,13 @@ logarithmic time~\cite[Theorem~1.1]{mazur}. Lau refined that count and
 extended it to prescribed positive targets coprime to three~\cite{lau}.
 
 \subsection*{Formal verification}
+For Theorem~\ref{thm:record-exits}, Lean checks the
+\proofat{ResiduePressure/TransferPacking.lean}{271}{finite information inequality}
+and the \proofat{ResiduePressure/TransferPacking.lean}{230}{rational row certificate}.
+The limiting and spectral arguments are given in
+Section~\ref{sec:transfer}. The
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/computations/orbit_transfer_certificates.py}{exact arithmetic replay}
+checks the determinant and the strict numerical inequalities.
 The public Lean project checks the
 \proofat{ResiduePressure/Targets.lean}{95}{deadline}, the
 \proofat{ResiduePressure/EvenWindows.lean}{125}{marked-run inequality},

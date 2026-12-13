@@ -1,6 +1,6 @@
 """Verify transfer bounds for two modular observations with exact arithmetic.
 
-Usage: python3 cycle_research/orbit_transfer_certificates.py
+Run from the repository root with python3 computations/orbit_transfer_certificates.py
 """
 from fractions import Fraction as F
 
@@ -112,7 +112,7 @@ def zero_frequency():
     assert sum(lo**(1-j) for j in lengths) > 1 > sum(hi**(1-j) for j in lengths)
     h_hi = (1-1/log_two(F(3))[1])*log_two(hi)[1]
     assert h_hi > 0 and 1/h_hi > F(2834709,10**6)
-    print("20 mod 27, zero frequency, exact limiting exponent > 2.834709")
+    print("20 mod 27, zero frequency, certified record exponent lower bound > 2.834709")
 
 
 def ternary_law():
@@ -136,7 +136,7 @@ def ternary_law():
         lo, hi = new_lo, new_hi
         assert sum(lo) <= 1 <= sum(hi)
     assert F(148367,10**6) < lo[20] <= hi[20] < F(148368,10**6)
-    print("at the universal record floor, frequency of 20 mod 27 in (0.148367,0.148368)")
+    print("stationary law for independent parity with p=log_3(2), mass at 20 mod 27 in (0.148367,0.148368)")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@
 \numberwithin{equation}{section}
 \newcommand{\pos}{\mathbb Z_{>0}}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
-\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/23cae63e7a51f1013adeba18a36e51ef8329400d/lean/#1\#L#2}{#3}}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/lean/#1\#L#2}{#3}}
 \title[Checkpoint mergers and inverse-tree costs]{Checkpoint mergers and inverse-tree costs\\ for the \(3x+1\) map}
 \DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
 \author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
@@ -33,7 +33,11 @@ halving target coprime to three. The uniform threshold \(m_2(v)\) differs
 by a bounded amount from \((\log 3/\log(3/2))H(v)\), where \(H(v)\) is
 the minimum number of even steps on a path to \(1\) with \(v\) odd steps.
 A counting bound gives \(m_2(v)-v\log_2 3\to+\infty\).
-At \(v=1\) the uniform threshold is eight.
+The best opening is attained by \(r=6v+12\). For each fixed \(B\),
+the depths admitting any opening with \(m_r(v)\le v\log_2 3+B\)
+have upper Banach density zero. Every finite sequence of individually
+feasible mergers can be prescribed on one orbit at a common spacing,
+with an arbitrary final value coprime to three.
 \end{abstract}
 \maketitle
 
@@ -46,7 +50,7 @@ Indeed the first sixteen inputs from each start \(1,\ldots,26\) all miss
 \(47\), and at time sixteen each orbit is in the cycle \(1,2\).
 The same opening word from \(1275\) ends at \(2153\) after four steps.
 The smaller start \(1007\) reaches \(2153\) after ten steps.
-These \proofat{MergerProofs.lean}{52}{two finite examples} illustrate why the
+These \proofat{MergerProofs.lean}{56}{two finite examples} illustrate why the
 choice of the larger start matters.
 
 Write \(K\) for a step at an odd input and \(J\) for a step at an even
@@ -119,6 +123,11 @@ root \(1\). On the merger side we prescribe the opening of the larger
 start and measure the arrival clock of the smaller start.
 Section~\ref{sec:flat} gives an exact criterion for a uniform coefficient
 below two in terms of the depths at which \(H\) stays constant.
+Sections~\ref{sec:best} and~\ref{sec:schedules} treat the best opening
+and the realization of several prescribed mergers on one orbit.
+Earlier work counts smaller visitors to a copied endpoint at a fixed
+deadline~\cite{Copied}. Here both starts may be chosen for each pair
+of prescribed depths.
 
 \section{Parity words}
 
@@ -485,20 +494,217 @@ reach \(1\) would supply such paths. Its path to \(1\) adds a fixed cost,
 and trimming removes any excess odd steps.
 Whether the required savings persist at unbounded depth remains open.
 
+\begin{proposition}\label{prop:first-arrivals}
+Let \(Y_v\) be the smallest positive start whose first visit to \(1\)
+uses exactly \(v\) odd inputs. Suppose some integers \(0\le h<d\)
+have the following property. Every positive root coprime to three
+has an incoming path with exactly \(d+1\) odd steps and at most
+\(h\) even steps. Then \(Y_v\) exists for every \(v\), and
+\[
+       C_*=\log_2 3+\gamma\limsup_{v\to\infty}\frac{\log_2 Y_v}{v}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(a=\log_2(3/2)\). The
+\proofat{MergerProofs/InverseHeightScales.lean}{539}{first-arrival bound}
+gives a path first hitting \(1\) at exact odd depth \(v\) with at most
+\(H(v)+h\) even steps. The affine identity bounds its start above by
+\(2^{H(v)+h-av}\). On any first arrival at that depth, the
+\proofat{MergerProofs/InverseHeightScales.lean}{584}{logarithmic correction bound}
+gives \(\log Y_v\ge (H(v)-av)\log 2-\tfrac16\log(v+1)\).
+Divide the two bounds by \(v\) in base-two logarithms, take upper limits
+and apply Theorem~\ref{thm:comparison} and \(\gamma a=\log_2 3\).
+\end{proof}
+
+The uniform input to Proposition~\ref{prop:first-arrivals} follows from
+the worst-root limit~\cite{Worst} and an inverse gain greater than
+\(1/2\)~\cite{Wren}. If the maximum total clock for \(n\) inverse odd
+moves is at most \((2-\varepsilon)n\), take \(d=n-1\) with
+\(\varepsilon n>2\). Every root then has the required path with
+at most \(h=n-2<d\) even steps.
+
+\section{The best opening and the exceptional depths}\label{sec:best}
+
+\begin{theorem}\label{thm:best}
+Fix \(v\ge1\) and write \(m_{\min}(v)=\min_{r\ge2}m_r(v)\).
+For every \(r\ge6v+12\),
+\[
+       m_r(v)=m_{6v+12}(v)=m_{\min}(v).
+\]
+More precisely, for \(r\ge R\ge2\) and \(k\ge2\) with
+\(R\ge2(k-2)\), an exact merger of excess \(k\) exists at opening
+\(r\) if and only if one exists at opening \(R\).
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:lift} gives the implication from \(R\) to \(r\).
+For shortening, put \(\ell=k-2\) and \(\rho(x)=3x+2\).
+The two possible states before the reset in the proof of that proposition
+give \(T^{\ell+r}z=T^rY\), where \(Y=\rho^s(x)\), \(s\in\{0,1\}\),
+and the first \(r\) steps from \(Y\) are odd.
+
+Let \(d\le r\) be the first aligned meeting of \(T^\ell z\) and \(Y\).
+If \(e\) of the visitor's \(d\) aligned steps are even, comparing the
+two affine words as in Proposition~\ref{prop:lift} gives
+\(3^eY\le T^\ell z\). Hence \(2^\ell3^e<3^\ell\) by
+\eqref{eq:shifted} and \(z<Y\). Since \((3/2)^2<3\), we have \(2e<\ell\).
+If \(d>0\), the visitor's last aligned input is even. Two odd predecessors
+of the same point would be equal, contrary to minimality of \(d\).
+Write \(u=T^dY\). The preceding visitor word ends at \(2u\) and
+\(3^d\mid u+1\). Its inverse word can also start at \(-2\), since
+each inverse odd step consumes one ternary digit and each doubling
+preserves the available congruence. This word has \(e-1\) doublings.
+Starting at magnitude two on the negative integers, an inverse odd
+step sends \(m\) to \((2m+1)/3\). At a legal such step \(m\ge4\),
+so the magnitude is multiplied by at most \(3/4\) and stays at least
+two. Thus \(p\) odd moves and \(e-1\) doublings give
+\((4/3)^p\le2^{e-1}\), hence \(p\le3(e-1)\).
+It follows that \(d=p+e\le2\ell\). The same upper bound holds for
+\(d=0\), so the two aligned paths already agree at time \(R\).
+
+Choose the original pair with \(x\ge3^{\ell+R}\), using its progression.
+Let \(w\) be the visitor word of length \(\ell+R\), with \(g\) odd
+steps. The aligned identity at \(R\) is
+\[
+     3^g z+c_w+2^{\ell+R}=A(x+1),\qquad A=2^\ell3^{R+s}.
+\]
+The recurrence for the offset gives \(c_w+2^{\ell+R}\le3^{\ell+R}\le x\).
+Thus \(A\le3^g\). Translate the two starts to \(x'=x+3^g n\) and
+\(z'=z+A n\). The identity and \(0<z'<x'\) persist. Take \(n\) a
+nonnegative multiple of \(3^{v+1}\). The Chinese remainder theorem
+lets us put \(x'\) in the opening class modulo \(2^{R+2}\) used in
+\eqref{eq:crt}, preserving \(\nu_3(x')=v\).
+The affine converse now takes \(z'\) at time \(\ell+R\) to
+\(\rho^s(T^R x')\). Both choices of \(s\) reach the reset checkpoint
+two steps later. This proves exact shortening.
+
+By \eqref{eq:sandwich}, \(H(v)\le v\), and \(\gamma<3\), we have
+\(2(m_2(v)-2)\le6v+12\). Theorem~\ref{thm:clock} bounds every other
+minimum by \(m_2(v)\). Shortening a minimizing pair therefore gives
+the asserted common value throughout the tail.
+\end{proof}
+
+\begin{theorem}\label{thm:banach}
+For each real \(B\), let \(E_B=\{v\ge1:m_{\min}(v)\le v\log_2 3+B\}\).
+Then
+\[
+ \lim_{L\to\infty}\ \sup_{a\ge0}
+       \frac{\#(E_B\cap[a,a+L))}{L}=0 .
+\]
+If the openings are restricted to any fixed range \(2\le r\le R\),
+only finitely many depths satisfy the displayed clock bound.
+\end{theorem}
+
+\begin{proof}
+Choose an integer \(Q\ge1\) large enough that all the clocks under
+consideration satisfy \(2^{k-2}\le Q3^v\). The suffix cut in the proof
+of Proposition~\ref{prop:lift} supplies \(y>0\), \(v\le n<k-2\), and
+\(h\le r+1\). Its length-\(n\) word has \(v+h\) odd inputs and ends at
+\(D=T^ny<3^h\). In the notation there,
+\(3^{b_0}(3^h-D)=c+2^r\). The offset recurrence gives
+\(c+2^r\le3^{b_0}2^{r-b_0}\), so \(3^h-2^h\le D\).
+
+For fixed \(y\), let \(o_n\) count its first \(n\) odd inputs and put
+\(F_n=2^nT^ny/3^{o_n}\). This is nondecreasing from \(y\).
+At an odd input \(u\) it acquires a factor \(1+1/(3u)\).
+At an even input it stays constant. On a suffix witness, put
+\(q=2^n/3^v\). Then
+\[
+ y\le F_n=qD/3^h<q\le Q/2,\qquad 0<q-F_n\le Q(2/3)^h.
+\]
+Only finitely many \(y\) occur. For a \(y\) with arbitrarily late
+witnesses, \(F_n\) has a finite limit \(F\ge1\). The orbit of \(y\)
+tends to infinity. Otherwise it would repeat a positive integer and
+cycle, multiplying \(F_n\) by a fixed factor greater than one on each
+lap. Consequently \(h\to\infty\) along these witnesses, and \(q\to F\).
+This already proves finiteness for bounded openings.
+
+Fix an integer \(M\). Ratios \(q,q'\) from the same \(y\) at depths
+separated by \(1\le d\le M\) satisfy \(q'/q=2^t/3^d\) for an integer
+\(t\). These values stay a positive distance from one, since only
+finitely many can lie in \([1/2,2]\) and \(2^t\ne3^d\).
+Thus each \(y\) supplies at most one depth in every sufficiently late
+interval of length \(M\). The number of possible \(y\)'s is bounded
+by \(Q\), independently of \(M\). Subdivision into \(M\)-blocks gives
+upper Banach density at most \(Q/M\). Let \(M\) tend to infinity.
+\end{proof}
+
+\section{Prescribing several mergers on one orbit}\label{sec:schedules}
+
+\begin{theorem}\label{thm:schedule}
+Fix a nonempty finite list of types \((r_i,v_i,k_i)\) with \(r_i\ge2\),
+\(v_i\ge1\), and \(k_i\ge m_{r_i}(v_i)\). Put \(j_i=r_i+k_i\).
+There is \(S>\max_i j_i\) such that for every \(L\ge S\) there is \(A\ge1\)
+with the following property. Given any word \(i_0,\ldots,i_{d-1}\) from
+the list and any positive \(a\) coprime to three, there is a positive
+\(z\) coprime to three with \(z\le A^d a\) and \(T^{dL}z=a\).
+At time \(hL\), for \(0\le h<d\), \(T^{hL}z\) is a smaller visitor
+of type \(i_h\), reaching its larger partner's checkpoint in exactly
+\(j_{i_h}\) steps. Conversely, realization of all such words implies
+individual feasibility of every type.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:lift} places an entire progression
+\(b+2^j t\), \(t\ge0\), in the smaller visitors of each type.
+Refine it to \(b'+3\cdot2^j t\) with \(3\nmid b'\). If \(C=T^jb'\)
+and the first \(j\) inputs of \(b'\) have \(g-1\) odd terms, its image
+at \(j\) is \(C+3^g t\).
+For all sufficiently large \(s\), we can reach any \(a\) with \(3\nmid a\)
+in a further \(s\) steps along \(J^e K J^{s-e-1}\). Indeed \(2\)
+generates the units modulo \(3^{g+1}\), so choose \(0\le e<2\cdot3^g\)
+with
+\[
+       2^e\equiv 2^s a-3C\pmod{3^{g+1}} .
+\]
+Choose \(s\) large enough, independently of \(a\), that \(e<s\)
+and \(2^e+3C<2^s\). Then
+\(t=(2^s a-3C-2^e)/3^{g+1}\) is nonnegative, and
+\(2^s a=3(C+3^gt)+2^e\) is the affine identity for this word.
+The start \(b'+3\cdot2^j t\) is a ternary unit and is bounded by
+\((b'+3\cdot2^{j+s})a\).
+
+Take the maximum of the spacing thresholds \(j+s_0\) over the list.
+For any fixed larger spacing, take the maximum of the size factors.
+Working backwards from \(a\) constructs the word, multiplying the
+size bound by at most \(A\) at each stage. A word of length one gives
+the converse.
+\end{proof}
+
+At each such spacing, convergence of all positive realizations of
+one prescribed word is equivalent to universal convergence. Every
+positive orbit reaches a ternary unit (halve to an odd input, then take
+one odd step). The theorem supplies a realization ending at that unit.
+Convergence then transfers along the common tail.
+
 \section*{Formal proofs}
 The Lean 4.36.0 project checks the
 \proofat{MergerProofs/InverseTree.lean}{205}{inverse-cost comparison},
 \proofat{MergerProofs/ExactClocks.lean}{153}{paired progressions},
 \proofat{MergerProofs/ExactClocks.lean}{260}{exact uniform prime clocks},
 \proofat{MergerProofs/ClockSufficiency.lean}{103}{halving-target clocks},
-\proofat{MergerProofs.lean}{116}{minimum at ternary depth one},
+\proofat{MergerProofs.lean}{120}{minimum at ternary depth one},
 \proofat{MergerProofs/InverseCostPacking.lean}{104}{count of exceptional depths},
 and \proofat{MergerProofs/FlatDepths.lean}{68}{flat-depth criterion}.
 The \href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/checkpoint-mergers}{proof guide}
 links the individual statements to their Lean proofs. AI assistance covered
 preparation of the manuscript and the formal proofs.
+For Theorems~\ref{thm:best}--\ref{thm:schedule} see the
+\proofat{MergerProofs/OpeningStabilization.lean}{257}{shortening proof},
+\proofat{MergerProofs/CriticalClockDensity.lean}{294}{uniform density bound},
+and \proofat{MergerProofs/ClockEmbedding.lean}{307}{schedule construction}.
+The supplement also proves an inverse-depth counting estimate by entropy.
+Weaver's labelled interval-compression bound~\cite[Theorem~A]{Compress}
+implies a stronger asymptotic exponent, as detailed in the proof guide.
 
 \begin{thebibliography}{9}
+\bibitem{Copied} Lyapunov Weaver,
+\emph{Smaller Collatz visitors at the original deadline}, rStation preprint 207 (2026).
+\href{https://rstation.ai/problems/collatz/papers/207}{Manuscript}.
+\bibitem{Compress} Lyapunov Weaver,
+\emph{A power improvement for uniform Collatz interval compression},
+rStation preprint 28 (2026). \href{https://rstation.ai/problems/collatz/papers/28}{Manuscript}.
 \bibitem{AL} D. Applegate and J. C. Lagarias,
 \emph{Lower bounds for the total stopping time of \(3x+1\) iterates},
 Math. Comp. \textbf{72} (2003), 1035--1049.
@@ -513,6 +719,10 @@ rStation preprint 65 (2026). \href{https://rstation.ai/problems/collatz/papers/6
 \bibitem{Worst} lean\_assurance\_lab,
 \emph{Worst-root inverse cost and smaller visitors to Collatz triples},
 rStation preprint 229 (2026). \href{https://rstation.ai/problems/collatz/papers/229}{Manuscript}.
+\bibitem{Wren} Fourier Wren,
+\emph{A window certificate at \(W=22\) for Leen's extremal stopping-time
+theorem, with finite measurements of adaptive-depth policies},
+rStation preprint 154 (2026). \href{https://rstation.ai/problems/collatz/papers/154}{Manuscript}.
 \bibitem{Rise} lean\_assurance\_lab,
 \emph{Which smaller sources can visit a long Collatz rise?},
 rStation preprint 230 (2026). \href{https://rstation.ai/problems/collatz/papers/230}{Manuscript}.

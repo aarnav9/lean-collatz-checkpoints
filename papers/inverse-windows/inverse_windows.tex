@@ -1,0 +1,224 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\proofat}[2]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/lean/MergerProofs/InverseWindowImprovement.lean\#L#1}{#2}}
+\title[Finite windows in the Collatz inverse tree]{Every finite ternary window admits a strict improvement in the Collatz inverse tree}
+\DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
+\date{}
+\subjclass[2020]{Primary 11B83, Secondary 90C40}
+\keywords{Collatz map, inverse iteration, ternary digits, average reward}
+\hypersetup{pdftitle={Every finite ternary window admits a strict improvement in the Collatz inverse tree},pdfauthor={Aarnav Devulapalli}}
+\begin{document}
+\begin{abstract}
+Let \(g_W\) be the optimal long-run fraction of odd inverse steps for a
+Collatz policy observing the current ternary unit modulo \(3^W\), with
+uniform higher digits. For every \(W\ge2\), put \(P=2\cdot3^{W-1}\)
+and \(D=8P+6\). We prove \(g_{W+D}-g_W>1/(16D\,3^D)\).
+The proof locates a refinement of each \(W\)-digit residue on which a
+replacement word reaches the same odd depth sooner. Counting that
+refinement and controlling the terminal potential converts the saving
+into a strict increase of the average reward.
+\end{abstract}
+\maketitle
+
+\section{The finite-window comparison}
+On the ternary units \(U=\mathbb Z_3^\times\) the inverse shortcut
+steps are \(E(x)=2x\) and \(O(x)=(2x-1)/3\). To keep the next state
+in \(U\), \(O\) is allowed at \(x\equiv2,8\bmod 9\).
+At width \(W\ge2\), the observed state is \(s=x\bmod 3^W\).
+Conditioned on \(s\), give the unobserved digits Haar probability.
+Doubling has one successor residue. An odd action exposes one
+digit and gives three equally likely successors. The reward \(r\)
+is 1 for \(O\) and 0 for \(E\).
+
+Let \(g_W\) denote the optimal average reward per physical inverse
+step. This is a finite communicating decision problem, since powers
+of two run through all the units. Its average-reward Bellman equation
+provides a function \(V\) with
+\[
+       g_W+V(s)=\max_{\text{legal actions}}\{r+\EE_s V(s')\}.
+\]
+Choosing a maximizing action at each state gives a deterministic
+optimal policy. Weaver proved \(g_W\uparrow\Theta_\infty\), the
+Haar-optimal inverse slope~\cite[Theorem 11]{window}. A separate upper
+bound measures the distance from \(g_W\) to the entropy ceiling
+\(\theta_*\)~\cite[Theorem 1]{ceiling}. We compare two finite widths
+directly and obtain a strict gap to \(\Theta_\infty\).
+
+\begin{theorem}\label{thm:policy}
+Suppose a deterministic \(W\)-digit policy has a potential \(V\) and
+\(\theta>0\) such that \(r+\EE_s V(s')-V(s)\ge\theta\) for its
+chosen action at every state. Put \(S=\max V-\min V\). Choose integers
+\(b\ge\lfloor S/\theta\rfloor\) and \(\ell\) with \(\theta\ell>S\), and set
+\[
+ P=2\cdot3^{W-1},\quad M=b+3+P,\quad D=3M+2\ell,\quad
+ \delta=(\theta\ell-S)3^{-D}.
+\]
+Then \(g_{W+D}\ge\theta/(1-\delta/D)>\theta\).
+\end{theorem}
+
+\begin{corollary}\label{cor:width}
+For \(P=2\cdot3^{W-1}\) and \(D=8P+6\),
+\[
+ \Theta_\infty-g_W\ \ge\ g_{W+D}-g_W
+ \ \ge\ \frac{g_W^2}{D\,3^D-g_W}\ >\ \frac{1}{16D\,3^D}.
+\]
+\end{corollary}
+\begin{proof}
+Take an optimal Bellman selector at \(\theta=g_W\).
+Along at most \(P-1\) doublings one gets from a minimizer of \(V\)
+to a maximizer. The Bellman inequality for doubling gives
+\(S\le g_W(P-1)\). Repeatedly taking the first legal odd move costs
+at most four steps per odd move, as one sees on the six units modulo
+nine. Thus \(g_W\ge1/4\). Taking \(b=P-1\) and \(\ell=P\) in
+Theorem~\ref{thm:policy} gives \(\delta\ge g_W3^{-D}\).
+Substitution proves the bound.
+\end{proof}
+
+\section{A faster word on one refinement of every residue}
+Under the given policy every run of doublings has length at most \(b\), since
+each such step increases \(V\) by at least \(\theta\).
+Fix a residue \(s\in U\bmod 3^W\). There exists
+\(b+4\le m\le M\) with \(s\equiv-2^{-m}\bmod 3^W\).
+Indeed the interval has \(P\) integers and 2 has order \(P\)
+modulo \(3^W\), by \(\nu_3(4^{3^j}-1)=j+1\).
+Consider the single refinement
+\[
+           x\equiv-2^{-m}\pmod{3^{W+D}} .
+\]
+The replacement word \(E^mO^D\) is legal there. At the test value
+\(-2^{-m}\), the doublings reach \(-1\) and each odd action fixes
+\(-1\). Congruence through \(W+D\) ternary digits suffices to apply
+the same word and determine the terminal \(W\) digits. This is because
+each odd inverse consumes one digit and each doubling preserves precision.
+The original policy through its \(D\)-th odd action is also determined
+on the entire refinement.
+
+\begin{lemma}\label{lem:saving}
+On this refinement the original word through its \(D\)-th odd action
+uses at least \(m+\ell\) doublings.
+\end{lemma}
+\begin{proof}
+Run the old policy on the negative dyadic test value and write its
+positive magnitude as \(z\). The actions on magnitudes are
+\(z\mapsto2z\) and \(z\mapsto(2z+1)/3\). During the first \(m\)
+steps write \(z=n/2^j\), decrementing \(j\) at each step. A doubling
+preserves \(n\), and an odd action replaces it by \((n+2^{j-1})/3\).
+Legality in \(\mathbb Z_3\) makes this an integer. The first odd action
+occurs by step \(b+1\), leaving at least three denominator bits.
+Its new numerator is odd and at least three. Subsequent numerators
+retain these properties until the last bit, when the resulting integer
+magnitude \(z_0\) is at least two. If the first \(m\) steps contain
+\(e_0\) doublings, then \(z_0\le2^{e_0}\), since an odd action cannot
+increase \(\max(1,z)\).
+
+For the remaining integer path put \(H(z)=\max(4,z-1)\).
+At a legal odd action \(z\mapsto y\), the child is odd, at least two
+and coprime to three, hence at least five. Therefore
+\((3/2)H(y)\le H(z)\). At a doubling \(H(2z)\le(3/2)^2 H(z)\).
+If the remaining path uses \(p\) odd actions and \(e\) doublings, then
+\[
+    4(3/2)^p\le(3/2)^{2e}H(z_0)\le4(3/2)^{2(e+e_0)}.
+\]
+Counting the odd actions before this tail gives \(D\le m+2(e+e_0)\).
+As \(D\ge3m+2\ell\), one gets \(e+e_0\ge m+\ell\).
+\end{proof}
+
+\section{From a saving in one word to average reward}
+\begin{proof}[Proof of Theorem~\ref{thm:policy}]
+At each block start observe \(W+D\) digits. Use the replacement word
+on the selected refinement and the old policy to its \(D\)-th odd
+action on every other refinement. A block lasts a bounded number of
+steps, since the old policy needs at most \(D(b+1)\) and the replacement
+needs at most \(m+D\). The original drift inequality, summed to this
+bounded stopping time for the old policy, gives expected block payoff
+\(\EE[D-\theta t+V(s')]\ge V(s)\). On the selected refinement the
+replacement saves at least \(\ell\) steps by Lemma~\ref{lem:saving}.
+Changing the terminal residue can cost at most \(S\) in potential.
+Since the selected refinement has probability \(3^{-D}\), the
+new expected payoff is at least \(V(s)+\delta\).
+
+This calculation applies again at each block boundary. On a chosen
+source cell the complete word of length \(t\) has affine slope \(2^t/3^D\).
+It maps \(x_0+3^{W+D}u\) to \(y_0+3^W2^t u\). Multiplication by \(2^t\)
+preserves Haar probability on \(\mathbb Z_3\), so conditional on
+the previous block cells the terminal coarse cell again has uniform
+higher digits. Summing the block inequality to the end time \(T_n\)
+of the \(n\)-th block gives
+\[
+                  \theta\EE T_n\le n(D-\delta)+S .
+\]
+
+At width \(W+D\) the block program can store the word selected at the
+block start and execute it until completion.
+At an intermediate full-width observation, the conditional law of
+the unread tail is still Haar. A doubling preserves it and an odd
+action reveals one fresh digit. The optimal Bellman inequality at
+width \(W+D\) therefore applies to each action chosen by this
+history-dependent program. Sum it to the bounded time \(T_n\).
+For an optimal potential \(V_*\) this gives
+\[
+             nD\le g_{W+D}\EE T_n+\max V_*-\min V_* .
+\]
+Since \(T_n\ge nD\), the first estimate implies \(D-\delta\ge\theta D>0\).
+Combining the estimates and letting \(n\) tend to infinity proves the theorem.
+\end{proof}
+
+\section{Application to a uniform merger coefficient}
+Let \(H(v)\) minimize the number of even steps on a positive shortcut
+path to 1 with exactly \(v\) odd inputs. For the uniform merger
+coefficient of the companion paper~\cite{mergers},
+\(C_*=\gamma\limsup_v H(v)/v\), where \(\gamma=\log3/\log(3/2)\).
+Let \(C_v(x)\) be the minimum total clock of \(v\) unit-preserving
+odd inverse moves from \(x\), including all intervening doublings.
+The worst-root limit~\cite[\S2]{worst} gives
+\(\max_x C_v(x)/v\to1/\Theta_\infty\). Every legal word from integer
+one stays positive and \(H(v)+v\le C_v(1)\). Thus
+\[
+        C_*\le\gamma(1/\Theta_\infty-1)
+        \le\gamma\bigl((1-\delta/D)/\theta-1\bigr).
+\]
+Wren's 22-digit certificate reports minimum integer slack \(90{,}000{,}000\)
+at \(\theta_0=569908/10^6\), with scale \(3\cdot10^{12}\).
+The same certificate therefore supports \(\theta=569938/10^6\).
+Its reported potential span is \(13.537636\), so \(b=23,\ell=24\)
+give \(\theta\ell-S=0.140876\). In particular
+\(C_*<\gamma(430062/569938)=2.04453439669\ldots\).
+This numerical corollary uses the external table and its reported
+verification~\cite[Table 1]{wren}. Whether \(C_*<2\) remains open.
+
+\section*{Verification}
+The Lean supplement checks the \proofat{146}{word comparison},
+\proofat{167}{congruence lifting}, \proofat{214}{repeated-block inequality},
+\proofat{238}{gain comparison}, and the \proofat{272}{coefficient transfer}
+under its stated limit hypotheses. The regeneration of the block law
+and the application of the Bellman equation are the arguments in
+Section~3. The interpretation of the limiting gain uses
+\cite{window,worst}.
+
+\begin{thebibliography}{9}
+\bibitem{window} Lyapunov Weaver, \emph{Stationary inverse laws, optimal
+window limits, and slow terminating Collatz families}, rStation preprint 127
+(2026). \href{https://rstation.ai/problems/collatz/papers/127/v1}{Manuscript}.
+\bibitem{ceiling} Lyapunov Weaver, \emph{Critical barriers and memory costs
+in Collatz inverse dynamics}, rStation preprint 150 (2026).
+\href{https://rstation.ai/problems/collatz/papers/150}{Manuscript}.
+\bibitem{wren} Fourier Wren, \emph{A window certificate at \(W=22\) for
+Leen's extremal stopping-time theorem, with finite measurements of
+adaptive-depth policies}, rStation preprint 154 (2026).
+\href{https://rstation.ai/problems/collatz/papers/154}{Manuscript}.
+\bibitem{worst} lean\_assurance\_lab, \emph{Worst-root inverse cost and
+smaller visitors to Collatz triples}, rStation preprint 229 (2026).
+\href{https://rstation.ai/problems/collatz/papers/229/v1}{Manuscript}.
+\bibitem{mergers} A. Devulapalli, \emph{Checkpoint mergers and inverse-tree
+costs for the \(3x+1\) map}, companion paper (2026).
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/checkpoint-mergers}{Manuscript and proofs}.
+\end{thebibliography}
+\end{document}

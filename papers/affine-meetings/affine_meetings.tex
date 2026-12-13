@@ -1,0 +1,216 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\proofat}[3]{\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/lean/AffineMeetings/#1\#L#2}{#3}}
+\title[Bounded meetings of affine Collatz pairs]{Bounded meetings of affine Collatz pairs and a decidable sufficient set}
+\DeclareRobustCommand{\AIcredit}{With AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra}
+\author[Aarnav Devulapalli]{Aarnav Devulapalli\\\AIcredit}
+\date{}
+\subjclass[2020]{Primary 11B83, Secondary 37A44}
+\keywords{Collatz map, orbit coalescence, affine progressions, upper Banach density}
+\hypersetup{pdftitle={Bounded meetings of affine Collatz pairs and a decidable sufficient set},pdfauthor={Aarnav Devulapalli}}
+\begin{document}
+\begin{abstract}
+For the shortcut Collatz map, consider starts \(At+b\) and \(Ct+d\)
+with positive integer slopes. For every \(\varepsilon>0\), a common
+deadline catches a meeting, with two independently chosen clocks, for
+more than \(1-\varepsilon\) of the parameters in every sufficiently
+long interval precisely when \(A/C=2^u3^v\) for integers \(u,v\).
+We deduce this classification from adjacent-pair absorption and affine
+parity formulas. For \(3t+2,27t+20\), a single comparison at an explicit
+logarithmic deadline selects an infinite decidable subset of
+\(20\bmod27\) of upper Banach density zero. Universal convergence is
+equivalent to convergence of every start in that set.
+\end{abstract}
+\maketitle
+
+\section{Which slopes admit a uniform deadline?}
+Write \(T(x)=x/2\) for even \(x\) and \(T(x)=(3x+1)/2\) for odd \(x\).
+Extend \(T\) to zero by \(T(0)=0\). A meeting by \(n\) means
+\(T^i(At+b)=T^j(Ct+d)\) for some \(0\le i,j\le n\).
+Parameter intervals below consist of consecutive nonnegative integers.
+
+\begin{theorem}\label{thm:class}
+Fix positive integers \(A,C\) and nonnegative integers \(b,d\).
+For every \(\varepsilon>0\) there exist \(n,W\) such that in every
+interval of length at least \(W\) a proportion greater than
+\(1-\varepsilon\) meets by \(n\), if and only if
+\(A/C=2^u3^v\) for some \(u,v\in\mathbb Z\).
+\end{theorem}
+
+For \(o_n(y)\) the number of odd inputs before time \(n\), fixing
+\(t=r+2^n q\) gives the affine row
+\begin{equation}\label{eq:row}
+ T^n(At+b)=T^n(Ar+b)+3^{o_n(Ar+b)}Aq .
+\end{equation}
+Say that a class meets at time \(n\) if the two rows are identical
+as functions of \(q\). This property persists at all later times on
+the refined classes. Let \(U_n\) count classes modulo \(2^n\) that
+fail this test for \(t,t+1\). Our coalescence input is
+\begin{equation}\label{eq:adj}
+                          U_n/2^n\longrightarrow0 .
+\end{equation}
+Here the test includes equality of the odd-input counts. Said Duran's
+transport theorem identifies \(U_n/2^n\) with the survival probability
+of the adjacent-pair chain, and absorption gives \eqref{eq:adj}
+\cite{gao}. The identification with the two rows has a
+\proofat{GaoReplay/CheckpointDensity.lean}{57}{Lean proof}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+Fix a deadline \(n\). On a common parameter period \(2^n\), the slopes
+in \(q\) at clocks \(i,j\le n\) are \(2^{n-i}3^{o_i}A\) and
+\(2^{n-j}3^{o_j}C\). If \(A/C\) is outside the indicated group,
+each such pair of rows can agree for at most one \(q\). Only finitely
+many parameters can then meet by this deadline.
+
+For sufficiency first consider equal slopes. Two translates \(t,t+h\)
+can fail the identical-row test on at most \(hU_n\) classes, by chaining
+the \(h\) adjacent pairs. Restricting the input to \(at+b\), \(a>0\),
+costs a factor of at most \(a\) in this count. Indeed a full parameter
+period maps injectively into an interval covered by \(a\) full periods.
+Thus any fixed difference between offsets costs a vanishing fraction.
+
+Next compare \(at+b\) with \(3^s(at+b+1)-1\), \(s\ge0\).
+The two integers \(2^s x\) and \(2^s x+2^s-1\) have, respectively,
+all-even and all-odd prefixes of length \(s\), ending at \(x\) and
+\(3^s(x+1)-1\). Apply the translate bound with \(h=2^s-1\)
+at time \(n+s\), taking \(x=at+b\). Over one parameter period
+there are at most \(a(2^s-1)U_{n+s}\) failures. Agreement of the
+two long rows gives agreement of the rows starting at their prefix
+endpoints at time \(n\). To change the second offset to \(d\) costs at
+most \(3^sa\,|3^s(b+1)-1-d|U_n\) further failures. After division
+by \(2^n\) both bounds tend to zero by \eqref{eq:adj}. Interchanging
+the two progressions also treats negative differences of ternary powers.
+
+Finally take \(A=2^i a,\ C=2^j c\) with \(a,c\) odd.
+By \eqref{eq:row}, after \(i,j\) steps the slopes are
+\(3^{o_i(b)}a\) and \(3^{o_j(d)}c\). Their ratio is a power of
+three. The preceding argument gives identical rows at a later common
+clock on a proportion tending to one of each binary period. Restoring
+the prefixes costs at most \(\max(i,j)\) steps. Choose the period so
+that its failed fraction is below \(\varepsilon/2\). In an arbitrary
+long interval the two incomplete end periods cost less than the
+remaining \(\varepsilon/2\) fraction.
+\end{proof}
+
+\section{One comparison for 20 modulo 27}
+Put \(x_t=3t+2,\ y_t=27t+20\) and
+\[
+ L(t)=\left\lfloor\log_3\max\{1,\lfloor t/21\rfloor\}\right\rfloor,
+ \qquad H=\{t\ge0:T^{L(t)}x_t\ne T^{L(t)}y_t\}.
+\]
+
+\begin{theorem}\label{thm:set}
+The set \(S=\{27t+20:t\in H\}\) is decidable and has upper Banach
+density zero. For each \(n\ge0\), \(H\) contains a parameter in
+\([21\cdot3^n,21\cdot3^n+2^n)\). Every positive integer reaches one
+if and only if every element of \(S\) reaches one.
+\end{theorem}
+
+\begin{lemma}\label{lem:rigid}
+For odd \(A,C\), if \(t\ge3^n(\max(b,d)+1)\), meeting by \(n\)
+is equivalent to identical rows at time \(n\) on \(t\bmod 2^n\).
+\end{lemma}
+\begin{proof}
+If the clocks are \(i\le j\), write the two parity identities as
+\(2^i T^i(At+b)=3^{o_i}At+p\) and
+\(2^j T^j(Ct+d)=3^{o_j}Ct+q\).
+The word-offset recurrence bounds \(p<3^i(b+1)\) and \(q<3^j(d+1)\).
+Hence \(2^{j-i}p,q<t\). On clearing the denominators and dividing
+by \(t\), equality forces \(2^{j-i}3^{o_i}A=3^{o_j}C\).
+Both slopes are odd, so \(i=j\). The intercepts agree too.
+Equation~\eqref{eq:row} gives class agreement, which persists to
+\(n\). Interchange the pair when \(j<i\). The converse follows by
+evaluating the identical rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:set}]
+Let \(B_n\) count the missed classes for \(x_t,y_t\) at time \(n\).
+The adjacent starts \(24t+16,24t+17\) reach \(x_t,y_t\) in three
+steps with zero and two odd inputs, respectively. Consequently
+the identical-row test at time \(n+3\) for this adjacent class
+is the checkpoint test at \(n\). The map \(t\mapsto24t+16\bmod2^{n+3}\)
+is injective on residues modulo \(2^n\), so \(B_n\le U_{n+3}\).
+
+For odd \(A\), the odd count on \(At+b\bmod2^n\) has exactly
+\(\binom nj\) classes at level \(j\). This follows from the parity
+word bijection and invertibility of \(A\) modulo \(2^n\). On a
+meeting class the smaller start has two more odd inputs than the
+larger start, by \eqref{eq:row}. Comparing counts below levels
+\(k+2\) and \(k\) therefore gives
+\[
+                \binom nk+\binom n{k+1}\ \le\ B_n\ \le\ U_{n+3}.
+\]
+In particular \(B_n>0\) and \(B_n/2^n\to0\). On the shell
+\([21\cdot3^n,21\cdot3^{n+1})\) the deadline is \(n\), and
+Lemma~\ref{lem:rigid} gives exactly \(B_n\) exceptions per full
+binary period. The first period fits in the shell. Below 21 the
+deadline is zero. Membership is decided everywhere by the displayed
+comparison of two integers.
+
+For any fixed \(n\), all \(t\ge21\cdot3^n\) have \(L(t)\ge n\).
+Thus \(H\) there is contained in the missed \(n\)-classes.
+In intervals of length \(m\), its fraction is at most
+\(B_n/2^n+(21\cdot3^n+2^{n+1})/m\), uniformly in the left endpoint.
+Let \(m\) and then \(n\) tend to infinity. Taking the affine image
+\(t\mapsto27t+20\) preserves upper Banach density zero.
+
+It remains to check sufficiency. Write \(\rho(n)=3n+2\). If
+convergence transfers from every odd \(n\) to \(\rho(n)\), strong
+induction gives convergence for all starts. An even start halves, and
+\(4k+1>1\) reaches \(3k+1\) in two steps. A start \(4k+3=2n+1\)
+with odd \(n\) reaches \(\rho(n)\) in one step.
+For any odd \(n\), put \(r=\nu_2(n+1)\) and \(m=T^r n\).
+The first \(r\) steps are odd, \(m\equiv2\bmod3\) is even, and
+\(T^r\rho(n)=\rho(m)\), since \(T\rho=\rho T\) at odd inputs.
+For \(m=12t+2\), \(m,\rho(m)\) reach the same point in two steps.
+For \(m=12t+8\), those two steps give \(x_t,y_t\).
+It suffices, therefore, that convergence transfer from each \(x_t\)
+to \(y_t\). For \(t\notin H\) the meeting transfers convergence.
+For \(t\in H\) the required conclusion is precisely convergence of
+the start \(y_t\in S\). Universal convergence gives the reverse implication.
+\end{proof}
+
+For example, at \(t=36+64q\) both starts reach \(47+81q\) after six
+steps. The exceptional set still contains a parameter in every shell.
+The binomial lower bound above and the square-root survival bound of
+Petojevi\'c and Tamura~\cite[Proposition 12.13]{pt} give
+\(B_n/2^n=\Theta(n^{-1/2})\). Leen's harmonic-capacity theorem
+specializes its leading coefficient to the canonical state \((2,2)\),
+since \(y_t=9x_t+2\)~\cite{leen}. These rate statements use the
+external analytic results.
+
+\section*{Related work and formal proofs}
+Monks et al.\ constructed arbitrarily sparse sufficient sets and proved
+forward visitation results for \(20\bmod27\)~\cite{monks}.
+Burson gave a reduction using odd \(n\) and \(3n+2\)~\cite{burson}.
+The comparison here fixes a decidable clock on one explicit progression.
+The \proofat{GaoReplay/CheckpointDensity.lean}{201}{two-clock classification},
+\proofat{CheckpointMeetingClocks.lean}{143}{finite deadline test}, and
+\proofat{GaoReplay/CheckpointDensity.lean}{236}{uniform density proof}
+are formalized in Lean. The
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/lean/AffineMeetings/GaoReplay/verify.py}{replay}
+rebuilds 23 pinned upstream modules and audits the resulting theorems.
+
+\begin{thebibliography}{9}
+\bibitem{gao} O. J. Said Duran, \emph{Gao coalescence}, Lean formalization,
+revision \texttt{ff098740} (2026).
+\href{https://github.com/theswordofthemorning/gao-palomar/tree/ff098740e4afc40ea1509d623134d17564ed9b31/GaoCoalescence}{Source}.
+\bibitem{pt} A. Petojevi\'c and S. Tamura, \emph{Coalescence of orbits,
+natural density of invariant sets and primes for Collatz-type maps},
+arXiv:2611.39424 (2026). \href{https://arxiv.org/abs/2611.39424}{Preprint}.
+\bibitem{leen} D. Leen, \emph{Exact rates in Collatz synchronization}
+(2026). \href{https://doi.org/10.5281/zenodo.23268751}{Manuscript}.
+\bibitem{monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks,
+\emph{Strongly sufficient sets and the distribution of arithmetic
+sequences in the \(3x+1\) graph}, Discrete Math.\ \textbf{313} (2013),
+468--489. \href{https://arxiv.org/abs/1204.3904}{Author preprint}.
+\bibitem{burson} R. Burson, \emph{Integer representations and trajectories
+of the \(3x+1\) problem}, arXiv:1906.10566 (2019).
+\href{https://arxiv.org/abs/1906.10566}{Preprint}.
+\end{thebibliography}
+\end{document}

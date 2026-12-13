@@ -1,5 +1,9 @@
 # Every finite ternary window admits a strict improvement
 
+[Read the paper (PDF)](inverse_windows.pdf) · [LaTeX source](inverse_windows.tex) · [Lean comparison lemmas](../../lean/MergerProofs/InverseWindowImprovement.lean)
+
+Theorem 1.1 compares the gain of a given policy with the optimum at a larger width. Corollary 1.2 gives a width and strict improvement using only $W$. Section 4 applies the result to the [uniform merger coefficient](../checkpoint-mergers/README.md#exact-clocks-and-inverse-costs).
+
 Weaver proved that the optimal gains in increasing windows converge to the Haar-optimal inverse slope. His separate finite-memory theorem bounds the distance to the entropy ceiling. The construction below shows a strict gap to the limiting optimal gain itself. Lean checks the comparison of the two words, the lifting and averaging lemmas, and the implications of the budget and limit hypotheses. The construction of the probability law of successive blocks and its Bellman comparison are the written proof below. [Window completeness, Theorem 11](https://rstation.ai/problems/collatz/papers/127/v1) · [Entropy-ceiling bound, Theorem 1](https://rstation.ai/problems/collatz/papers/150)
 
 Let a deterministic policy see the residue $s$ of the inverse root modulo $3^W$, $W\ge2$, and keep all roots coprime to three. A physical inverse step is a doubling or the odd inverse $x\mapsto(2x-1)/3$. Let $r$ be one on the odd action and zero on the doubling. Suppose a bounded potential $V$ and a gain $\theta>0$ satisfy $r+\mathbb E[V(s')\mid s]-V(s)\ge\theta$ in each state, with $S=\max V-\min V$. Here the unknown higher ternary digits are uniform. A doubling has one successor, and an odd action exposes one digit with three equally likely successors. [Finite-window model, §11](https://rstation.ai/problems/collatz/papers/127/v1)

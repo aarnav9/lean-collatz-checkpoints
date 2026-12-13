@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: Collatz checkpoints
 type: software
-abstract: "Research papers and Lean proofs on exact checkpoint merger clocks and inverse-tree costs, sharp parity-window bounds and visit counts at growing valuation depths, ranked first visits and the sharp deadline modulo nine, decimal visit frequencies and record growth for the shortcut Collatz map."
+abstract: "Research papers and Lean proofs for the shortcut Collatz map, covering exact and scheduled checkpoint mergers, inverse-tree costs and finite ternary windows, bounded meetings of affine pairs and a decidable sufficient set, ranked first visits, and parity-window bounds relating visit frequencies to record growth."
 message: "Credit Aarnav Devulapalli. AI assistance from DeepSeek V4.1 Flash and GPT-6.2 Astra."
 authors:
   - given-names: Aarnav
