@@ -288,11 +288,6 @@ example {p h D : ℕ} (hp : 0 < p) (budget : ∀ k : ℕ, 1 ≤ k → H (p * k) 
     UniformCoefficient ((h : ℝ) / p * γ) :=
   uniform_coefficient_of_depth_multiples hp budget
 
-/-- The longer finite certificate covers this entire interval of ternary depths. -/
-example {r v : ℕ} (hr : 2 ≤ r) (hv : v ≤ 24309) :
-    ∃ j : ℕ, Merger r v j ∧ (j : ℝ) ≤ r + (11 / 15 * γ) * v + 37 :=
-  Collatz.CheckpointSubtwo.checkpoint_deadline_24309 hr hv
-
 /-- The full range of prime-cofactor clocks at every opening depth starts
 exactly at the depth-two minimum. -/
 example {v k d u : ℕ} (hv : 1 ≤ v) (hd : 0 < d) (away : d.Coprime 6) (unit : u.Coprime d) :

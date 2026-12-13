@@ -96,7 +96,7 @@ lake env leanexport MainResults -- \
   Collatz.ValuationWindowPacking.growing_depth_at_entropy_floor \
   Collatz.ValuationWindowPacking.balanced_benchmark_improves > "$check_dir/growing.ndjson"
 
-lake env leanexport MainResults -- \
+lake env leanexport MergerProofs.FiniteDeadline -- \
   Collatz.CheckpointSubtwo.sharp_extended_checkpoint_deadline \
   Collatz.CheckpointSubtwo.checkpoint_deadline_24309 > "$check_dir/finite.ndjson"
 

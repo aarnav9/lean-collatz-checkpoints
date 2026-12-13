@@ -23,7 +23,7 @@ How quickly can a smaller start reach the checkpoint after a larger start takes 
 
 **The feasible excesses are exactly the integers $k\ge m_r(v)$, and the worst opening depth is two.** Every $k\ge m_2(v)$ works after exactly $r+k$ visitor steps for every opening depth. At each feasible clock the larger start can have an arbitrarily large prime cofactor in any prescribed reduced class of modulus coprime to six. A separate choice of pairs lets the common checkpoint halve to any prescribed positive integer coprime to three. The first uniform excess at $v=1$ is eight. [Exact clocks and inverse costs](papers/checkpoint-mergers/README.md#exact-clocks-and-inverse-costs) · [Finite clock test and convergent families](papers/checkpoint-mergers/README.md#coverage-by-checkpoint-mergers)
 
-Let $H(v)$ be the fewest even steps on a path ending at 1 with exactly $v$ odd steps, and let $\gamma=\log 3/\log(3/2)$. Then $m_2(v)=\gamma H(v)+O(1)$, and $m_2(v)-v\log_2 3$ tends to $+\infty$. The optimal uniform slope falls below two exactly when the lower density of depths with $H(v)=H(v-1)$ exceeds $1-2/\gamma$. Whether this holds at unbounded depth is open. Appendix A certifies $j\le r+(11/15)\gamma v+37$ through $v=24{,}309$. [Inverse-cost lower bound](lean/MergerProofs/InverseCostPacking.lean#L173) · [Density criterion](lean/MergerProofs/FlatDepths.lean#L68) · [Finite certificate and replay](papers/checkpoint-mergers/README.md#replaying-appendix-a)
+Let $H(v)$ be the fewest even steps on a path ending at 1 with exactly $v$ odd steps, and let $\gamma=\log 3/\log(3/2)$. Then $m_2(v)=\gamma H(v)+O(1)$, and $m_2(v)-v\log_2 3$ tends to $+\infty$. The optimal uniform slope falls below two exactly when the lower density of depths with $H(v)=H(v-1)$ exceeds $1-2/\gamma$. Whether this holds at unbounded depth is open. [Inverse-cost lower bound](lean/MergerProofs/InverseCostPacking.lean#L173) · [Density criterion](lean/MergerProofs/FlatDepths.lean#L68)
 
 <a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
 
@@ -106,13 +106,13 @@ kernels, run this command from the repository root.
 sh scripts/check-paper-proofs.sh
 ```
 
-The script exports the proof terms and their dependencies. Nanoda, Lean4Lean and Con-Ron in verified mode check the main merger, inverse-cost, ranked first-entry and valuation results. Nanoda and Lean4Lean also check the separate 20,063- and 36,552-step finite certificates. [Checker commands and theorem list](scripts/check-paper-proofs.sh)
+The script exports the proof terms and their dependencies. Nanoda, Lean4Lean and Con-Ron in verified mode check the main merger, inverse-cost, ranked first-entry and valuation results. Nanoda and Lean4Lean also check the merger orbit certificates. [Checker commands and theorem list](scripts/check-paper-proofs.sh) · [Computations and replays](computations/README.md)
 
 <details>
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The project has **9,930 lines across 46 Lean files**, including
+blank lines. The project has **9,925 lines across 46 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
@@ -127,7 +127,6 @@ the formal statements and the audit. The rows share imports.
 | Period and cutoff for fixed-clock merger starts | `MergerProofs.ProgressionCriterion` | 13 | 2,547 |
 | Common tails, convergent families and the finite clock test | `MergerProofs.Coverage` | 20 | 3,918 |
 | Prime cofactors in a prescribed class | `MergerProofs.PrimeAtClock` | 5 | 991 |
-| Finite merger deadline through depth 24,309 | `MergerProofs.FiniteDeadline` | 5 | 1,084 |
 | First entry from a ranked-gap certificate | `RankedGap` | 2 | 366 |
 | Obstruction from nested inverse paths | `RankedGap.Obstruction` | 3 | 438 |
 | Sharp first entry to 2 modulo 9 | `RankedGap.ModNine` | 2 | 326 |

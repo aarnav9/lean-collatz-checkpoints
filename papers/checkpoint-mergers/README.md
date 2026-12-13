@@ -27,28 +27,7 @@ Related work studies inverse costs across ternary roots and smaller visitors to 
 | Proposition 5.1, simultaneous extension of the opening and visitor clock | [Paired progressions](../../lean/MergerProofs/ExactClocks.lean#L153) |
 | Corollary 5.2, the first uniform excess at ternary depth one | [Progression through 2153](../../lean/MergerProofs.lean#L60) · [Exclusion at nine steps](../../lean/MergerProofs.lean#L84) · [Exact minimum](../../lean/MergerProofs.lean#L116) |
 | Corollary 6.1, density of depths where the minimum halving cost stays flat | [Exact count](../../lean/MergerProofs/FlatDepths.lean#L26) · [Density identity](../../lean/MergerProofs/FlatDepths.lean#L45) · [Strict threshold](../../lean/MergerProofs/FlatDepths.lean#L68) · [Uniform margin at all depths](../../lean/MergerProofs/FlatDepths.lean#L75) |
-| Proposition 6.2, a halving budget at every multiple of one depth | [General criterion](../../lean/MergerProofs/FlatDepths.lean#L86) · [Conditional coefficient below two](../../lean/MergerProofs/FlatDepths.lean#L104) |
-| Corollary A.1, finite deadline through depth 24,309 | [Starting integer](../../lean/MergerProofs/FiniteDeadline.lean#L113) · [Halving bound](../../lean/MergerProofs/FiniteDeadline.lean#L121) · [Merger deadline](../../lean/MergerProofs/FiniteDeadline.lean#L134) |
-
-### Replaying Appendix A
-
-The public Lean build checks the finite deadline. To replay the suffix counts independently, run the following Python from the root of this repository. [Build and independent kernel checks](../../README.md#verification)
-
-```python
-from pathlib import Path
-
-source = Path("lean/MergerProofs/FiniteDeadline.lean").read_text(encoding="utf-8")
-x = int(source.split("def witness21512 ", 1)[1].split(":=", 1)[1].split()[0])
-p = 21512
-for length in range(36552, 0, -1):
-    assert x > 1
-    if x % 2:
-        assert p > 0 and 15 * length <= 26 * p + 156
-        x, p = (3 * x + 1) // 2, p - 1
-    else:
-        x //= 2
-assert (x, p) == (1, 0)
-```
+| Proposition 6.2, a halving budget at every multiple of one depth | [Uniform coefficient for a block budget](../../lean/MergerProofs/FlatDepths.lean#L86) |
 
 ## Coverage by checkpoint mergers
 

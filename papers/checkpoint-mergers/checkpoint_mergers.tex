@@ -461,6 +461,9 @@ smaller visitor whose merger clock satisfies
 \]
 The starts may depend on both depths. Section~\ref{sec:slopes} gives the same slope
 with arbitrarily large prime cofactors in each admissible class.
+For \(r\ge2\) and \(1\le v\le24{,}309\), the merger deadline
+\(r+(11/15)\gamma v+37\) follows from a
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/main/computations/README.md\#merger-deadlines}{verified orbit certificate}.
 
 \begin{proposition}\label{prop:blocks}
 Fix integers \(p\ge1\) and \(h,D\ge0\). Suppose that for every \(k\ge1\)
@@ -475,34 +478,12 @@ beginning at the \(v\)-th odd input counted from the end. It witnesses
 Theorem~\ref{thm:comparison} absorbs the fixed terms into the intercept.
 \end{proof}
 
-For example, the budget of \(248\) even steps per \(336\) odd steps
-would give \(C_*\le(31/42)\gamma<2\), since \(2^{84}<3^{53}\).
-One way to supply the paths would be arbitrarily long chains of such
-blocks leading to a fixed integer known to reach \(1\). Its path to \(1\)
-adds a fixed cost, and trimming removes any excess odd steps.
+Proposition~\ref{prop:blocks} gives \(C_*<2\) when its hypotheses hold
+with \(h/p<2/\gamma\). Arbitrarily long chains of blocks with \(p\) odd
+steps and at most \(h\) even steps leading to a fixed integer known to
+reach \(1\) would supply such paths. Its path to \(1\) adds a fixed cost,
+and trimming removes any excess odd steps.
 Whether the required savings persist at unbounded depth remains open.
-
-\appendix
-\section{A finite certificate through depth 24,309}\label{app:finite}
-
-\begin{corollary}\label{cor:finite}
-For every \(r\ge2\) and \(1\le v\le24{,}309\), some eligible pair merges
-at a clock \(j\le r+(11/15)\gamma v+37\).
-\end{corollary}
-
-\begin{proof}
-Iterating \(T\) from the integer \texttt{witness21512} in the supplement
-gives a path to \(1\) with \(21{,}512\) odd and \(15{,}040\) even steps.
-At each odd input the remaining length
-\(L\) and remaining odd count \(p\) satisfy \(15L\le26p+156\). These
-suffixes realize every \(1\le p\le21{,}512\), so \(15H(p)\le11p+156\).
-Appending loops at \(1\) retains the saving of \(21{,}512-15{,}040=6{,}472\)
-halvings. Thus \(H(v)\le v-6{,}472\) for \(v\ge21{,}512\), which gives
-\(15H(v)\le11v+156\) as long as \(4v\le15\cdot6{,}472+156=97{,}236\).
-By Theorem~\ref{thm:comparison} the merger excess is then at most
-\((11/15)\gamma v+(186/15)\gamma+3\). The comparison \(31\gamma<84\)
-bounds the last two terms by \(37\).
-\end{proof}
 
 \section*{Formal proofs}
 The Lean 4.36.0 project checks the
@@ -513,10 +494,8 @@ The Lean 4.36.0 project checks the
 \proofat{MergerProofs.lean}{116}{minimum at ternary depth one},
 \proofat{MergerProofs/InverseCostPacking.lean}{104}{count of exceptional depths},
 and \proofat{MergerProofs/FlatDepths.lean}{68}{flat-depth criterion}.
-The \proofat{MergerProofs/FiniteDeadline.lean}{134}{finite deadline}
-uses the orbit certificate in Appendix~\ref{app:finite}. The
-\href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/checkpoint-mergers}{proof guide}
-includes a short integer replay of the witness. AI assistance covered
+The \href{https://github.com/aarnav9/lean-collatz-checkpoints/tree/main/papers/checkpoint-mergers}{proof guide}
+links the individual statements to their Lean proofs. AI assistance covered
 preparation of the manuscript and the formal proofs.
 
 \begin{thebibliography}{9}
