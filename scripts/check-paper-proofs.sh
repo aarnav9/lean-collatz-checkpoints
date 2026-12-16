@@ -92,6 +92,14 @@ lake env leanexport MainResults -- \
   Collatz.InverseWindowImprovement.strict_coefficient_of_transferred_means \
   Collatz.AffineMeetings.CheckpointMeetingClocks.checkpoint_clock_bounds \
   Collatz.AffineMeetings.CheckpointMeetingClocks.collatz_iff_test_starts \
+  Collatz.CheckpointInverseTree.InversePrecision.exact_word_precision \
+  Collatz.CheckpointInverseTree.InversePrecision.exact_precision \
+  Collatz.CheckpointInverseTree.InverseResidueCounts.mem_endpointResidues \
+  Collatz.CheckpointInverseTree.InverseResidueCounts.endpoint_count_bounds \
+  Collatz.CheckpointInverseTree.InverseResidueCounts.collision_bound \
+  Collatz.CheckpointInverseTree.InverseResidueCounts.sparse_budget_limit \
+  Collatz.AffineMeetings.ComponentCheckpoints.minimum_visits_test_set \
+  Collatz.AffineMeetings.ComponentCheckpoints.test_set_meets_each_component \
   Collatz.CheckpointInverseTree.merger_1275_power_family > "$check_dir/coverage.ndjson"
 
 lake env leanexport MainResults -- \

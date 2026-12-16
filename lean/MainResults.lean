@@ -1,7 +1,8 @@
 module
 
 public import MergerProofs
-public import AffineMeetings.CheckpointMeetingClocks
+public import MergerProofs.InverseResidueCounts
+public import AffineMeetings.ComponentCheckpoints
 public import RankedGap.OrbitRecords
 public import ResiduePressure.Targets
 public import ResiduePressure.ParityThreshold
@@ -333,7 +334,33 @@ example {v k : ℕ} (hv : 1 ≤ v) :
       minExcess 2 v le_rfl ≤ k :=
   target_clocks_iff_depth_two hv
 
+/-- Least ternary precision determining all inverse word labels for a fixed budget. -/
+example {y : ℕ} (yp : 0 < y) (e d : ℕ) :
+    (∀ z > 0, y ≡ z [MOD 3^d] →
+      InversePrecision.budgetWords e z = InversePrecision.budgetWords e y) ↔ capacity e y < d :=
+  InversePrecision.exact_word_precision yp e d
+
+/-- The occupied endpoint classes account for asymptotically all candidate words. -/
+example (e : ℕ → ℕ) (sparse : Tendsto (fun v : ℕ => (e v : ℝ)^2 / v) atTop (𝓝 0)) :
+    Tendsto (fun v : ℕ => ((InverseResidueCounts.endpointResidues v (e v)).card : ℝ) /
+      ((v + e v).choose (e v) : ℝ)) atTop (𝓝 1) :=
+  InverseResidueCounts.sparse_budget_limit e sparse
+
 end AdditionalMergerResults
+
+section AffineComponents
+
+open AffineMeetings.CheckpointMeetingClocks AffineMeetings.ComponentCheckpoints
+
+/-- Each positive orbit intersects a retained orbit, with independent visit times. -/
+example {n : ℕ} (hn : 0 < n) : ∃ y, TestStart y ∧ Merges n y :=
+  test_set_meets_each_component hn
+
+/-- Each component minimum above one has a forward visit to a retained start. -/
+example {m : ℕ} (hm : ComponentMinimum m) (big : 1 < m) : ∃ y, TestStart y ∧ Reaches m y :=
+  minimum_visits_test_set hm big
+
+end AffineComponents
 
 /-- The sharp all-input deadline for the first visit to 2 modulo 9. -/
 example (x : ℕ) (hx : 0 < x) :

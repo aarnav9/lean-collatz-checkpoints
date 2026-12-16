@@ -63,6 +63,10 @@ import all AffineMeetings.InverseGenerators
 import all AffineMeetings.AffineMeetingClocks
 import all AffineMeetings.AffineClockClassification
 import all AffineMeetings.CheckpointMeetingClocks
+import all AffineMeetings.ComponentCheckpoints
+import all MergerProofs.InverseWordResidues
+import all MergerProofs.InversePrecision
+import all MergerProofs.InverseResidueCounts
 import all ResiduePressure.TransferPacking
 import Lean.Util.CollectAxioms
 
@@ -196,3 +200,11 @@ run_cmd do
 #print axioms Collatz.InverseDepthEntropy.first_failure_sqrt
 #print axioms Collatz.TransferPacking.checkpoint_visit_bound
 #print axioms Collatz.AffineMeetings.CheckpointMeetingClocks.collatz_iff_test_starts
+#print axioms Collatz.CheckpointInverseTree.InversePrecision.exact_word_precision
+#print axioms Collatz.CheckpointInverseTree.InversePrecision.exact_precision
+#print axioms Collatz.CheckpointInverseTree.InverseResidueCounts.mem_endpointResidues
+#print axioms Collatz.CheckpointInverseTree.InverseResidueCounts.endpoint_count_bounds
+#print axioms Collatz.CheckpointInverseTree.InverseResidueCounts.collision_bound
+#print axioms Collatz.CheckpointInverseTree.InverseResidueCounts.sparse_budget_limit
+#print axioms Collatz.AffineMeetings.ComponentCheckpoints.minimum_visits_test_set
+#print axioms Collatz.AffineMeetings.ComponentCheckpoints.test_set_meets_each_component
