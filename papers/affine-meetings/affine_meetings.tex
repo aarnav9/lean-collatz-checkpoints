@@ -25,6 +25,8 @@ parity formulas. For \(3t+2,27t+20\), a single comparison at an explicit
 logarithmic deadline selects an infinite decidable subset of
 \(20\bmod27\) of upper Banach density zero. Universal convergence is
 equivalent to convergence of every start in that set.
+Every positive orbit meets the orbit of a retained start. If the least
+member of a component exceeds one, its forward orbit visits the retained set.
 \end{abstract}
 \maketitle
 
@@ -184,6 +186,49 @@ specializes its leading coefficient to the canonical state \((2,2)\),
 since \(y_t=9x_t+2\)~\cite{leen}. These rate statements use the
 external analytic results.
 
+\section{The retained set in each orbit component}\label{sec:components}
+
+For \(a>0\) write \(\mathcal O(a)=\{T^i a:i\ge0\}\). Two positive
+integers belong to the same component when their forward orbits
+intersect. This is an equivalence relation. For transitivity, the two
+meeting points on the middle orbit occur in time order, so the later
+one belongs to all three orbits. Each component has a least positive
+member.
+
+\begin{theorem}\label{thm:components}
+Let \(S\) be the set from Theorem~\ref{thm:set}. For every \(n>0\)
+there is \(y\in S\) with \(\mathcal O(n)\cap\mathcal O(y)\ne\varnothing\).
+If \(m>1\) is the least member of its component, then
+\(\mathcal O(m)\cap S\ne\varnothing\).
+\end{theorem}
+
+\begin{proof}
+Fix a component with least member \(m>1\). An even \(m\) would reach
+\(m/2\), and an \(m\equiv1\pmod4\) would reach \((3m+1)/4<m\) in
+two steps. Thus \(m=2^{r+2}h-1\) for some \(r\ge0\) and positive odd
+\(h\). Put \(k=(m-1)/2=2^{r+1}h-1\) and \(q=3^rh\). The first
+\(r+1\) steps from \(k\) and the first \(r+2\) from \(m\) have odd
+inputs. Since \(T(x)+1=3(x+1)/2\) at each such input,
+\[
+                  T^{r+1}k=3q-1,\qquad T^{r+2}m=9q-1.
+\]
+If \(q=4t+1\), the displayed values are \(12t+2\) and \(36t+8\).
+Both reach \(9t+2\) in two more steps, putting \(0<k<m\) in the
+component of \(m\). Minimality rules out this case. Thus \(q=4t+3\),
+and two more steps give
+\[
+                 T^{r+3}k=3t+2=x_t,\qquad T^{r+4}m=27t+20=y_t.
+\]
+A meeting between the forward orbits of \(x_t\) and \(y_t\) would again
+put \(k\) in the component of \(m\). In particular their values differ
+at the test time \(L(t)\). Hence \(t\in H\) and \(m\) visits \(y_t\in S\).
+
+It remains to treat the component of \(1\). Since \(L(0)=0\) and
+\(x_0=2\ne20=y_0\), the set \(S\) contains \(20\), which reaches \(1\)
+in six steps. Every component now contains some \(y\in S\). Its orbit
+intersects the orbit of every member of that component by definition.
+\end{proof}
+
 \section*{Related work and formal proofs}
 Monks et al.\ constructed arbitrarily sparse sufficient sets and proved
 forward visitation results for \(20\bmod27\)~\cite{monks}.
@@ -195,6 +240,10 @@ The \proofat{GaoReplay/CheckpointDensity.lean}{201}{two-clock classification},
 are formalized in Lean. The
 \href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/8654368637e3474dc1258bb411a02046c9b1120e/lean/AffineMeetings/GaoReplay/verify.py}{replay}
 rebuilds 23 pinned upstream modules and audits the resulting theorems.
+The
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/2d46e28565f273a711ffa713159cf8d68a0874c7/lean/AffineMeetings/ComponentCheckpoints.lean\#L97}{component proof}
+formalizes both assertions of Theorem~\ref{thm:components} directly from
+the definition of the retained set.
 
 \begin{thebibliography}{9}
 \bibitem{gao} O. J. Said Duran, \emph{Gao coalescence}, Lean formalization,

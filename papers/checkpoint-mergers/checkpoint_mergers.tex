@@ -38,6 +38,10 @@ the depths admitting any opening with \(m_r(v)\le v\log_2 3+B\)
 have upper Banach density zero. Every finite sequence of individually
 feasible mergers can be prescribed on one orbit at a common spacing,
 with an arbitrary final value coprime to three.
+Under a fixed halving budget, an endpoint of maximum inverse odd depth
+\(p\) needs exactly \(p+1\) ternary digits to determine its labelled tree.
+At odd depth \(v\) and budget \(e=o(\sqrt v)\), the number of occupied
+endpoint classes is asymptotic to \(\binom{v+e}{e}\).
 \end{abstract}
 \maketitle
 
@@ -125,6 +129,8 @@ Section~\ref{sec:flat} gives an exact criterion for a uniform coefficient
 below two in terms of the depths at which \(H\) stays constant.
 Sections~\ref{sec:best} and~\ref{sec:schedules} treat the best opening
 and the realization of several prescribed mergers on one orbit.
+Section~\ref{sec:precision} varies the inverse root and counts the
+endpoint classes that support a path within a given halving budget.
 Earlier work counts smaller visitors to a copied endpoint at a fixed
 deadline~\cite{Copied}. Here both starts may be chosen for each pair
 of prescribed depths.
@@ -678,6 +684,98 @@ positive orbit reaches a ternary unit (halve to an odd input, then take
 one odd step). The theorem supplies a realization ending at that unit.
 Convergence then transfers along the common tail.
 
+\section{Ternary precision and the number of endpoint classes}\label{sec:precision}
+
+For \(y\in\pos\) and an integer \(e\ge0\), let \(\mathcal W_e(y)\) be the set of
+chronological parity words of positive paths ending at \(y\) with at most
+\(e\) even inputs. Read in reverse, these words label all paths in the
+inverse tree with at most \(e\) doublings. Let \(p_e(y)\) be the largest
+number of odd inputs among them. This maximum exists. An inverse odd step
+strictly decreases the current positive integer, and the doublings split
+a path into at most \(e+1\) such decreasing runs with values at most
+\(2^e y\). In particular,
+\(H(v)\le e\) exactly when \(p_e(1)\ge v\), by trimming a path to a suffix
+with exactly \(v\) odd inputs.
+
+\begin{theorem}\label{thm:precision}
+Fix \(y\in\pos\), \(e,d\ge0\), and put \(p=p_e(y)\). Then
+\[
+ \bigl(\mathcal W_e(z)=\mathcal W_e(y)
+   \text{ for every }z\in\pos\text{ with }z\equiv y\pmod{3^d}\bigr)
+ \quad\Longleftrightarrow\quad d\ge p+1 .
+\]
+The same equivalence holds for the scalar \(p_e\). On the class
+\(y\bmod 3^p\), the values of \(p_e(z)\) are unbounded.
+\end{theorem}
+
+\begin{proof}
+A word with \(b\) odd inputs specifies exactly one residue class of
+positive endpoints modulo \(3^b\). Indeed, every word is realized at a
+positive start. After a prefix of length \(L\), shifting the start by
+\(2^L\) adds a power of three to its image by \eqref{eq:translate},
+so either next parity can be prescribed.
+Equation~\eqref{eq:affine} fixes the endpoint class. Conversely, follow
+the word backwards from another positive integer in that class. A reverse
+\(J\) doubles the endpoint. A reverse \(K\) sends \(u\equiv2\pmod3\)
+to the positive odd integer \((2u-1)/3\), consuming one ternary digit.
+Thus every positive endpoint in the class realizes the word.
+
+If \(z\equiv y\pmod{3^{p+1}}\), each word at \(y\) transfers to \(z\).
+A word at \(z\) with more than \(p\) odd inputs would have a suffix with
+exactly \(p+1\) of them. This suffix transfers back to \(y\) within the
+same budget, contradicting maximality. All words at \(z\) therefore
+transfer back, proving equality of both the trees and their maxima.
+
+For sharpness, take a maximizing word \(w\) at \(y\). For any \(q\ge1\),
+realize \(K^qw\) at a positive start and call its endpoint \(z\).
+The suffix \(w\) gives \(z\equiv y\pmod{3^p}\), while the full word
+gives \(p_e(z)\ge p+q\). These witnesses also agree with \(y\) at
+every smaller precision.
+\end{proof}
+
+Let \(R(v,e)\) count the residue classes modulo \(3^v\) containing a
+positive endpoint of a path with exactly \(v\) odd and at most \(e\)
+even inputs. The word argument above shows that every positive integer
+in an occupied class admits such a path.
+
+\begin{theorem}\label{thm:residue-count}
+For all integers \(v,e\ge0\),
+\[
+ \sum_{j=0}^{\min(e,v)}\binom vj\ \le\ R(v,e)\ \le\ \binom{v+e}{e}.
+\]
+For \(v+e>0\) the relative loss satisfies
+\[
+ 0\le 1-\frac{R(v,e)}{\binom{v+e}{e}}\le\frac{e^2}{v+e}.
+\]
+Consequently \(R(v,e)\sim\binom{v+e}{e}\) as \(v\to\infty\) for
+every integer budget \(e=e(v)=o(\sqrt v)\).
+\end{theorem}
+
+\begin{proof}
+Prepend even steps to a path by doubling its start until the word uses
+exactly \(e\) even steps. The endpoint is preserved, and there are
+\(\binom{v+e}{e}\) resulting candidate words.
+
+For the lower bound, concatenate \(v\) blocks, each \(K\) or \(KJ\),
+using \(KJ\) at most \(e\) times. The endpoint \(u\) determines the last
+block. If \(a\) is its odd input, then \(3a+1=2u\) for \(K\), giving
+\(u\equiv2\pmod3\), and \(3a+1=4u\) for \(KJ\), giving
+\(u\equiv1\pmod3\). In either case \(a\) is unique. Decoding backwards
+recovers all \(v\) blocks. Two block words in the same endpoint class
+could be decoded at the same positive endpoint, so distinct choices
+give distinct classes.
+
+In particular \(R(v,e)\ge\binom ve\), with the binomial taken as zero
+when \(e>v\). Of the \(e\)-subsets of \(v+e\) positions, the proportion
+containing any one specified position is \(e/(v+e)\). At most
+\(e^2/(v+e)\) meet the last \(e\) positions. The others are counted by
+\(\binom ve\), proving the relative bound and the limit.
+\end{proof}
+
+For \(v=2,e=1\) the three words give the classes \(2,4,8\bmod9\).
+All three classes are distinct, while the root \(1\) requires a larger
+budget at this odd depth.
+
 \section*{Formal proofs}
 The Lean 4.36.0 project checks the
 \proofat{MergerProofs/InverseTree.lean}{205}{inverse-cost comparison},
@@ -694,6 +792,11 @@ For Theorems~\ref{thm:best}--\ref{thm:schedule} see the
 \proofat{MergerProofs/OpeningStabilization.lean}{257}{shortening proof},
 \proofat{MergerProofs/CriticalClockDensity.lean}{294}{uniform density bound},
 and \proofat{MergerProofs/ClockEmbedding.lean}{307}{schedule construction}.
+For Theorems~\ref{thm:precision} and~\ref{thm:residue-count}, the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/2d46e28565f273a711ffa713159cf8d68a0874c7/lean/MergerProofs/InversePrecision.lean\#L112}{precision proof}
+and the
+\href{https://github.com/aarnav9/lean-collatz-checkpoints/blob/2d46e28565f273a711ffa713159cf8d68a0874c7/lean/MergerProofs/InverseResidueCounts.lean\#L162}{counting proof}
+use the same chronological word convention.
 The supplement also proves an inverse-depth counting estimate by entropy.
 Weaver's labelled interval-compression bound~\cite[Theorem~A]{Compress}
 implies a stronger asymptotic exponent, as detailed in the proof guide.

@@ -13,9 +13,14 @@ For $x_t=3t+2$ and $y_t=27t+20$, put $L(t)=\lfloor\log_3\max(1,\lfloor t/21\rflo
 | Theorem 1.1, classification of positive affine slopes | [Finite slope comparison](../../lean/AffineMeetings/AffineClockClassification.lean#L140) · [Two-clock classification with absorption](../../lean/AffineMeetings/GaoReplay/CheckpointDensity.lean#L201) |
 | Theorem 2.1, a decidable sufficient set | [Exact deadline test](../../lean/AffineMeetings/CheckpointMeetingClocks.lean#L143) · [Exception in each shell](../../lean/AffineMeetings/CheckpointMeetingClocks.lean#L171) · [Convergence equivalence](../../lean/AffineMeetings/CheckpointMeetingClocks.lean#L207) · [Upper Banach density zero](../../lean/AffineMeetings/GaoReplay/CheckpointDensity.lean#L269) |
 | Lemma 2.2, finite-period rigidity | [Bound on unequal clocks](../../lean/AffineMeetings/AffineMeetingClocks.lean#L148) · [Full-period count](../../lean/AffineMeetings/AffineMeetingClocks.lean#L383) |
+| Theorem 3.1, retained starts in every orbit component | [Intersection for every positive start](../../lean/AffineMeetings/ComponentCheckpoints.lean#L144) · [Forward visit from the component minimum](../../lean/AffineMeetings/ComponentCheckpoints.lean#L97) |
 
 Run the following command from the repository root after the default build. It verifies the upstream archive digest, rebuilds its 23 modules and checks the resulting density theorems. The square-root rate discussed at the end of the paper uses external analytic estimates. [Replay details](../../lean/AffineMeetings/GaoReplay/README.md#replaying-the-proofs) · [Rate and attribution](../../lean/AffineMeetings/GaoReplay/README.md#quantitative-consequences-from-the-literature)
 
 ~~~sh
 lake env python3 lean/AffineMeetings/GaoReplay/verify.py
 ~~~
+
+## Orbit components and the retained set
+
+Every positive orbit intersects the orbit of some retained start, allowing different times on the two orbits. In each component with least member $m>1$, the forward orbit of $m$ visits the retained set itself. The component of $1$ contains the retained start $20$, which reaches $1$ in six steps. [Theorem 3.1 and proof](affine_meetings.pdf#page=3)

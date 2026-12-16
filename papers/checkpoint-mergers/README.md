@@ -32,6 +32,8 @@ Related work studies inverse costs across ternary roots and smaller visitors to 
 | Theorem 7.1, the optimal opening at each ternary depth | [Exact shortening](../../lean/MergerProofs/OpeningStabilization.lean#L257) · [Stabilization by $6v+12$](../../lean/MergerProofs/OpeningStabilization.lean#L296) |
 | Theorem 7.2, upper Banach density zero and finiteness for bounded openings | [All openings](../../lean/MergerProofs/CriticalClockDensity.lean#L294) · [Bounded openings](../../lean/MergerProofs/CriticalClockDensity.lean#L320) |
 | Theorem 8.1, prescribed finite sequences of exact mergers | [Common spacing, endpoint and size bound](../../lean/MergerProofs/ClockEmbedding.lean#L307) · [Convergence equivalence](../../lean/MergerProofs/ClockCounts.lean#L41) |
+| Theorem 9.1, least ternary precision for a fixed halving budget | [Whole labelled tree](../../lean/MergerProofs/InversePrecision.lean#L112) · [Maximum odd count](../../lean/MergerProofs/InversePrecision.lean#L100) · [Unbounded witnesses on the last class](../../lean/MergerProofs/InversePrecision.lean#L78) |
+| Theorem 9.2, occupied endpoint classes at odd depth $v$ | [Finite count bounds](../../lean/MergerProofs/InverseResidueCounts.lean#L162) · [Collision bound](../../lean/MergerProofs/InverseResidueCounts.lean#L208) · [Sparse-budget limit](../../lean/MergerProofs/InverseResidueCounts.lean#L231) |
 
 ## Coverage by checkpoint mergers
 
@@ -112,6 +114,12 @@ Fix a real $B$ and collect all $v\ge1$ for which **some** opening satisfies $m_r
 ## Prescribed sequences of mergers
 
 Choose a finite family of individually feasible merger types $(r_i,v_i,k_i)$, where the smaller visitor reaches its larger partner's checkpoint in $j_i=r_i+k_i$ steps. There is one spacing threshold $S>\max_i j_i$ for a nonempty family. For every $L\ge S$, every word of $d$ types and every positive integer $a$ coprime to three, a positive start $z$ realizes the word at times $0,L,\ldots,(d-1)L$ and satisfies $T^{dL}z=a$. There is a constant $A$ depending only on the family and $L$ with $z\le A^d a$. Convergence of every start realizing one prescribed word at that spacing is equivalent to universal convergence. The lower-density variant in the source assumes a positive-density theorem for ordinary predecessors. Monks et al. proved sufficiency of progressions and bounded the number of inverse odd steps needed to reach a progression. Here the same total spacing applies to every prescribed word and endpoint. [Schedule theorem](../../lean/MergerProofs/ClockEmbedding.lean) · [Convergence and counting statements](../../lean/MergerProofs/ClockCounts.lean) · [Monks et al., Theorems 2.1 and 4.1](https://arxiv.org/pdf/1204.3904)
+
+## Precision and endpoint counts under a halving budget
+
+Fix a positive endpoint $y$ and allow at most $e$ inverse doublings. If $p$ is the largest attainable number of inverse odd steps, the least precision that determines the whole labelled tree on the positive residue class of $y$ is $p+1$ ternary digits. On the class specified by just $p$ digits, the attainable odd depths are unbounded. [Theorem 9.1 and proof](checkpoint_mergers.pdf#page=9)
+
+Let $R(v,e)$ count the classes modulo $3^v$ that admit exactly $v$ incoming odd steps and at most $e$ halvings in the forward word. The relative difference between $R(v,e)$ and the word count $\binom{v+e}{e}$ is at most $e^2/(v+e)$ for $v+e>0$. Hence $R(v,e)\sim\binom{v+e}{e}$ for every $e=o(\sqrt v)$. At $v=2,e=1$ the three occupied classes are $2,4,8\bmod 9$, so this budget misses the particular endpoint $1$. [Theorem 9.2 and proof](checkpoint_mergers.pdf#page=9) · [Endpoint membership in Lean](../../lean/MergerProofs/InverseResidueCounts.lean#L49)
 
 ## A counting bound for the inverse tree
 

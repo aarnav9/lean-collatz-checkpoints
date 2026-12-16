@@ -27,6 +27,8 @@ Let $H(v)$ be the fewest even steps on a path ending at 1 with exactly $v$ odd s
 
 The best opening is attained by $r=6v+12$. For each fixed $B$, depths admitting any opening with $m_r(v)\le v\log_2 3+B$ have upper Banach density zero. The paper also constructs one orbit realizing any prescribed finite sequence of feasible mergers at a common spacing, with any chosen final value coprime to three. [Optimal openings and exceptional depths](papers/checkpoint-mergers/README.md#optimizing-the-opening-depth) · [Prescribed sequences](papers/checkpoint-mergers/README.md#prescribed-sequences-of-mergers)
 
+Under a fixed halving budget, exactly $p+1$ ternary digits determine the labelled inverse tree at an endpoint of maximum odd depth $p$. At odd depth $v$ and budget $e=o(\sqrt v)$, the number of occupied endpoint classes modulo $3^v$ is asymptotic to $\binom{v+e}{e}$. [Precision and endpoint counts](papers/checkpoint-mergers/README.md#precision-and-endpoint-counts-under-a-halving-budget)
+
 <a id="sharp-deadlines-and-visit-frequencies-for-collatz-valuation-targets"></a>
 
 ### Sharp parity-window bounds for visits to Collatz valuation targets
@@ -96,6 +98,8 @@ For every $W\ge2$, an inverse policy reading more ternary digits can strictly im
 
 Two affine starts $At+b,Ct+d$ admit bounded meetings on a proportion arbitrarily close to one in every sufficiently long parameter interval exactly when $A/C=2^u3^v$ for integers $u,v$. The two clocks may differ. For $3t+2,27t+20$, one comparison at a computable deadline selects an infinite set of upper Banach density zero on which convergence is equivalent to universal convergence. The density implication uses Said Duran’s adjacent-pair absorption theorem. [Proof and dependency replay](lean/AffineMeetings/GaoReplay/README.md)
 
+Every positive orbit meets the orbit of some retained start. If the least positive member of an orbit component exceeds one, its forward orbit visits the retained set. [Orbit components and the retained set](papers/affine-meetings/README.md#orbit-components-and-the-retained-set)
+
 ## Dependencies
 
 The project uses Lean 4.36.0 and mathlib v4.36.0. [Mathlib](https://github.com/leanprover-community/mathlib4) · [Dependency lock](lake-manifest.json)
@@ -134,11 +138,13 @@ python3 computations/orbit_transfer_certificates.py
 <summary>Proof size by result</summary>
 
 Each row counts a module and all its local imports, including comments and
-blank lines. The default build covers **15,620 lines across 65 Lean files**, including
+blank lines. The default build covers **16,302 lines across 69 Lean files**, including
 the formal statements and the audit. The rows share imports.
 
 | Result | Lean module | Local files | Lines |
 | --- | --- | ---: | ---: |
+| Ternary precision and sparse-budget endpoint counts | `MergerProofs.InverseResidueCounts` | 24 | 4,305 |
+| Retained orbits and component minima | `AffineMeetings.ComponentCheckpoints` | 10 | 2,230 |
 | Stabilization and sparsity over every opening | `MergerProofs.CriticalClockDensity` | 29 | 5,620 |
 | Scheduled mergers and inverse counts | `MergerProofs.ClockCounts` | 24 | 5,005 |
 | Entropy bound on inverse depths | `MergerProofs.InverseDepthEntropy` | 31 | 6,888 |
